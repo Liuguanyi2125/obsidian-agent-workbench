@@ -4,7 +4,23 @@
 .obsidian/cache/
 .trash/
 node_modules/
+**/node_modules/
 .env
 .env.*
 !.env.*.example
 
+# Local runtimes, caches, and generated logs
+.chart-render/
+.venv*/
+**/.venv/
+*.log
+temp_images/
+__pycache__/
+*.py[cod]
+
+# Large generated outputs and local-only source archives
+outputs/
+归档/自由的晶体旧版PDF-20260426/
+原始资料/dontbesilent杭州线下课PPT/*.pptx
+附件/dontbesilent杭州线下课PPT/
+课程PDF/**/*.pdf

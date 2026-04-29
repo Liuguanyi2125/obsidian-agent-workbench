@@ -1,0 +1,14 @@
+{
+  "name": "local-feishu-mcp-bridge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pinned local Feishu/Lark OpenAPI MCP dependency and wrapper.",
+  "scripts": {
+    "feishu:import-doc": "node import-doc-to-obsidian.mjs",
+    "feishu:mcp": "node server.mjs",
+    "feishu:login": "node server.mjs login"
+  },
+  "dependencies": {
+    "@larksuiteoapi/lark-mcp": "0.5.1"
+  }
+}

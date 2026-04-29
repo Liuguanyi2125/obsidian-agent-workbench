@@ -1,0 +1,23 @@
+{
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "附件",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "每日",
+  "userIgnoreFilters": [
+    "skills/",
+    "scripts/",
+    "tools/",
+    "temp_images/",
+    ".chart-render/",
+    ".data/",
+    ".venv-video-to-pdf/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "SOURCE_OF_TRUTH.md",
+    "CHAT_EXPORT.md",
+    "SESSION_HANDOFF.md",
+    "excalidraw.log",
+    ".gitignore"
+  ],
+  "promptDelete": false
+}

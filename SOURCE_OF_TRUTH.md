@@ -37,6 +37,15 @@
 | Agent skill 源码 | `skills/` | Claude/Codex 长期 skill 源码 |
 | 自动化代码 | `tools/`、`scripts/` | 可运行的本地工具和脚本 |
 
+## Git 同步状态
+
+更新时间：2026-04-30
+
+- 当前目录已是本地 Git 仓库，主分支为 `main`。
+- 当前尚未配置 `origin` 远端；完整跨设备同步需要绑定私有远端仓库后再 `push`。
+- `.gitignore` 已排除 `.env*`、Obsidian workspace、缓存、虚拟环境、`node_modules/`、`.trash/`、`outputs/`、旧版 PDF 归档和超大 PPTX 原件。
+- Git 当前管理 Markdown 笔记、Obsidian 基础配置、`skills/`、`tools/`、`scripts/`、中小型附件和课程 PDF。
+
 ## 可编辑 PPTX 生成工具
 
 更新时间：2026-04-27

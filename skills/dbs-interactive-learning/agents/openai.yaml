@@ -1,0 +1,4 @@
+interface:
+  display_name: "dbs交互式学习"
+  short_description: "用掌握学习方法创建中文互动课程、检查站和进度追踪流程"
+  default_prompt: "Use $dbs-interactive-learning 帮我从零开始学一个主题，并根据我的回答推进课程。"

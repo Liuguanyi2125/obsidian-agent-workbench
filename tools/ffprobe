@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+import json, re, subprocess, sys
+# Minimal ffprobe-compatible wrapper for: ffprobe -v error -show_entries format=duration -of json <video>
+video = sys.argv[-1]
+ffmpeg = __import__('os').path.expanduser('~/Library/Application Support/bilibili/ffmpeg/ffmpeg')
+p = subprocess.run([ffmpeg, '-i', video], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+text = p.stderr + p.stdout
+m = re.search(r'Duration: (\d+):(\d+):(\d+(?:\.\d+)?)', text)
+if not m:
+    print(json.dumps({'format': {}}))
+    sys.exit(0)
+h, mi, s = int(m.group(1)), int(m.group(2)), float(m.group(3))
+print(json.dumps({'format': {'duration': str(h*3600 + mi*60 + s)}}))

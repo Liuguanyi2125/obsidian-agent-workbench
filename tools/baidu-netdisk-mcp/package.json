@@ -1,0 +1,10 @@
+{
+  "name": "local-baidu-netdisk-mcp-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local wrapper for Baidu Netdisk MCP stdio uploader.",
+  "scripts": {
+    "setup": "/Users/fangyuan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 -m venv .venv && .venv/bin/python -m pip install -U pip && .venv/bin/python -m pip install iflow-mcp_baidu-netdisk-netdisk-mcp-server==0.1.2",
+    "baidu-netdisk:mcp": "node server.mjs"
+  }
+}

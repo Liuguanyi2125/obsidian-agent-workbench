@@ -1,0 +1,33 @@
+{
+	"nodes":[
+		{"id":"center","type":"file","file":"主题/罗耀S89版式设计原理/罗耀S89版式设计原理知识网络.md","x":0,"y":0,"width":440,"height":260},
+		{"id":"cluster-1","type":"file","file":"主题/罗耀S89版式设计原理/学习路径与设计认知.md","x":760,"y":0,"width":360,"height":220},
+		{"id":"cluster-2","type":"file","file":"主题/罗耀S89版式设计原理/信息传达与基础组织.md","x":380,"y":398,"width":360,"height":220},
+		{"id":"cluster-3","type":"file","file":"主题/罗耀S89版式设计原理/空间层次与视觉平衡.md","x":-380,"y":398,"width":360,"height":220},
+		{"id":"cluster-4","type":"file","file":"主题/罗耀S89版式设计原理/对比与强调机制.md","x":-760,"y":0,"width":360,"height":220},
+		{"id":"cluster-5","type":"file","file":"主题/罗耀S89版式设计原理/形式构成与材质图形.md","x":-380,"y":-398,"width":360,"height":220},
+		{"id":"cluster-6","type":"file","file":"主题/罗耀S89版式设计原理/故事性与色彩可用性.md","x":380,"y":-398,"width":360,"height":220},
+		{"id":"key-1","type":"file","file":"主题/罗耀S89版式设计原理/知识点/版式设计知识树.md","x":-900,"y":760,"width":320,"height":180},
+		{"id":"key-2","type":"file","file":"主题/罗耀S89版式设计原理/知识点/信息的传达.md","x":-480,"y":760,"width":320,"height":180},
+		{"id":"key-3","type":"file","file":"主题/罗耀S89版式设计原理/知识点/视觉动线.md","x":-60,"y":760,"width":320,"height":180},
+		{"id":"key-4","type":"file","file":"主题/罗耀S89版式设计原理/知识点/视觉重量.md","x":360,"y":760,"width":320,"height":180},
+		{"id":"key-5","type":"file","file":"主题/罗耀S89版式设计原理/知识点/视觉张力.md","x":-900,"y":990,"width":320,"height":180},
+		{"id":"key-6","type":"file","file":"主题/罗耀S89版式设计原理/知识点/故事性.md","x":-480,"y":990,"width":320,"height":180},
+		{"id":"key-7","type":"file","file":"主题/罗耀S89版式设计原理/知识点/色彩可访问性.md","x":-60,"y":990,"width":320,"height":180}
+	],
+	"edges":[
+		{"id":"edge-center-1","fromNode":"center","fromSide":"right","toNode":"cluster-1","toSide":"left"},
+		{"id":"edge-center-2","fromNode":"center","fromSide":"right","toNode":"cluster-2","toSide":"left"},
+		{"id":"edge-center-3","fromNode":"center","fromSide":"right","toNode":"cluster-3","toSide":"left"},
+		{"id":"edge-center-4","fromNode":"center","fromSide":"right","toNode":"cluster-4","toSide":"left"},
+		{"id":"edge-center-5","fromNode":"center","fromSide":"right","toNode":"cluster-5","toSide":"left"},
+		{"id":"edge-center-6","fromNode":"center","fromSide":"right","toNode":"cluster-6","toSide":"left"},
+		{"id":"edge-key-1","fromNode":"center","fromSide":"bottom","toNode":"key-1","toSide":"top"},
+		{"id":"edge-key-2","fromNode":"center","fromSide":"bottom","toNode":"key-2","toSide":"top"},
+		{"id":"edge-key-3","fromNode":"center","fromSide":"bottom","toNode":"key-3","toSide":"top"},
+		{"id":"edge-key-4","fromNode":"center","fromSide":"bottom","toNode":"key-4","toSide":"top"},
+		{"id":"edge-key-5","fromNode":"center","fromSide":"bottom","toNode":"key-5","toSide":"top"},
+		{"id":"edge-key-6","fromNode":"center","fromSide":"bottom","toNode":"key-6","toSide":"top"},
+		{"id":"edge-key-7","fromNode":"center","fromSide":"bottom","toNode":"key-7","toSide":"top"}
+	]
+}

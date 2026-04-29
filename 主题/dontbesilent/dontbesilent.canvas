@@ -1,0 +1,37 @@
+{
+	"nodes":[
+		{"id":"entry","type":"file","file":"知识库/dontbesilent.md","x":0,"y":0,"width":320,"height":120},
+		{"id":"index","type":"file","file":"主题/dontbesilent/全量知识点索引.md","x":0,"y":180,"width":320,"height":120},
+		{"id":"patch","type":"file","file":"主题/dontbesilent/DBS线下课补丁索引.md","x":420,"y":180,"width":320,"height":120},
+		{"id":"qa","type":"file","file":"主题/dontbesilent/问题库.md","x":-420,"y":180,"width":320,"height":120},
+		{"id":"node-0","type":"file","file":"主题/dontbesilent/素材-观点-选题.md","x":-660,"y":420,"width":220,"height":110},
+		{"id":"node-1","type":"file","file":"主题/dontbesilent/A类B类选题.md","x":-400,"y":420,"width":220,"height":110},
+		{"id":"node-2","type":"file","file":"主题/dontbesilent/选题天花板.md","x":-140,"y":420,"width":220,"height":110},
+		{"id":"node-3","type":"file","file":"主题/dontbesilent/高光素材与KOL.md","x":120,"y":420,"width":220,"height":110},
+		{"id":"node-4","type":"file","file":"主题/dontbesilent/状态跃迁表达.md","x":380,"y":420,"width":220,"height":110},
+		{"id":"node-5","type":"file","file":"主题/dontbesilent/思维模型与观点深化.md","x":640,"y":420,"width":220,"height":110},
+		{"id":"node-6","type":"file","file":"主题/dontbesilent/平台流量机制.md","x":-660,"y":580,"width":220,"height":110},
+		{"id":"node-7","type":"file","file":"主题/dontbesilent/第一眼原理.md","x":-400,"y":580,"width":220,"height":110},
+		{"id":"node-8","type":"file","file":"主题/dontbesilent/抖音开头留存.md","x":-140,"y":580,"width":220,"height":110},
+		{"id":"node-9","type":"file","file":"主题/dontbesilent/小红书封面标题.md","x":120,"y":580,"width":220,"height":110},
+		{"id":"node-10","type":"file","file":"主题/dontbesilent/视频号社交货币.md","x":380,"y":580,"width":220,"height":110},
+		{"id":"node-11","type":"file","file":"主题/dontbesilent/公众号与私域用途.md","x":640,"y":580,"width":220,"height":110}
+	],
+	"edges":[
+		{"id":"entry-index","fromNode":"entry","fromSide":"bottom","toNode":"index","toSide":"top"},
+		{"id":"entry-patch","fromNode":"entry","fromSide":"right","toNode":"patch","toSide":"top"},
+		{"id":"entry-qa","fromNode":"entry","fromSide":"left","toNode":"qa","toSide":"top"},
+		{"id":"index-node-0","fromNode":"index","fromSide":"bottom","toNode":"node-0","toSide":"top"},
+		{"id":"index-node-1","fromNode":"index","fromSide":"bottom","toNode":"node-1","toSide":"top"},
+		{"id":"index-node-2","fromNode":"index","fromSide":"bottom","toNode":"node-2","toSide":"top"},
+		{"id":"index-node-3","fromNode":"index","fromSide":"bottom","toNode":"node-3","toSide":"top"},
+		{"id":"index-node-4","fromNode":"index","fromSide":"bottom","toNode":"node-4","toSide":"top"},
+		{"id":"index-node-5","fromNode":"index","fromSide":"bottom","toNode":"node-5","toSide":"top"},
+		{"id":"index-node-6","fromNode":"index","fromSide":"bottom","toNode":"node-6","toSide":"top"},
+		{"id":"index-node-7","fromNode":"index","fromSide":"bottom","toNode":"node-7","toSide":"top"},
+		{"id":"index-node-8","fromNode":"index","fromSide":"bottom","toNode":"node-8","toSide":"top"},
+		{"id":"index-node-9","fromNode":"index","fromSide":"bottom","toNode":"node-9","toSide":"top"},
+		{"id":"index-node-10","fromNode":"index","fromSide":"bottom","toNode":"node-10","toSide":"top"},
+		{"id":"index-node-11","fromNode":"index","fromSide":"bottom","toNode":"node-11","toSide":"top"}
+	]
+}

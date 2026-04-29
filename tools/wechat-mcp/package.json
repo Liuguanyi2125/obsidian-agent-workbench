@@ -1,0 +1,18 @@
+{
+  "name": "wechat-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server for WeChat Official Account draft and publish workflows",
+  "private": true,
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.3.6"
+  }
+}
