@@ -42,9 +42,10 @@
 更新时间：2026-04-30
 
 - 当前目录已是本地 Git 仓库，主分支为 `main`。
-- 当前尚未配置 `origin` 远端；完整跨设备同步需要绑定私有远端仓库后再 `push`。
-- `.gitignore` 已排除 `.env*`、Obsidian workspace、缓存、虚拟环境、`node_modules/`、`.trash/`、`outputs/`、旧版 PDF 归档和超大 PPTX 原件。
-- Git 当前管理 Markdown 笔记、Obsidian 基础配置、`skills/`、`tools/`、`scripts/`、中小型附件和课程 PDF。
+- 已配置 `origin` 远端：`ssh://git@ssh.github.com:443/sjk123940/obsidian-agent-workbench.git`，`main` 已跟踪 `origin/main`。
+- 首次 `push` 已完成，基础同步提交为 `70b9445 Configure Obsidian Git workspace sync`。
+- `.gitignore` 已排除 `.env*`、Obsidian workspace、缓存、虚拟环境、`node_modules/`、`.trash/`、`outputs/`、旧版 PDF 归档、课程 PDF、超大 PPTX 原件和 PPT 截图附件。
+- Git 当前管理 Markdown 笔记、Obsidian 基础配置、`skills/`、`tools/`、`scripts/` 和中小型附件；大型课程 PDF / PPT 原件 / PPT 截图保留在本机，不进 Git。
 
 ## 可编辑 PPTX 生成工具
 
