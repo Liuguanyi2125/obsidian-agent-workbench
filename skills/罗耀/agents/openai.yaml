@@ -1,0 +1,4 @@
+interface:
+  display_name: "罗耀"
+  short_description: "Route layout-design questions into the 罗耀 S89 skill family."
+  default_prompt: "根据我的版式或审美问题，把它路由到罗耀 S89 对应子 skill 并给出诊断建议。"

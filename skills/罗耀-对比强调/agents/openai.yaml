@@ -1,0 +1,4 @@
+interface:
+  display_name: "罗耀-对比强调"
+  short_description: "对比与强调机制 diagnostic workflow."
+  default_prompt: "用罗耀 S89 的「对比与强调机制」体系帮我诊断当前版式问题。"

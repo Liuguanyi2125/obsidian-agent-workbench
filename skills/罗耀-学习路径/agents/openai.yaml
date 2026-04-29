@@ -1,0 +1,4 @@
+interface:
+  display_name: "罗耀-学习路径"
+  short_description: "学习路径与设计认知 diagnostic workflow."
+  default_prompt: "用罗耀 S89 的「学习路径与设计认知」体系帮我诊断当前版式问题。"

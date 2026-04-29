@@ -1,0 +1,4 @@
+interface:
+  display_name: "罗耀-信息传达"
+  short_description: "信息传达与基础组织 diagnostic workflow."
+  default_prompt: "用罗耀 S89 的「信息传达与基础组织」体系帮我诊断当前版式问题。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "自由的晶体"
+  short_description: "Route PPT questions into the 自由的晶体 skill family."
+  default_prompt: "根据我的 PPT 问题，把它路由到自由的晶体对应子 skill 并给出执行建议。"

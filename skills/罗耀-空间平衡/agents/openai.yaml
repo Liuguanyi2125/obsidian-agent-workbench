@@ -1,0 +1,4 @@
+interface:
+  display_name: "罗耀-空间平衡"
+  short_description: "空间层次与视觉平衡 diagnostic workflow."
+  default_prompt: "用罗耀 S89 的「空间层次与视觉平衡」体系帮我诊断当前版式问题。"

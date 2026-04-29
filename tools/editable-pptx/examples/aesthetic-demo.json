@@ -1,0 +1,90 @@
+{
+  "projectName": "aesthetic-editable-demo",
+  "title": "Computational Linguistics Briefing",
+  "subtitle": "2024-2026 topic landscape and research focus",
+  "audience": "学术汇报听众",
+  "theme": {
+    "fonts": {
+      "heading": "Georgia",
+      "body": "PingFang SC",
+      "mono": "Menlo"
+    },
+    "colors": {
+      "background": "#F7F5F1",
+      "surface": "#FFFFFF",
+      "ink": "#1D1A1F",
+      "muted": "#746B77",
+      "primary": "#6D4A7A",
+      "accent": "#B98A9A",
+      "soft": "#ECE6EF",
+      "line": "#D8D0D9"
+    }
+  },
+  "slides": [
+    {
+      "kind": "custom",
+      "title": "Computational Linguistics",
+      "minObjects": 12,
+      "elements": [
+        { "type": "shape", "unit": "percent", "x": 4, "y": 6, "w": 92, "h": 88, "shape": "rect", "style": { "fill": "#F7F5F1", "line": "#F7F5F1" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 9, "w": 54, "h": 4, "content": "CL JOURNAL BRIEFING", "style": { "fontSize": 8, "color": "#746B77" } },
+        { "type": "shape", "unit": "percent", "x": 8, "y": 16, "w": 84, "h": 0.4, "shape": "rect", "style": { "fill": "#D8D0D9", "line": "#D8D0D9" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 23, "w": 42, "h": 12, "content": "期刊研究焦点", "style": { "fontFace": "PingFang SC", "fontSize": 30, "bold": true, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 52, "y": 25, "w": 34, "h": 10, "content": "Volume 51 鼓励方向明确转向 LLM × 跨学科研究", "style": { "fontSize": 15, "italic": true, "color": "#6D4A7A" } },
+        { "type": "text", "unit": "percent", "x": 52, "y": 39, "w": 40, "h": 8, "content": "LLM shifts focus.", "style": { "fontSize": 12, "italic": true, "color": "#746B77" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 52, "w": 24, "h": 4, "content": "CORE AREAS", "style": { "fontSize": 8, "bold": true, "color": "#6D4A7A" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 59, "w": 38, "h": 4, "content": "— LLM：对齐、评测、幻觉", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 64, "w": 38, "h": 4, "content": "— 语言本体：句法、语义", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 69, "w": 38, "h": 4, "content": "— 任务：翻译、抽取、对话", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 74, "w": 38, "h": 4, "content": "— 文本生成与篇章分析", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 56, "y": 52, "w": 32, "h": 4, "content": "INTERDISCIPLINARY", "style": { "fontSize": 8, "bold": true, "color": "#6D4A7A" } },
+        { "type": "text", "unit": "percent", "x": 56, "y": 59, "w": 36, "h": 4, "content": "— 计算社会科学：政治与平台", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 56, "y": 64, "w": 36, "h": 4, "content": "— 认知科学：心理语言学", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 56, "y": 69, "w": 36, "h": 4, "content": "— 跨文化价值观对齐", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 56, "y": 74, "w": 36, "h": 4, "content": "— 低资源语言迁移", "style": { "fontSize": 11, "color": "#1D1A1F" } },
+        { "type": "shape", "unit": "percent", "x": 8, "y": 86, "w": 84, "h": 0.3, "shape": "rect", "style": { "fill": "#D8D0D9", "line": "#D8D0D9" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 88, "w": 35, "h": 3, "content": "BRIEFING APR 2026", "style": { "fontSize": 7, "color": "#746B77" } }
+      ]
+    },
+    {
+      "kind": "custom",
+      "title": "106 篇主题分布 · 2024-2026",
+      "minObjects": 18,
+      "elements": [
+        { "type": "shape", "unit": "percent", "x": 4, "y": 6, "w": 92, "h": 88, "shape": "rect", "style": { "fill": "#FFFFFF", "line": "#FFFFFF" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 9, "w": 35, "h": 4, "content": "TOPIC LANDSCAPE", "style": { "fontSize": 8, "color": "#746B77" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 17, "w": 48, "h": 9, "content": "106 篇主题分布 · 2024-2026", "style": { "fontFace": "PingFang SC", "fontSize": 28, "bold": true, "color": "#1D1A1F" } },
+        { "type": "shape", "unit": "percent", "x": 14, "y": 44, "w": 16, "h": 16, "shape": "ellipse", "style": { "fill": "#B98A9A", "line": "#B98A9A", "transparency": 15 } },
+        { "type": "text", "unit": "percent", "x": 17, "y": 48.6, "w": 12, "h": 4, "content": "25 LLM", "style": { "fontSize": 10, "bold": true, "color": "#1D1A1F" } },
+        { "type": "shape", "unit": "percent", "x": 38, "y": 45, "w": 19, "h": 19, "shape": "ellipse", "style": { "fill": "#6D4A7A", "line": "#6D4A7A", "transparency": 12 } },
+        { "type": "text", "unit": "percent", "x": 39.5, "y": 50.8, "w": 16, "h": 4, "content": "34 检测评测", "style": { "fontSize": 10, "bold": true, "color": "#FFFFFF" } },
+        { "type": "shape", "unit": "percent", "x": 55, "y": 31, "w": 14, "h": 14, "shape": "ellipse", "style": { "fill": "#ECE6EF", "line": "#D8D0D9" } },
+        { "type": "text", "unit": "percent", "x": 56.4, "y": 35.4, "w": 12, "h": 4, "content": "19 跨学科", "style": { "fontSize": 8.5, "bold": true, "color": "#1D1A1F" } },
+        { "type": "shape", "unit": "percent", "x": 30, "y": 30, "w": 12, "h": 12, "shape": "ellipse", "style": { "fill": "#D8D0D9", "line": "#D8D0D9" } },
+        { "type": "text", "unit": "percent", "x": 32.2, "y": 34, "w": 9, "h": 4, "content": "12 语义", "style": { "fontSize": 8.5, "bold": true, "color": "#1D1A1F" } },
+        { "type": "shape", "unit": "percent", "x": 68, "y": 56, "w": 9, "h": 9, "shape": "ellipse", "style": { "fill": "#B98A9A", "line": "#B98A9A", "transparency": 5 } },
+        { "type": "text", "unit": "percent", "x": 69.8, "y": 59.4, "w": 7, "h": 3, "content": "7 生成", "style": { "fontSize": 7, "bold": true, "color": "#1D1A1F" } },
+        { "type": "shape", "unit": "percent", "x": 64, "y": 33, "w": 0.2, "h": 28, "shape": "rect", "style": { "fill": "#D8D0D9", "line": "#D8D0D9" } },
+        { "type": "text", "unit": "percent", "x": 72, "y": 30, "w": 20, "h": 4, "content": "THEMES", "style": { "fontSize": 8, "bold": true, "color": "#746B77" } },
+        { "type": "text", "unit": "percent", "x": 70, "y": 37, "w": 24, "h": 4, "content": "A  LLM 应用 25", "style": { "fontSize": 9.5, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 70, "y": 41, "w": 24, "h": 4, "content": "B  检测评测 34", "style": { "fontSize": 9.5, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 70, "y": 45, "w": 24, "h": 4, "content": "C  跨学科 19", "style": { "fontSize": 9.5, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 70, "y": 49, "w": 24, "h": 4, "content": "D  语义本体 12", "style": { "fontSize": 9.5, "color": "#1D1A1F" } },
+        { "type": "text", "unit": "percent", "x": 70, "y": 53, "w": 24, "h": 4, "content": "E  生成任务 7", "style": { "fontSize": 9.5, "color": "#1D1A1F" } },
+        { "type": "shape", "unit": "percent", "x": 8, "y": 84, "w": 84, "h": 0.3, "shape": "rect", "style": { "fill": "#D8D0D9", "line": "#D8D0D9" } },
+        { "type": "text", "unit": "percent", "x": 8, "y": 87, "w": 45, "h": 3, "content": "示例数据：演示可编辑对象分层。", "style": { "fontSize": 7, "color": "#746B77" } }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "title": "从审美规范到可编辑对象",
+      "claim": "先锁定视觉规则，再生成 PPTX 对象，才能同时兼顾漂亮和可编辑。",
+      "steps": ["拆参考", "定风格", "写 theme", "选 layout", "生成对象", "验证 XML"],
+      "chart": {
+        "labels": ["默认模板", "只生图", "审美控制层"],
+        "values": [45, 62, 88],
+        "seriesName": "可编辑交付质量"
+      }
+    }
+  ]
+}

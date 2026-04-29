@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate-demo": "node generate-editable-pptx.mjs examples/editable-demo.json",
+    "reconstruct-png": "node reconstruct-png-slide.mjs",
+    "validate-demo": "node validate-editable-pptx.mjs ../../outputs/pptx/editable-pptx-demo/deck.pptx ../../outputs/pptx/editable-pptx-demo/manifest.json"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.33.5"
+  }
+}

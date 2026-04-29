@@ -1,0 +1,4 @@
+interface:
+  display_name: "晶体-图示模型"
+  short_description: "图示与模型表达 diagnostic workflow."
+  default_prompt: "用自由的晶体的「图示与模型表达」体系帮我诊断或设计当前 PPT 问题。"

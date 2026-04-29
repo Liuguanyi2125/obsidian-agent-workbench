@@ -1,0 +1,4 @@
+interface:
+  display_name: "罗耀-故事色彩"
+  short_description: "故事性与色彩可用性 diagnostic workflow."
+  default_prompt: "用罗耀 S89 的「故事性与色彩可用性」体系帮我诊断当前版式问题。"
