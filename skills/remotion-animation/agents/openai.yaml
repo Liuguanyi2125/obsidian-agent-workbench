@@ -1,0 +1,4 @@
+interface:
+  display_name: "remotion做动画"
+  short_description: "PPTX/Remotion 图表与分步点击动画流程"
+  default_prompt: "Use $remotion-animation to add a sequential bottom-up bar animation to this PPTX."

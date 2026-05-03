@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Design"
+  short_description: "Route Open Design repo questions to the right subskill."
+  default_prompt: "先帮我判断 open-design 这个项目属于哪条线：总览、生产落地、技能体系还是排障，然后直接给结论。"

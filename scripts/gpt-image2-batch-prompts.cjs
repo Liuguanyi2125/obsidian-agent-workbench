@@ -15,8 +15,8 @@ const DEFAULT_BATCH_DIR = path.join(
   "生图尝试",
   "github-indexed-20260428",
 );
-const DEFAULT_SIZE = "1024x1024";
-const DEFAULT_QUALITY = "low";
+const DEFAULT_SIZE = "3840x2160";
+const DEFAULT_QUALITY = "high";
 const MODEL = "gpt-image-2";
 
 const PLACEHOLDERS = new Map(

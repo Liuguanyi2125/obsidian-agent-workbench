@@ -15,6 +15,8 @@ updated: 2026-04-30
 
 这页回答最初问题：系统理解 AI 生视频的原理、工具格局和实战工作流。抖音号 `79099027493`（大师的 AI 小灶）的 9 条强相关作品和 `MyElc` 同合集里的 5 条 AI 视频系统课都是重要来源，但都不是全部。
 
+完整知识库已经整理成独立 Obsidian vault：[[outputs/ai做视频/入口|《ai做视频》入口]]。如果只想看前沿技术消化后的知识点，从 [[outputs/ai做视频/05-前沿知识点/知识点索引|前沿知识点索引]] 或 [[outputs/ai做视频/05-前沿知识点/前沿知识网络|前沿知识网络]] 进入。
+
 ## 一句话总览
 
 AI 生视频不是“写一句提示词出大片”，而是把模型当作会运动的镜头生成器来调度：
@@ -33,13 +35,13 @@ AI 生视频不是“写一句提示词出大片”，而是把模型当作会�
 
 ## 知识栈
 
-| 层级 | 必须理解什么 | 学习重点 |
-|---|---|---|
+| 层级  | 必须理解什么                  | 学习重点                              |
+| --- | ----------------------- | --------------------------------- |
 | 模型层 | 模型把文本、图片、视频、音频变成连续帧和声音。 | 条件输入、时序一致性、物理合理性、主体一致性、镜头运动、音画同步。 |
-| 创作层 | 视频是镜头组织，不是单张图动起来。 | 脚本、视觉锚点、分镜、景别、转场、前景、景深、节奏。 |
-| 控制层 | 每个模型擅长的控制方式不同。 | 文生视频、图生视频、首尾帧、参考图、多图参考、视频参考、局部编辑。 |
-| 后期层 | 生成视频只是素材，成片靠剪辑完成。 | 配音、对口型、字幕、BGM、音效、色彩、节奏压缩、平台规格。 |
-| 评估层 | 好坏要能诊断，而不是反复抽卡。 | 提示词遵循、主体稳定、动作稳定、镜头可信、信息增量、可发布性。 |
+| 创作层 | 视频是镜头组织，不是单张图动起来。       | 脚本、视觉锚点、分镜、景别、转场、前景、景深、节奏。        |
+| 控制层 | 每个模型擅长的控制方式不同。          | 文生视频、图生视频、首尾帧、参考图、多图参考、视频参考、局部编辑。 |
+| 后期层 | 生成视频只是素材，成片靠剪辑完成。       | 配音、对口型、字幕、BGM、音效、色彩、节奏压缩、平台规格。    |
+| 评估层 | 好坏要能诊断，而不是反复抽卡。         | 提示词遵循、主体稳定、动作稳定、镜头可信、信息增量、可发布性。   |
 
 ## 主流工具格局（2026-04-30）
 
@@ -47,10 +49,12 @@ AI 生视频不是“写一句提示词出大片”，而是把模型当作会�
 |---|---|---|---|
 | Veo 3.1 | 强调参考图生成、角色 / 背景一致性、竖屏、1080p / 4K 升级，并进入 Gemini、Flow、YouTube、API、Vertex AI 等入口。 | 高质量图生视频、竖屏短视频、专业工作流。 | [Google Blog](https://blog.google/innovation-and-ai/technology/ai/veo-3-1-ingredients-to-video/) |
 | Seedance 2.0 | 字节 Seed 团队的视频创作模型，支持文本、图片、音频、视频 4 类输入，多参考、15 秒多镜头音画输出和视频编辑 / 延展。 | 中文生态、复杂动作、多模态参考、音画一体生成。 | [ByteDance Seed](https://seed.bytedance.com/en/blog/official-launch-of-seedance-2-0) |
+| Anuttacon LPM 1.0 | 米哈游创始人蔡浩宇旗下 Anuttacon 的角色表演模型，论文聚焦单人全双工音画对话表演、17B Diffusion Transformer、实时流式生成和长时身份稳定。 | 数字人、实时对话角色、游戏 NPC、虚拟直播角色。 | [arXiv](https://arxiv.org/abs/2604.07823) |
 | Kling AI 3.0 | 快手可灵 3.0 强调 Video 3.0、Omni、多图 / 视频参考、一致性、多镜头故事板和多语言原生音频。 | 中文短片、广告、电商、角色一致性和故事板生成。 | [Kuaishou IR](https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be/) |
 | Runway Gen-4.5 / Aleph | Runway 继续把视频生成、角色、API 和 Aleph 视频编辑放在产品主线里。 | 生成后局部改背景、人物、物体、灯光、视角和风格。 | [Runway](https://runwayml.com/research/introducing-runway-gen-4.5) |
 | Luma Ray3 | 强调 Ray3 的 reasoning、图上标注、Draft Mode、关键帧、循环、延展和升格。 | 快速试片、镜头探索、关键帧和电影感画面。 | [Luma](https://lumalabs.ai/ray) |
 | Adobe Firefly | Firefly 正在变成创意 AI 平台和 Adobe 应用内工作流入口，并连接第三方模型。 | 商业设计、品牌素材、Adobe 生态内的生成与编辑。 | [Adobe News](https://news.adobe.com/news/2026/04/adobe-new-creative-agent) |
+| LibTV / LiblibAI | LiblibAI 推出的一站式 AI 视频创作平台，偏无限画布、节点工作流、剧本到成片和多模型聚合；截至 2026-04-30 未找到可纳入论文库的 LiblibAI AI 生视频公开论文。 | 创作工作台、模型聚合、分镜到成片流程。 | [LibTV 介绍](https://libtv.gongke.net/) |
 | Sora | OpenAI 帮助页显示 Sora web / app 已于 2026-04-26 停用，API 计划于 2026-09-24 停用。 | 只作为历史和迁移参考，不作为当前主学习路线。 | [OpenAI Help](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation) |
 
 工具选择原则：
@@ -70,6 +74,10 @@ AI 生视频不是“写一句提示词出大片”，而是把模型当作会�
 - 批处理索引：[[outputs/douyin-video-pipeline/dashi-ai-video-79099027493-20260430/batch-index|批处理索引]]
 - 候选清单：`outputs/douyin-video-pipeline/dashi-ai-video-79099027493-20260430/candidate-list.json`
 - MyElc 同合集批处理索引：[[outputs/douyin-video-pipeline/myelc-same-collection-20260429/batch-index|MyElc 同合集视频批处理索引]]
+- 《ai做视频》独立知识库：[[outputs/ai做视频/入口|入口]]
+- 前沿知识点索引：[[outputs/ai做视频/05-前沿知识点/知识点索引|前沿知识点索引]]
+- 前沿知识网络：[[outputs/ai做视频/05-前沿知识点/前沿知识网络|前沿知识网络]]
+- 前沿知识 Canvas：[[outputs/ai做视频/05-前沿知识点/知识网络.canvas|知识网络 Canvas]]
 - 相关流程笔记：[[AI创作流程-素材到发布|AI 创作流程：素材到发布]]
 
 ## 实战工作流

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Design - 排障"
+  short_description: "Debug Open Design daemon, web, preview, export, and SSE issues."
+  default_prompt: "按层次帮我排查 open-design 的问题，先判断是拓扑、daemon、agent、preview 还是代理导致的。"

@@ -11,6 +11,7 @@
 .workspace-leaf-content[data-type="file-explorer"] .nav-file:has(> .nav-file-title[data-path="CLAUDE.md"]),
 .workspace-leaf-content[data-type="file-explorer"] .nav-file:has(> .nav-file-title[data-path="SESSION_HANDOFF.md"]),
 .workspace-leaf-content[data-type="file-explorer"] .nav-file:has(> .nav-file-title[data-path="SOURCE_OF_TRUTH.md"]),
+.workspace-leaf-content[data-type="file-explorer"] .nav-file:has(> .nav-file-title[data-path^="主题/逻辑哲学论/原子/"]),
 .workspace-leaf-content[data-type="file-explorer"] .nav-file:has(> .nav-file-title[data-path="excalidraw.log"]) {
   display: none !important;
 }

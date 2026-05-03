@@ -13,14 +13,17 @@ description: |
 - 真源：`/Users/fangyuan/Documents/New project/SOURCE_OF_TRUTH.md`
 - 主题页：`/Users/fangyuan/Documents/New project/主题/自由的晶体/图示与模型表达.md`
 - 知识网络：`/Users/fangyuan/Documents/New project/主题/自由的晶体/自由的晶体知识网络.md`
+- 图示案例库：`/Users/fangyuan/Documents/New project/主题/自由的晶体/图示结构案例库.md`
+- 补充原始资料：`/Users/fangyuan/Documents/New project/原始资料/自由的晶体/图示案例20241014（分享）/索引.md`
 - 机器关系数据：`/Users/fangyuan/Documents/New project/outputs/free_crystal_knowledge_network/knowledge_graph.json`
 
 ## 工作流
 
 1. 明确用户是在问概念解释、页面诊断、结构设计、案例练习，还是要生成交付物。
-2. 先从对应主题页和原子知识点里取框架，再用本地转写检索脚本补来源证据。
-3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”。
-4. 如果需要做图表、图示、PPT、Figma 或图片产物，再建议调用相应外部 skill，不要把本 skill 当成制图工具。
+2. 如果用户要具体案例、子类型目录或“我该套哪种结构”，先看 `图示结构案例库` 和 `课件页码索引`，再回到对应知识点核对原则。
+3. 先从对应主题页和原子知识点里取框架，再用本地转写检索脚本补来源证据。
+4. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”。
+5. 如果需要做图表、图示、PPT、Figma 或图片产物，再建议调用相应外部 skill，不要把本 skill 当成制图工具。
 
 ## 本地检索
 

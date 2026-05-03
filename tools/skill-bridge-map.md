@@ -30,6 +30,9 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | dbs-deconstruct | `skills/dbs-deconstruct` | `~/.claude/skills/dbs-deconstruct` | `~/.codex/skills/dbs-deconstruct` | active |
 | dbs-diagnosis | `skills/dbs-diagnosis` | `~/.claude/skills/dbs-diagnosis` | `~/.codex/skills/dbs-diagnosis` | active |
 | dbs-hook | `skills/dbs-hook` | `~/.claude/skills/dbs-hook` | `~/.codex/skills/dbs-hook` | active |
+| dbs-report | `skills/dbs-report` | `~/.claude/skills/dbs-report` | `~/.codex/skills/dbs-report` | active |
+| dbs-restore | `skills/dbs-restore` | `~/.claude/skills/dbs-restore` | `~/.codex/skills/dbs-restore` | active |
+| dbs-save | `skills/dbs-save` | `~/.claude/skills/dbs-save` | `~/.codex/skills/dbs-save` | active |
 | dbs-slowisfast | `skills/dbs-slowisfast` | `~/.claude/skills/dbs-slowisfast` | `~/.codex/skills/dbs-slowisfast` | active |
 | dbs-xhs-title | `skills/dbs-xhs-title` | `~/.claude/skills/dbs-xhs-title` | `~/.codex/skills/dbs-xhs-title` | active |
 | develop-web-game | `skills/develop-web-game` | `~/.claude/skills/develop-web-game` | `~/.codex/skills/develop-web-game` | active |
@@ -52,6 +55,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | dbs-interactive-learning | `skills/dbs-interactive-learning` | `~/.claude/skills/dbs-interactive-learning` | `~/.codex/skills/dbs-interactive-learning` | active |
 | narrative-text-visualization | `skills/narrative-text-visualization` | `~/.claude/skills/narrative-text-visualization` | `~/.codex/skills/narrative-text-visualization` | active |
 | pencil-ui-design-system-echarts | `skills/pencil-ui-design-system-echarts` | `~/.claude/skills/pencil-ui-design-system-echarts` | `~/.codex/skills/pencil-ui-design-system-echarts` | active |
+| remotion-animation | `skills/remotion-animation` | `~/.claude/skills/remotion-animation` | `~/.codex/skills/remotion-animation` | active |
 | 自由的晶体 | `skills/自由的晶体` | `~/.claude/skills/自由的晶体` | `~/.codex/skills/自由的晶体` | active |
 | 幻灯片审美导演 | `skills/幻灯片审美导演` | `~/.claude/skills/幻灯片审美导演` | `~/.codex/skills/幻灯片审美导演` | active |
 | 晶体-顾问思维 | `skills/晶体-顾问思维` | `~/.claude/skills/晶体-顾问思维` | `~/.codex/skills/晶体-顾问思维` | active |
@@ -81,6 +85,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | 文件结构化方法论 | `skills/文件结构化方法论` | `~/.claude/skills/文件结构化方法论` | `~/.codex/skills/文件结构化方法论` | active |
 | 杂志封面生图 | `skills/杂志封面生图` | `~/.claude/skills/杂志封面生图` | `~/.codex/skills/杂志封面生图` | active |
 | 维特根斯坦文风 | `skills/维特根斯坦文风` | `~/.claude/skills/维特根斯坦文风` | `~/.codex/skills/维特根斯坦文风` | active |
+| 文风分析 | `skills/文风分析` | `~/.claude/skills/文风分析` | `~/.codex/skills/文风分析` | active |
 | 商业本体论分析 | `skills/商业本体论分析` | `~/.claude/skills/商业本体论分析` | `~/.codex/skills/商业本体论分析` | active |
 | 思考架构师 | `skills/思考架构师` | `~/.claude/skills/思考架构师` | `~/.codex/skills/思考架构师` | active |
 | 第一性原理 | `skills/第一性原理` | `~/.claude/skills/第一性原理` | `~/.codex/skills/第一性原理` | active |

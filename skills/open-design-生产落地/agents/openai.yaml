@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Design - 生产落地"
+  short_description: "Deploy and productionize the Open Design stack."
+  default_prompt: "按生产可用的标准，帮我梳理 open-design 应该怎么部署、怎么连 daemon、怎么避开流式和代理问题。"

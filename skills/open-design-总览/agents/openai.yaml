@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Design - 总览"
+  short_description: "Summarize the repo and extract the main judgments."
+  default_prompt: "先帮我读懂 open-design 这个仓库，给我一份能快速建立判断的总览。"

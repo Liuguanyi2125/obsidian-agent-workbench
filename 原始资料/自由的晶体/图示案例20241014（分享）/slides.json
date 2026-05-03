@@ -1,0 +1,641 @@
+[
+  {
+    "slide": 1,
+    "kind": "cover",
+    "family": "封面",
+    "subtype": null,
+    "title": "自由的晶体 @bilibil.tv 恳请避免和拒绝转售、私团等行为，鼓励创作者有动力进行更多原创分享 ~ 常见 Slide 图示 & 页面结构范例 ~",
+    "title_short": "自由的晶体 @bilibil.tv 恳请避免和拒绝转售、私团等行为，鼓励创作者有动力进行更多原创分享 ~ 常见 Slide 图示 & 页面结构范…",
+    "text": "自由的晶体 @bilibil.tv 恳请避免和拒绝转售、私团等行为，鼓励创作者有动力进行更多原创分享 ~ 常见 Slide 图示 & 页面结构范例 ~"
+  },
+  {
+    "slide": 2,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~1 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~1 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~1 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 3,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "纵向并列",
+    "title": "1.1 纵向并列 - 手绘案例 XXXXXX XXXXXX XXXXXX XXXXXX XXXXX XXXXXXXXXXXXXXXX XXXXX XXXXXXXXXXXXXXXX XXXXX XXXXXXXXXXXXXXXX XXXXX XXXXXXXXXXXXXXXX",
+    "title_short": "1.1 纵向并列 - 手绘案例 XXXXXX XXXXXX XXXXXX XXXXXX XXXXX XXXXXXXXXXXXXXXX XXXXX…",
+    "text": "1.1 纵向并列 - 手绘案例 XXXXXX XXXXXX XXXXXX XXXXXX XXXXX XXXXXXXXXXXXXXXX XXXXX XXXXXXXXXXXXXXXX XXXXX XXXXXXXXXXXXXXXX XXXXX XXXXXXXXXXXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXXX XXXXXX"
+  },
+  {
+    "slide": 4,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "纵向并列",
+    "title": "1.1 纵向并列 - 其他案例 其他素材 XXXX XXXX XXXX XXXX XXXX XXXX XXXX",
+    "title_short": "1.1 纵向并列 - 其他案例 其他素材 XXXX XXXX XXXX XXXX XXXX XXXX XXXX",
+    "text": "1.1 纵向并列 - 其他案例 其他素材 XXXX XXXX XXXX XXXX XXXX XXXX XXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 5,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "横向并列",
+    "title": "1.2 横向并列 - 手绘案例",
+    "title_short": "1.2 横向并列 - 手绘案例",
+    "text": "1.2 横向并列 - 手绘案例 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXXXx XXXXXXXXXXx XXXXXXXXXXXXx"
+  },
+  {
+    "slide": 6,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "横向并列",
+    "title": "1.2 横向并列 - 其他案例 xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx 其他素材",
+    "title_short": "1.2 横向并列 - 其他案例 xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxx…",
+    "text": "1.2 横向并列 - 其他案例 xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx xxxxx xxxxx xxxxx xxx xxxxx xxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxx xxxxxxxxx xxxxxx xxxxxx xxxxx xxxxxxxx xxxxx xxx xxxxxxxx xxxxxxxxxx xxxxx xxxxxx xxxxxxxxx xxxxxxx xxx xxxx xxxxxxx xxxxx xxxx xxxx xxxxx xxxxx xxxxx xxxxx xxx xxxx 其他素材 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 7,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "网格并列",
+    "title": "1.3 网格并列 - 手绘案例 XXXXXXXXXXXXx XXXXX XXXXXXXX XXXXXXXXx XXXXXXx XXXXXXXXXXx XXXXXXXXXXXXx XXXXX XXXXXXXX XXXXXXXXx 1 4 2 5 3 6",
+    "title_short": "1.3 网格并列 - 手绘案例 XXXXXXXXXXXXx XXXXX XXXXXXXX XXXXXXXXx XXXXXXx XXXXXXXXX…",
+    "text": "1.3 网格并列 - 手绘案例 XXXXXXXXXXXXx XXXXX XXXXXXXX XXXXXXXXx XXXXXXx XXXXXXXXXXx XXXXXXXXXXXXx XXXXX XXXXXXXX XXXXXXXXx 1 4 2 5 3 6 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXXXx XXXXXXXXXXx"
+  },
+  {
+    "slide": 8,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "网格并列",
+    "title": "1.3 网格并列 - 其他案例 xxxxxxxxxxxx xxxxxxx xx xxx xxxxxx xx xxxx x xxxxxx xxxxxxxxxxxxx xx xxx xxxxxxxx xxxxxxx xxx xxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxxxxx xxxxxxx xxxxxxxxxxx xxxxxxxxxxxxxxxxxx xxxxxxxx xxxxx xxxxxxxx xx xxxxxxx xxxxxxxxxx xx xxx xxxxxxx xxxxxxx xx xxxxxxx xx x xxxx xx xxxxxxxxxxxxxx xx xxxxxxx xxxxxxxxxxx xxxxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxxxxxx xxx , etc.) xxxxxxxxxxxxx xxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxx xxxxxxx xxx xxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxxxxxxxxxxxxxxxx xxxxxxx xxxxx xxxxxxxxxxx xxxxxxxx xxxxxxx xxxxxxxxxxxx xxxxx xxxxx xxxxxxxxxxx xxxxxxxxxxx xxx xxxxxxxx xxxxxxxxxx xxxx xxxxxxxxxx xxxxxxxx xxxxxxxxxxxx xxxx xxxxxxxx xxxxxx xxxxx xxxxx xx xxxxx xxxxx xxxxxxxx xxx xxxx xxxxxxxxxxx xxxxx xxxxx xxxxxxxxxxx xxx xxxxxxxxxxxx xx xxxxxxx xxxxxxx xxxxxxxxxxxxxxx xxxxxxxxxxxx xxxx xxxxxxxx xx xxx xxxxxxx xx xxx xxxxxx xxxxxxxx xxxx x xxxxxxx xxxxx xxx xxxxx xxx xxxxxx xx xxxxxx xxxxxxxxx xx xxx xxxxxxx xxxxxxxx xxxxxxxx xxxxxxxxxxx xx xxx xxxxxxxxx xxx xxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxxxx xxxxxxxxx xxxxxxx xxxxxx xxxxxxxxx xxxxx xxxxxxxx xx xxx xxxxxx xxx xxxxxxxx xxxx xxxxxxx xxxx xxx xxxx xxxxx xxx xxxxxxxxxx xx xxxxxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxxxxx xx xxx xxxxxxxxxxxx xx xxx xxxxxxxx xxxxx xxxxxxxx xxxx xxx xxxxxxxxxx xxx xxxxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxxx xxxxxxxxxx xxxxxxxxxxxxxx xx xxx xxxxxxxx xxxxx xxx xxxx xx xxxxxxxxxxxxxx xxx xxxxxxxxx xx xxxxxxx xxx xxxxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxxx xxxxxxxxxx xxxx xxxxxxxx xxxxxxxx xx xxxxx xxxxxxx xxxxx xx xxxxx xxxxxxx xxxxxxxxxx xx xxx xxxxxxxxxxxx xx xxx xxxxxxxx xxx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxx xxxx xxx xxxxxx xxxxxxxxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxx xxxxx xxxxxxxxxx xxxxxxx xx xxx xxxx xxxxxxxx xxxxx xxxxx xxxxxxxx xx xxxxxxx xxx xxxxxxxxx xx x xxxxxxxxxxx xx xxxxxxxxxxxxxxxxx xxxxxxx xxx xxxxxxxxxx xxxxxxxxxx xx xxx xxxxxxxxxxxx xx xxx xxxxxxxx xx xxx xxxxxxxxxxxxx xx xxxxx xxxxxxx xxxxxxx xx xxxxxxx xxxxxxxxxxxxxxx xxx xxxxxx xxxxxxxx xx xxxxxx xxxxx xxxxxxx xxxxx xx xxx xxxxxxxxxx xxxxx xx xxxxx xxxxxxxxx xxxxxxxx xxx xxxxxx xxxxxxxxxxxxxxx xxxxx x x x x x x 其他素材",
+    "title_short": "1.3 网格并列 - 其他案例 xxxxxxxxxxxx xxxxxxx xx xxx xxxxxx xx xxxx x xxxxxx xxxx…",
+    "text": "1.3 网格并列 - 其他案例 xxxxxxxxxxxx xxxxxxx xx xxx xxxxxx xx xxxx x xxxxxx xxxxxxxxxxxxx xx xxx xxxxxxxx xxxxxxx xxx xxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxxxxx xxxxxxx xxxxxxxxxxx xxxxxxxxxxxxxxxxxx xxxxxxxx xxxxx xxxxxxxx xx xxxxxxx xxxxxxxxxx xx xxx xxxxxxx xxxxxxx xx xxxxxxx xx x xxxx xx xxxxxxxxxxxxxx xx xxxxxxx xxxxxxxxxxx xxxxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxxxxxx xxx , etc.) xxxxxxxxxxxxx xxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxx xxxxxxx xxx xxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxxxxxxxxxxxxxxxx xxxxxxx xxxxx xxxxxxxxxxx xxxxxxxx xxxxxxx xxxxxxxxxxxx xxxxx xxxxx xxxxxxxxxxx xxxxxxxxxxx xxx xxxxxxxx xxxxxxxxxx xxxx xxxxxxxxxx xxxxxxxx xxxxxxxxxxxx xxxx xxxxxxxx xxxxxx xxxxx xxxxx xx xxxxx xxxxx xxxxxxxx xxx xxxx xxxxxxxxxxx xxxxx xxxxx xxxxxxxxxxx xxx xxxxxxxxxxxx xx xxxxxxx xxxxxxx xxxxxxxxxxxxxxx xxxxxxxxxxxx xxxx xxxxxxxx xx xxx xxxxxxx xx xxx xxxxxx xxxxxxxx xxxx x xxxxxxx xxxxx xxx xxxxx xxx xxxxxx xx xxxxxx xxxxxxxxx xx xxx xxxxxxx xxxxxxxx xxxxxxxx xxxxxxxxxxx xx xxx xxxxxxxxx xxx xxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxxxx xxxxxxxxx xxxxxxx xxxxxx xxxxxxxxx xxxxx xxxxxxxx xx xxx xxxxxx xxx xxxxxxxx xxxx xxxxxxx xxxx xxx xxxx xxxxx xxx xxxxxxxxxx xx xxxxxxxxxxxxxxx xxxxxxxxxx xxxxx xxxxxxxxxxx xx xxx xxxxxxxxxxxx xx xxx xxxxxxxx xxxxx xxxxxxxx xxxx xxx xxxxxxxxxx xxx xxxxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxxx xxxxxxxxxx xxxxxxxxxxxxxx xx xxx xxxxxxxx xxxxx xxx xxxx xx xxxxxxxxxxxxxx xxx xxxxxxxxx xx xxxxxxx xxx xxxxxxxxxxx xx xxxxx xxxxxxxx xx xxxxxxxx xxxxxxxxxx xxxx xxxxxxxx xxxxxxxx xx xxxxx xxxxxxx xxxxx xx xxxxx xxxxxxx xxxxxxxxxx xx xxx xxxxxxxxxxxx xx xxx xxxxxxxx xxx xxxxx xxxxxxxx xx xxxxxxx xxxxx xxx xxxx xxx xxxxxx xxxxxxxxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxx xxxxx xxxxxxxxxx xxxxxxx xx xxx xxxx xxxxxxxx xxxxx xxxxx xxxxxxxx xx xxxxxxx xxx xxxxxxxxx xx x xxxxxxxxxxx xx xxxxxxxxxxxxxxxxx xxxxxxx xxx xxxxxxxxxx xxxxxxxxxx xx xxx xxxxxxxxxxxx xx xxx xxxxxxxx xx xxx xxxxxxxxxxxxx xx xxxxx xxxxxxx xxxxxxx xx xxxxxxx xxxxxxxxxxxxxxx xxx xxxxxx xxxxxxxx xx xxxxxx xxxxx xxxxxxx xxxxx xx xxx xxxxxxxxxx xxxxx xx xxxxx xxxxxxxxx xxxxxxxx xxx xxxxxx xxxxxxxxxxxxxxx xxxxx x x x x x x 其他素材 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 9,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "发散并列",
+    "title": "1.4 发散并列 —— 手绘案例 1 2 3 4 5 6 XXXX",
+    "title_short": "1.4 发散并列 —— 手绘案例 1 2 3 4 5 6 XXXX",
+    "text": "1.4 发散并列 —— 手绘案例 1 2 3 4 5 6 XXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 10,
+    "kind": "case",
+    "family": "并列",
+    "subtype": "发散并列",
+    "title": "1.4 发散并列 —— 其他案例 xxxxx xxxx xxxx xxxxxxxxx xxxxxxxxxx xxxxxxx xxxxxxxxx xxxxxxxxxxx xxxxxx xxxxxxxxx xxxxxxxx xxxxxxxxxx xxxxxxxxxx xxxxxxxxxxxx xxxxxxxx xxxxxxx xxxxxx xxxxxxx xxxxx xxxxx x xxxxxx xxxx xxxxx xxx xxxxxxxxxxxx xxx xxxxxxxxx xxxxxxxxx xxxxx xx xxxxxxxxx x xxxxx xxxxxx xx xxxxxxx xxxxxxxxxx xx x xxx xx xxxxxxx xxxxxx xxxxxxxxxx xxx xxxxxxxx xxxxx xxx xxxxxxx xxxxxxxxxx xxxxxx xxxxxxxxxxx xxxxxxx xxx xxx xxxxxxxxxx xxxxxxx xxxx xxxx xxxxx xxx xxxxxxxxxxxx xxx xxxxxxxxx xxxxxx xxxxxxx xx xxxxxxxxxxx xx x xxxxxxxxx xxxxxxxxxxx xxx x xxxxxxx xx xxxxxx xxx xxxxxxxxxxxxx xxxxxxx xxxxxxx xxx xxx xxxxxxxx xx xxxxxxx xxxxxxxx xxxxxxx xxxxxxxxx xxxxxxx xxx xxxxxx xxx xxxxxxxxxxxxxx xx xxxxx xxx xxxxxxxxxxx xxxxxxxx xxxxxxx xxxxx xxx xxxxxx xx xxxxx xx xxxxxxxxxxx xxxxxxx xx xxxxxxx xxx xxxxxxxxxxxxxxx xxxxxxxxxxx xxxxxx xxx xxxx xxxxx xx xxxxxxx xxxxxxx xxxx xxx xxxxxxx xx xxxx xx xxxxxxx 其他素材",
+    "title_short": "1.4 发散并列 —— 其他案例 xxxxx xxxx xxxx xxxxxxxxx xxxxxxxxxx xxxxxxx xxxxxxxxx…",
+    "text": "1.4 发散并列 —— 其他案例 xxxxx xxxx xxxx xxxxxxxxx xxxxxxxxxx xxxxxxx xxxxxxxxx xxxxxxxxxxx xxxxxx xxxxxxxxx xxxxxxxx xxxxxxxxxx xxxxxxxxxx xxxxxxxxxxxx xxxxxxxx xxxxxxx xxxxxx xxxxxxx xxxxx xxxxx x xxxxxx xxxx xxxxx xxx xxxxxxxxxxxx xxx xxxxxxxxx xxxxxxxxx xxxxx xx xxxxxxxxx x xxxxx xxxxxx xx xxxxxxx xxxxxxxxxx xx x xxx xx xxxxxxx xxxxxx xxxxxxxxxx xxx xxxxxxxx xxxxx xxx xxxxxxx xxxxxxxxxx xxxxxx xxxxxxxxxxx xxxxxxx xxx xxx xxxxxxxxxx xxxxxxx xxxx xxxx xxxxx xxx xxxxxxxxxxxx xxx xxxxxxxxx xxxxxx xxxxxxx xx xxxxxxxxxxx xx x xxxxxxxxx xxxxxxxxxxx xxx x xxxxxxx xx xxxxxx xxx xxxxxxxxxxxxx xxxxxxx xxxxxxx xxx xxx xxxxxxxx xx xxxxxxx xxxxxxxx xxxxxxx xxxxxxxxx xxxxxxx xxx xxxxxx xxx xxxxxxxxxxxxxx xx xxxxx xxx xxxxxxxxxxx xxxxxxxx xxxxxxx xxxxx xxx xxxxxx xx xxxxx xx xxxxxxxxxxx xxxxxxx xx xxxxxxx xxx xxxxxxxxxxxxxxx xxxxxxxxxxx xxxxxx xxx xxxx xxxxx xx xxxxxxx xxxxxxx xxxx xxx xxxxxxx xx xxxx xx xxxxxxx 其他素材 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 11,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~2 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~2 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~2 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 12,
+    "kind": "case",
+    "family": "比较",
+    "subtype": "横向项目比较（before-after）",
+    "title": "2.1 横向项目比较（ before-after ） - 手绘素材",
+    "title_short": "2.1 横向项目比较（ before-after ） - 手绘素材",
+    "text": "2.1 横向项目比较（ before-after ） - 手绘素材 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 Before After"
+  },
+  {
+    "slide": 13,
+    "kind": "case",
+    "family": "比较",
+    "subtype": "横向项目比较（before-after）",
+    "title": "2.1 横向项目比较（ before-after ） - 手绘素材",
+    "title_short": "2.1 横向项目比较（ before-after ） - 手绘素材",
+    "text": "2.1 横向项目比较（ before-after ） - 手绘素材 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 After Before"
+  },
+  {
+    "slide": 14,
+    "kind": "case",
+    "family": "比较",
+    "subtype": "横向项目比较（before-after）",
+    "title": "2.1 横向项目比较（ before-after ） - 其他素材 Before After XXXX XXXX XXXX XXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX 其他素材",
+    "title_short": "2.1 横向项目比较（ before-after ） - 其他素材 Before After XXXX XXXX XXXX XXXX XXXXX…",
+    "text": "2.1 横向项目比较（ before-after ） - 其他素材 Before After XXXX XXXX XXXX XXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXXX 其他素材"
+  },
+  {
+    "slide": 15,
+    "kind": "case",
+    "family": "比较",
+    "subtype": "表格比较（bad-good）",
+    "title": "2.2 表格比较（ bad-good ） - 手绘素材",
+    "title_short": "2.2 表格比较（ bad-good ） - 手绘素材",
+    "text": "2.2 表格比较（ bad-good ） - 手绘素材 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 xxx xxx xxx xxx xxx XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXX XXXXXXXXXXXXX BXXXXXx Cxxxxxxxxx XXXXXXX AXXXX"
+  },
+  {
+    "slide": 16,
+    "kind": "case",
+    "family": "比较",
+    "subtype": "表格比较（bad-good）",
+    "title": "2.2 表格比较（ bad-good ） - 其他素材 其他素材 xx xx xxxx xxxx xxxx xxx xxxx xxxxx xxxx xxxxxxxx xx x xxxxxx x xxxx x xxxxx xxxxx x xxxx x xxxxxxxxxx x xxxxxxxxxxxxx x xxxxx xx x xxxxx x xxxxx x xxxxx xxxxx x xxxx x xxxx x x x xxx xx x xxxxx x xxx x xxxx x xxxx x xxxx x x x xxx xx x xx x xxx x xxxx x xxxx x x x x x xxx xx x xx x xx x xxxx x xxxx x x x x x xxx xx x xx x xx x xxxx x xxxx x x x x x xxx xx x xxxxx x xxx x xxxxx xxxxx x x x x x x x xxx",
+    "title_short": "2.2 表格比较（ bad-good ） - 其他素材 其他素材 xx xx xxxx xxxx xxxx xxx xxxx xxxxx xxx…",
+    "text": "2.2 表格比较（ bad-good ） - 其他素材 其他素材 xx xx xxxx xxxx xxxx xxx xxxx xxxxx xxxx xxxxxxxx xx x xxxxxx x xxxx x xxxxx xxxxx x xxxx x xxxxxxxxxx x xxxxxxxxxxxxx x xxxxx xx x xxxxx x xxxxx x xxxxx xxxxx x xxxx x xxxx x x x xxx xx x xxxxx x xxx x xxxx x xxxx x xxxx x x x xxx xx x xx x xxx x xxxx x xxxx x x x x x xxx xx x xx x xx x xxxx x xxxx x x x x x xxx xx x xx x xx x xxxx x xxxx x x x x x xxx xx x xxxxx x xxx x xxxxx xxxxx x x x x x x x xxx"
+  },
+  {
+    "slide": 17,
+    "kind": "case",
+    "family": "比较",
+    "subtype": "表格比较（bad-good）",
+    "title": "2.2 表格比较（ bad-good ） - 其他素材 xxxxxxxxxx xx xx xx xx xx xx xxxx xxxxxx xxxxx xxxxx xx xx xx xxxx xxx xxxx xxxxx xxx xxx xx xx xxxxx xx xxxx xxxx xxx xxx xxx xx xxxx x x x x x x xxxxxxxx ） x x x x x x xxxxxx x x x x x x xxxxxxx x x x x x x xxxx xxxxx xxx xxx xxx xxx xxx xxxxxxxx xxxxxx x xxxxx xxxxx x x x xxxxxxxx x xxxxx xxxxx xxxxx xxxxx x xxxx xxxxxxxxxx x x xxxxx x x x xxxxxxxxx x xxxxx xxxxx x x x xxxxxx x x x x x x xxxxxxx x x x x x x 其他素材",
+    "title_short": "2.2 表格比较（ bad-good ） - 其他素材 xxxxxxxxxx xx xx xx xx xx xx xxxx xxxxxx xxx…",
+    "text": "2.2 表格比较（ bad-good ） - 其他素材 xxxxxxxxxx xx xx xx xx xx xx xxxx xxxxxx xxxxx xxxxx xx xx xx xxxx xxx xxxx xxxxx xxx xxx xx xx xxxxx xx xxxx xxxx xxx xxx xxx xx xxxx x x x x x x xxxxxxxx ） x x x x x x xxxxxx x x x x x x xxxxxxx x x x x x x xxxx xxxxx xxx xxx xxx xxx xxx xxxxxxxx xxxxxx x xxxxx xxxxx x x x xxxxxxxx x xxxxx xxxxx xxxxx xxxxx x xxxx xxxxxxxxxx x x xxxxx x x x xxxxxxxxx x xxxxx xxxxx x x x xxxxxx x x x x x x xxxxxxx x x x x x x 其他素材"
+  },
+  {
+    "slide": 18,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~3 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~3 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~3 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 19,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "水准 / 规模 / 时间轴阶梯图",
+    "title": "3.1 水准 / 规模 / 时间轴阶梯图 2024 2025 2026 2027",
+    "title_short": "3.1 水准 / 规模 / 时间轴阶梯图 2024 2025 2026 2027",
+    "text": "3.1 水准 / 规模 / 时间轴阶梯图 2024 2025 2026 2027 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 20,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "水准 / 规模 / 时间轴阶梯图",
+    "title": "3.1 水准 / 规模 / 时间轴阶梯图 02 03 04 01 ［現在］ ［ 1 年後］ ［ 5 年後］ ［ 10 年後］ xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx",
+    "title_short": "3.1 水准 / 规模 / 时间轴阶梯图 02 03 04 01 ［現在］ ［ 1 年後］ ［ 5 年後］ ［ 10 年後］ xxxxxxxxx…",
+    "text": "3.1 水准 / 规模 / 时间轴阶梯图 02 03 04 01 ［現在］ ［ 1 年後］ ［ 5 年後］ ［ 10 年後］ xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx xxxxxxxxx 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 21,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "三层面图",
+    "title": "XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX 3.2 三层面图 XXXXXXXXXXXXXXX",
+    "title_short": "XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX 3.2 三层面图 XXXXXXXXXXXXXXX",
+    "text": "XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX 3.2 三层面图 XXXXXXXXXXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 22,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "三层面图",
+    "title": "3.2 三层面图 Value Time Horizon 1 Maintain and defend core business 1-3 years Horizon 2 Foster emerging 3-5 years Horizon 3 Seed future business (es) >5 years 24~26 27~29 2030~",
+    "title_short": "3.2 三层面图 Value Time Horizon 1 Maintain and defend core business 1-3 year…",
+    "text": "3.2 三层面图 Value Time Horizon 1 Maintain and defend core business 1-3 years Horizon 2 Foster emerging 3-5 years Horizon 3 Seed future business (es) >5 years 24~26 27~29 2030~ 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 23,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "日程表、时间轴",
+    "title": "3.3 日程表、时间轴 2024 2025 2026 2027 XX XX XXX XXXXX XXX XXX XXX XXXX XXXX XXX XXX XX",
+    "title_short": "3.3 日程表、时间轴 2024 2025 2026 2027 XX XX XXX XXXXX XXX XXX XXX XXXX XXXX XX…",
+    "text": "3.3 日程表、时间轴 2024 2025 2026 2027 XX XX XXX XXXXX XXX XXX XXX XXXX XXXX XXX XXX XX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 24,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "日程表、时间轴",
+    "title": "3.3 日程表、时间轴",
+    "title_short": "3.3 日程表、时间轴",
+    "text": "3.3 日程表、时间轴 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 Milestone 2 Milestone 4 Milestone 3 Milestone 1 XXXXXXXX XXXXXXXX dd.mm XXXX dd.mm XXXX dd.mm XXXX dd.mm XXXX dd.mm XXXX XXXX dd.mm"
+  },
+  {
+    "slide": 25,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "T-map",
+    "title": "3.4 T-map 2024 2025 2026 2027 2028 产品路线 供应链建设 国内业务 海外业务 XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX",
+    "title_short": "3.4 T-map 2024 2025 2026 2027 2028 产品路线 供应链建设 国内业务 海外业务 XXXXXX XXXXXXX X…",
+    "text": "3.4 T-map 2024 2025 2026 2027 2028 产品路线 供应链建设 国内业务 海外业务 XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX XXXXXX XXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 26,
+    "kind": "case",
+    "family": "阶段阶梯",
+    "subtype": "T-map",
+    "title": "3.4 T-map",
+    "title_short": "3.4 T-map",
+    "text": "3.4 T-map 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 2021 人力 资本 2022 2023 2024 2025 组织 资本 信息 资本 XX XX XX 集团市值 1528 亿港元 绿色能源行业的华为 真正全球化企业 贸易网络 信息体系 2 个大宗商品 / 贵金属完整布局 情报信息 网络体系 全面新能源 解决方案 二三轮市场第一 汽车电池前三 组织架构 优化 会员闭环 运营体系 品牌 全球化 XXXX 营销 组织模式 全国回收网络 份额 15% 内控审计 数据平台 互联网协同 办公平台 产业互联网 平台一期 全面预算 平台一期 全面预算 平台二期 产业互联网 平台二期 集成供应链 平台一期 集成供应链 平台二期 生态圈客户 运营平台 临港、香港 私募基金 多层次产业 投资闭环 集团市值 550 亿港元 集团市值 750 亿港元 集团市值 1000 亿港元 集团市值 1200 亿港元 3 家上市平台 1 家上市平台 安环智慧 门户系统 融资额 100 亿 融资额 200 亿 融资额 300 亿 融资额 400 亿 资产管理 规模 400 亿 成立 基金公司 财务公司 牌照 大数据风控 平台 成立 MEA 公司 采购数智化 系统 内控文化 核心岗位人才 保有率 100% 平台化组织 长短期 激励体系 HR 三支柱 体系 多层级绩效 管理体系 XXXX 大学 对外经营 培养事业 领袖 300 人 培养产业 领袖 50 人 培养商业 领袖 10 人 事业部人才 梯队建设 全球化水平 薪酬管理体系 完善的人才 梯队体系 汽车后市场 业务框架 汽车电池研发 体系 多层次汽车 后市场体系 三个铅酸 海外办事处 电商渠道 融合 回销一体化 全网营销 平台 十个铅酸 海外办事处 通过电商渠道 改造线下门店 5GWh 年 锂电产能 3GWh 年 锂电产能 3.5GWh 年 锂电产能 高容量磷酸 铁锂开发完成 智慧能源系统 集成能力 独立的集成 生产基地 充换电 业务试点 新能源电力 工程业务 产业互联网 优化和引流 XXXX 产业 园复制推广 国家高新技术 企业资格 产业互联网 Maas 平台 网络货运 Saas 平台 1 家货运公司 2 家产业链公司 南太湖科技城 产值 100 亿 贸易金融 互通模式 孵化平台 搭建 参股 找铅网 国家 5A 级物流企业 PTA 产业链 整合项目 人力数字化 二期 ERP 建设 数字化与智能 制造管理 拓展 3 个新兴 产业项目 拓展 3 个新兴 产业项目 拓展 4 个新兴 产业项目 技术创新 管理平台 全球资源 交互平台 全球资源 交互平台 PLA 项目 工业 AI 业务模块 1 家上市平台 2 家上市平台 南太湖产业园 PVC 项目投产 搭建精细化 加工平台 铅回收网点 2000 家 尼日利亚项目 运营 线上回收平台 运营 铅回收网点 3000 家 用户数字化 模式成熟 管控模式 优化"
+  },
+  {
+    "slide": 27,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~4 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~4 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~4 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 28,
+    "kind": "case",
+    "family": "先后流程",
+    "subtype": "横向流程、推导",
+    "title": "4.1 横向流程、推导 XXXXXX XXXXXX",
+    "title_short": "4.1 横向流程、推导 XXXXXX XXXXXX",
+    "text": "4.1 横向流程、推导 XXXXXX XXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXXX XXXXXX"
+  },
+  {
+    "slide": 29,
+    "kind": "case",
+    "family": "先后流程",
+    "subtype": "横向流程、推导",
+    "title": "4.1 横向流程、推导",
+    "title_short": "4.1 横向流程、推导",
+    "text": "4.1 横向流程、推导 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 xxxxxxxxxxx xx xxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxx xxxxxxxxxxxxxxxxxx xxxxx xx xxxxxxx xx xxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxx xxxxx xxxxx xx xxxxxxxxx xx xxxxxxxxxxxx ／ xxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxx xxxPWxxxxx xxxxxxxxxxx xxxxxxxxxx xx xxxxxxxxx xx xxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxxxx xxxxxxxx xxxxxxxxxx xxxxxxxxx xx xxxx xxxx xxxxxxxxxxxxxx"
+  },
+  {
+    "slide": 30,
+    "kind": "case",
+    "family": "先后流程",
+    "subtype": "纵向流程",
+    "title": "4.2 纵向流程 XXXXX XXXXX XXXXX XXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX",
+    "title_short": "4.2 纵向流程 XXXXX XXXXX XXXXX XXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXX…",
+    "text": "4.2 纵向流程 XXXXX XXXXX XXXXX XXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 1 2 3 3 XXX XXXXX"
+  },
+  {
+    "slide": 31,
+    "kind": "case",
+    "family": "先后流程",
+    "subtype": "纵向流程",
+    "title": "4.2 纵向流程",
+    "title_short": "4.2 纵向流程",
+    "text": "4.2 纵向流程 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 At eos feugiat dolore dolor amet accusam nonummy nonumy. Click to add text 01 Diam sit ut tation sed eirmod consetetur consetetur ipsum. Click to add text 02 Consequat qui sed ipsum magna et duo molestie nihil. Click to add text 03 Ipsum et accumsan eos zzril diam facer doming dolor. Click to add text 04 Magna liber justo sit aliquyam ipsum sit lorem ut invidunt. Click to add text 05 Eirmod sit diam accusam et lorem nonumy nonumy magna. Click to add text 06"
+  },
+  {
+    "slide": 32,
+    "kind": "case",
+    "family": "先后流程",
+    "subtype": "输入输出图",
+    "title": "4.3 输入输出图 XXXXXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXXXXX XXXXXXXXX XXXXXXXXX",
+    "title_short": "4.3 输入输出图 XXXXXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXXXXX XXXXXXXXX XXXXXX…",
+    "text": "4.3 输入输出图 XXXXXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXXXXX XXXXXXXXX XXXXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 INPUT OUTPUT PRESS"
+  },
+  {
+    "slide": 33,
+    "kind": "case",
+    "family": "先后流程",
+    "subtype": "异形流程、商业模式、交互",
+    "title": "4.4 异形流程、商业模式、交互 XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX",
+    "title_short": "4.4 异形流程、商业模式、交互 XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX…",
+    "text": "4.4 异形流程、商业模式、交互 XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX XXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 上游 中游 下游"
+  },
+  {
+    "slide": 34,
+    "kind": "case",
+    "family": "先后流程",
+    "subtype": "异形流程、商业模式、交互",
+    "title": "4.4 异形流程、商业模式、交互 XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX",
+    "title_short": "4.4 异形流程、商业模式、交互 XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX XXXXXXX…",
+    "text": "4.4 异形流程、商业模式、交互 XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 35,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~5 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~5 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~5 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 36,
+    "kind": "case",
+    "family": "闭环",
+    "subtype": "步骤循环",
+    "title": "5.1 步骤循环 XXX XXXXX",
+    "title_short": "5.1 步骤循环 XXX XXXXX",
+    "text": "5.1 步骤循环 XXX XXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 37,
+    "kind": "case",
+    "family": "闭环",
+    "subtype": "步骤循环",
+    "title": "5.1 步骤循环",
+    "title_short": "5.1 步骤循环",
+    "text": "5.1 步骤循环 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 STEP1 STEP2 STEP3 STEP4"
+  },
+  {
+    "slide": 38,
+    "kind": "case",
+    "family": "闭环",
+    "subtype": "步骤循环",
+    "title": "5.1 步骤循环",
+    "title_short": "5.1 步骤循环",
+    "text": "5.1 步骤循环 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 分析 方案实施 效果监测"
+  },
+  {
+    "slide": 39,
+    "kind": "case",
+    "family": "闭环",
+    "subtype": "因果回路",
+    "title": "5.2 因果回路 XXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXX",
+    "title_short": "5.2 因果回路 XXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXX",
+    "text": "5.2 因果回路 XXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXX XXXXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 40,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~6 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~6 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~6 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 41,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "金字塔、冰山图",
+    "title": "6.1 金字塔、冰山图 XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX",
+    "title_short": "6.1 金字塔、冰山图 XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX XXXXXXX…",
+    "text": "6.1 金字塔、冰山图 XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXXxXXXXXxX XXXXXXXXXXXXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXX XXXX"
+  },
+  {
+    "slide": 42,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "金字塔、冰山图",
+    "title": "6.1 金字塔、冰山图",
+    "title_short": "6.1 金字塔、冰山图",
+    "text": "6.1 金字塔、冰山图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 xxxxxxxxx xxxxxx xxx xx xxxxx xxxxx xxxxx xxx xx x xxxxx x xxxxxx x xx x xxx x xxxxx x xxxxx x xxx x xxx xxxxxx xxxxxxxxxx xxxxx x xxx xxxxxx xxxx xx x xx xxxx xx xxx xxxxxxxxxxx xxxx xxx xx xxxxxxxxx xxxxxx x 200 xx xxxxxxxx x xxx xxxxxxxxx"
+  },
+  {
+    "slide": 43,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "树状 / 架构图，鱼骨图",
+    "title": "6.2 树状 / 架构图，鱼骨图",
+    "title_short": "6.2 树状 / 架构图，鱼骨图",
+    "text": "6.2 树状 / 架构图，鱼骨图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 44,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "树状 / 架构图，鱼骨图",
+    "title": "6.2 树状 / 架构图，鱼骨图",
+    "title_short": "6.2 树状 / 架构图，鱼骨图",
+    "text": "6.2 树状 / 架构图，鱼骨图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Inser Text Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Insert text here Content 1 Content 1 Content 2 Content 2 Content 3 Content 3 Content 4 Content 4"
+  },
+  {
+    "slide": 45,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "房子图",
+    "title": "6.3 房子图 20XX 20XX 20XX 20XX 20XX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXX XXXX XXXXXXXX XXXXXXXX XXXXXXXX XXXXX XXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXx",
+    "title_short": "6.3 房子图 20XX 20XX 20XX 20XX 20XX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXX XXX…",
+    "text": "6.3 房子图 20XX 20XX 20XX 20XX 20XX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXX XXXX XXXXXXXX XXXXXXXX XXXXXXXX XXXXX XXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXx 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 46,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "房子图",
+    "title": "6.3 房子图",
+    "title_short": "6.3 房子图",
+    "text": "6.3 房子图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 使命与愿景 XXXXXXXX 一年目标 XXXX 三年目标 XX 第一增长曲线（碗里） XXXX 可持续核心优势 ➊ XXXX 年度必赢之仗 ➊ XXXXX 组织 第二增长曲线（锅里） XXXX 可持续核心优势 ➋ XXXX 年度必赢之仗 ➋ XXX XX 机制 第三增长曲线（田里） XXXX 可持续核心优势 ➌ XXXX 年度必赢之仗 ➌ XXXX 人才 经营目标 主要战场 （业务组合） 如何致胜 ( 强化优势 ) 企业所长 ( 优势 ) 客户所依 ( 价值 ) 对手难敌 ( 竞争 ) 年度必赢之仗 （关键举措） 落地保障"
+  },
+  {
+    "slide": 47,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "漏斗图",
+    "title": "6.4 漏斗图 XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXX XXXXXXXXXXXXXXx",
+    "title_short": "6.4 漏斗图 XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXXXx XX…",
+    "text": "6.4 漏斗图 XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXXX XXXXXXXXXX XXXXXXXXXXXXXXx 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXX XXXXXX XXXXXX XXXXXX XXXXXX"
+  },
+  {
+    "slide": 48,
+    "kind": "case",
+    "family": "层级",
+    "subtype": "漏斗图",
+    "title": "6.4 漏斗图",
+    "title_short": "6.4 漏斗图",
+    "text": "6.4 漏斗图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXX XXXX XXX XXX XXXX XXXX XXX XXX XXX XXXX XXXX XXXX XXXX XXXX XXXX"
+  },
+  {
+    "slide": 49,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~7 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~7 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~7 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 50,
+    "kind": "case",
+    "family": "定位分布",
+    "subtype": "象限矩阵",
+    "title": "7.1 象限矩阵 XXXXX XXXXX XX XX XX XX",
+    "title_short": "7.1 象限矩阵 XXXXX XXXXX XX XX XX XX",
+    "text": "7.1 象限矩阵 XXXXX XXXXX XX XX XX XX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 51,
+    "kind": "case",
+    "family": "定位分布",
+    "subtype": "象限矩阵",
+    "title": "7.1 象限矩阵",
+    "title_short": "7.1 象限矩阵",
+    "text": "7.1 象限矩阵 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 xxx xxx xxx xxx xxxxxxxxxxxxxxxxxxx xxxxxxxxxxx xxxxxx xxxxxxx xxxxxxx xxxx xxxx xxx xxxxxxx xxxxxxxx xx xxxxxxxx xxxxxxxxxx xxxxxxx xxxxxxxx xxxxxxx xxxxx xxxxxx"
+  },
+  {
+    "slide": 52,
+    "kind": "case",
+    "family": "定位分布",
+    "subtype": "程度矩阵、风险矩阵",
+    "title": "7.2 程度矩阵、风险矩阵 XXXXX XX XX XX XX XX XX XXXXX",
+    "title_short": "7.2 程度矩阵、风险矩阵 XXXXX XX XX XX XX XX XX XXXXX",
+    "text": "7.2 程度矩阵、风险矩阵 XXXXX XX XX XX XX XX XX XXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 53,
+    "kind": "case",
+    "family": "定位分布",
+    "subtype": "程度矩阵、风险矩阵",
+    "title": "7.2 程度矩阵、风险矩阵",
+    "title_short": "7.2 程度矩阵、风险矩阵",
+    "text": "7.2 程度矩阵、风险矩阵 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 B A D high C low high low Dimenision B Dimension A 7 6 8 5 4 2 1 3 1 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX 2 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX 3 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX 4 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX 5 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX 6 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX 7 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX 8 – XXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "slide": 54,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~8 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~8 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~8 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 55,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "韦恩图",
+    "title": "8.1 韦恩图",
+    "title_short": "8.1 韦恩图",
+    "text": "8.1 韦恩图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 56,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "韦恩图",
+    "title": "8.1 韦恩图",
+    "title_short": "8.1 韦恩图",
+    "text": "8.1 韦恩图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 Customer/Prospects’ Needs & Desires What your best prospect really wants What you do very well Who Cares ? Don’t Go there ? You VP Lives Here Dormant Stakeholder Discretionary Stakeholder Demanding Stakeholder Dependent Stakeholder Dangerous Stakeholder Dominant Stakeholder Definitive Stakeholder Legitimacy Urgency Power"
+  },
+  {
+    "slide": 57,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "堆积韦恩图、堆积矩阵图",
+    "title": "8.2 堆积韦恩图、堆积矩阵图 XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX",
+    "title_short": "8.2 堆积韦恩图、堆积矩阵图 XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX",
+    "text": "8.2 堆积韦恩图、堆积矩阵图 XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 58,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "堆积韦恩图、堆积矩阵图",
+    "title": "8.2 堆积韦恩图、堆积矩阵图",
+    "title_short": "8.2 堆积韦恩图、堆积矩阵图",
+    "text": "8.2 堆积韦恩图、堆积矩阵图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 Commercial terms Process optimisation Compliance and monitoring Cash culture and manage 01 02 03 04 XXXX XXX XXX XXX XXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXx XXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXX XXX"
+  },
+  {
+    "slide": 59,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "堆积扇形图、热力图",
+    "title": "8.3 堆积扇形图、热力图",
+    "title_short": "8.3 堆积扇形图、热力图",
+    "text": "8.3 堆积扇形图、热力图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 60,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "堆积扇形图、热力图",
+    "title": "8.3 堆积扇形图、热力图",
+    "title_short": "8.3 堆积扇形图、热力图",
+    "text": "8.3 堆积扇形图、热力图 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 xxx xxxxxxx xxxxxxxxxxxx xxxxxx xxxxxxxxxxxx xxxxxx xxxx xx"
+  },
+  {
+    "slide": 61,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "扩大，Zoom",
+    "title": "8.4 扩大， Zoom 系列 1 系列 2 系列 3 系列 XXX XXX XXX XXX 23 XXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXx XXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXx XXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXx XXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXx",
+    "title_short": "8.4 扩大， Zoom 系列 1 系列 2 系列 3 系列 XXX XXX XXX XXX 23 XXXXXXXXXX XXXXXXXXXXX…",
+    "text": "8.4 扩大， Zoom 系列 1 系列 2 系列 3 系列 XXX XXX XXX XXX 23 XXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXx XXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXx XXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXx XXXXXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXx 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXXXXXXX XXXXXXXXXXXXXXx"
+  },
+  {
+    "slide": 62,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "扩大，Zoom",
+    "title": "8.4 扩大， Zoom",
+    "title_short": "8.4 扩大， Zoom",
+    "text": "8.4 扩大， Zoom 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXXXXXXXXX XXXXXXXXx XXXXXXXXXXXx XXXXXXXXXXXXXXx XXXXXXXx XXXXXXXx XXXXXXXXXXXXxx XXXXXXXXXXXXXXx XXXXXXXXXXXXXXXXXXXXx XXXXXXXXXXXXXXXXx XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXXXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX"
+  },
+  {
+    "slide": 63,
+    "kind": "case",
+    "family": "包含重叠",
+    "subtype": "扩大，Zoom",
+    "title": "8.4 扩大， Zoom",
+    "title_short": "8.4 扩大， Zoom",
+    "text": "8.4 扩大， Zoom 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXx XXXX XXXXXX XXXXXX XXXXXX XXXXXXXXX XXX"
+  },
+  {
+    "slide": 64,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~9 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~9 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~9 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 65,
+    "kind": "case",
+    "family": "公式",
+    "subtype": "乘法，加法",
+    "title": "9.1 乘法，加法",
+    "title_short": "9.1 乘法，加法",
+    "text": "9.1 乘法，加法 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 XXXXXXXXXX XXXXXXXXXXXXX XXXXXXXXXXXXX"
+  },
+  {
+    "slide": 66,
+    "kind": "case",
+    "family": "公式",
+    "subtype": "乘法，加法",
+    "title": "9.1 乘法，加法",
+    "title_short": "9.1 乘法，加法",
+    "text": "9.1 乘法，加法 并列 比较 阶段 流程 闭环 层级 分布 包含 公式 A XXXXXXXXXXXXXX 1 2 XXXXXXXXXXXXXX XXXXXXXXXXXXXX B XXXXXXXXXXXXXX 3 4 XXXXXXXXXXXXXX XXXXXXXXXXXXXX"
+  },
+  {
+    "slide": 67,
+    "kind": "case",
+    "family": "公式",
+    "subtype": "乘法，加法",
+    "title": "... XXXXXXXX 1 XXXXXXXX 2 XXXXXXXX 3 XXXXXXXX 4",
+    "title_short": "... XXXXXXXX 1 XXXXXXXX 2 XXXXXXXX 3 XXXXXXXX 4",
+    "text": "... XXXXXXXX 1 XXXXXXXX 2 XXXXXXXX 3 XXXXXXXX 4"
+  },
+  {
+    "slide": 68,
+    "kind": "case",
+    "family": "公式",
+    "subtype": "乘法，加法",
+    "title": "... 变现 吸引 锁定 LOCK C harge Hook",
+    "title_short": "... 变现 吸引 锁定 LOCK C harge Hook",
+    "text": "... 变现 吸引 锁定 LOCK C harge Hook"
+  },
+  {
+    "slide": 69,
+    "kind": "case",
+    "family": "公式",
+    "subtype": "函数关系",
+    "title": "9.2 函数关系 y=f ( x 1 ， x 2 ， x 3 ， x 4 ,….) +e 控制结果 控制变量 1 控制变量 2 控制变量 3 控制变量 4 控制误差 XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX 驱动因子 控制方案",
+    "title_short": "9.2 函数关系 y=f ( x 1 ， x 2 ， x 3 ， x 4 ,….) +e 控制结果 控制变量 1 控制变量 2 控制变量 3 控…",
+    "text": "9.2 函数关系 y=f ( x 1 ， x 2 ， x 3 ， x 4 ,….) +e 控制结果 控制变量 1 控制变量 2 控制变量 3 控制变量 4 控制误差 XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX XXXXXX 驱动因子 控制方案 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 70,
+    "kind": "overview",
+    "family": "总目录",
+    "subtype": null,
+    "title": "~ 常见 Slide 图示结构 ~9 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系",
+    "title_short": "~ 常见 Slide 图示结构 ~9 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横…",
+    "text": "~ 常见 Slide 图示结构 ~9 1. 并列 1.1 纵向并列 1.2 横向并列 1.3 网格并列 1.4 发散并列 2. 比较 2.1 横向项目比较（ before-after ） 2.2 表格比较（ bad-good ） 3. 阶段阶梯 3.1 水准 / 规模 / 时间轴阶梯图 3.2 三层面图 3.3 日程表、时间轴 3.4 T-map 4. 先后流程 4.1 横向流程、推导 4.2 纵向流程 4.3 输入输出图 4.4 异形流程、商业模式、交互 5. 闭环 5.1 步骤循环 5.2 因果回路 6. 层级 6.1 金字塔、冰山图 6.2 树状 / 架构图，鱼骨图 6.3 房子图 6.4 漏斗图 7. 定位分布 7.1 象限矩阵 7.2 程度矩阵、风险矩阵 8. 包含重叠 8.1 韦恩图 8.2 堆积韦恩图、堆积矩阵图 8.3 堆积扇形图、热力图 8.4 扩大， Zoom 9. 公式 9.1 乘法，加法 9.2 函数关系 并列 比较 阶段 流程 闭环 层级 分布 包含 公式"
+  },
+  {
+    "slide": 71,
+    "kind": "closing",
+    "family": "结语",
+    "subtype": null,
+    "title": "高级页面的图示藏于页面结构之中，是图示关系的组合、变形",
+    "title_short": "高级页面的图示藏于页面结构之中，是图示关系的组合、变形",
+    "text": "高级页面的图示藏于页面结构之中，是图示关系的组合、变形"
+  }
+]

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs" / "ai-video-papers-20260430"
 PDF_DIR = OUT / "pdfs"
 RAW_DIR = OUT / "raw"
+SELECT_LIMIT = 40
 
 ARXIV_API = "https://export.arxiv.org/api/query"
 NS = {
@@ -33,12 +34,63 @@ QUERIES = [
 ]
 
 MANUAL_IDS = [
+    "2604.07823",  # LPM 1.0 / Anuttacon
     "2604.14148",  # Seedance 2.0
     "2503.20314",  # Wan
     "2412.03603",  # HunyuanVideo
     "2410.13720",  # Movie Gen
     "2408.06072",  # CogVideoX
+    "2412.07730",  # STIV
+    "2503.07598",  # VACE
+    "2504.13074",  # SkyReels-V2
+    "2504.12626",  # FramePack
+    "2505.13211",  # MAGI-1
+    "2503.09642",  # Open-Sora 2.0
+    "2412.00131",  # Open-Sora Plan
+    "2412.20404",  # Open-Sora
 ]
+
+MANUAL_FALLBACKS = {
+    "2604.07823": {
+        "arxiv_id": "2604.07823",
+        "title": "LPM 1.0: Video-based Character Performance Model",
+        "authors": [
+            "Ailing Zeng",
+            "Casper Yang",
+            "Chauncey Ge",
+            "Eddie Zhang",
+            "Garvey Xu",
+            "Gavin Lin",
+            "Gilbert Gu",
+            "Jeremy Pi",
+            "Leo Li",
+            "Mingyi Shi",
+            "Shawn Wang",
+            "Sheng Bi",
+            "Steven Tang",
+            "Thorn Hang",
+            "Tobey Guo",
+            "Vincent Li",
+            "Xin Tong",
+            "Yikang Li",
+            "Yuchen Sun",
+            "Yue Zhao",
+            "Yuhan Lu",
+            "Yuwei Li",
+            "Zane Zhang",
+            "Zeshi Yang",
+            "Zi Ye",
+        ],
+        "published": "2026-04-09T05:26:09Z",
+        "updated": "2026-04-14T22:09:01Z",
+        "abstract": "Performance, the externalization of intent, emotion, and personality through visual, vocal, and temporal behavior, is what makes a character alive. Learning such performance from video is a promising alternative to traditional 3D pipelines. However, existing video models struggle to jointly achieve high expressiveness, real-time inference, and long-horizon identity stability, a tension we call the performance trilemma. Conversation is the most comprehensive performance scenario, as characters simultaneously speak, listen, react, and emote while maintaining identity over time. To address this, we present LPM 1.0 (Large Performance Model), focusing on single-person full-duplex audio-visual conversational performance. Concretely, we build a multimodal human-centric dataset through strict filtering, speaking-listening audio-video pairing, performance understanding, and identity-aware multi-reference extraction; train a 17B-parameter Diffusion Transformer (Base LPM) for highly controllable, identity-consistent performance through multimodal conditioning; and distill it into a causal streaming generator (Online LPM) for low-latency, infinite-length interaction. At inference, given a character image with identity-aware references, LPM 1.0 generates listening videos from user audio and speaking videos from synthesized audio, with text prompts for motion control, all at real-time speed with identity-stable, infinite-length generation. LPM 1.0 thus serves as a visual engine for conversational agents, live streaming characters, and game NPCs. To systematically evaluate this setting, we propose LPM-Bench, the first benchmark for interactive character performance. LPM 1.0 achieves state-of-the-art results across all evaluated dimensions while maintaining real-time inference.",
+        "categories": ["cs.CV", "cs.AI", "cs.MM"],
+        "primary_category": "cs.CV",
+        "abs_url": "https://arxiv.org/abs/2604.07823",
+        "pdf_url": "https://arxiv.org/pdf/2604.07823v2",
+        "source_queries": ["manual_fallback"],
+    }
+}
 
 POSITIVE = [
     "video generation",
@@ -140,7 +192,7 @@ def parse_arxiv_feed(raw: str, source_query: str) -> list[dict]:
     papers = []
     for entry in root.findall("atom:entry", NS):
         abs_url = entry.findtext("atom:id", default="", namespaces=NS).strip()
-        arxiv_id = abs_url.rsplit("/", 1)[-1].replace("v1", "").replace("v2", "").replace("v3", "").replace("v4", "").replace("v5", "")
+        arxiv_id = re.sub(r"v\d+$", "", abs_url.rsplit("/", 1)[-1])
         links = entry.findall("atom:link", NS)
         pdf_url = ""
         for link in links:
@@ -209,22 +261,38 @@ def download_pdf(paper: dict) -> dict:
         return {"arxiv_id": paper["arxiv_id"], "status": "no_pdf_url"}
     clean_id = paper["arxiv_id"].replace("/", "_")
     path = PDF_DIR / f"{clean_id}.pdf"
-    if path.exists() and path.stat().st_size > 20_000:
+    if is_complete_pdf(path):
         return {"arxiv_id": paper["arxiv_id"], "status": "skipped", "path": str(path), "bytes": path.stat().st_size}
     try:
         req = urllib.request.Request(pdf_url, headers={"User-Agent": "Mozilla/5.0 ai-video-paper-crawler/20260430"})
         with urllib.request.urlopen(req, timeout=90) as resp:
             data = resp.read()
-        path.write_bytes(data)
+        tmp = path.with_suffix(".pdf.part")
+        tmp.write_bytes(data)
+        if b"%%EOF" not in data[-4096:]:
+            return {"arxiv_id": paper["arxiv_id"], "status": "failed", "error": "downloaded PDF missing EOF marker", "url": pdf_url, "bytes": len(data)}
+        tmp.replace(path)
         return {"arxiv_id": paper["arxiv_id"], "status": "success", "path": str(path), "bytes": len(data)}
     except Exception as exc:
         return {"arxiv_id": paper["arxiv_id"], "status": "failed", "error": str(exc), "url": pdf_url}
 
 
+def is_complete_pdf(path: Path) -> bool:
+    if not path.exists() or path.stat().st_size <= 20_000:
+        return False
+    try:
+        with path.open("rb") as fh:
+            fh.seek(max(0, path.stat().st_size - 4096))
+            tail = fh.read()
+        return b"%%EOF" in tail
+    except OSError:
+        return False
+
+
 def existing_pdf_status(paper: dict) -> dict:
     clean_id = paper["arxiv_id"].replace("/", "_")
     path = PDF_DIR / f"{clean_id}.pdf"
-    if path.exists() and path.stat().st_size > 20_000:
+    if is_complete_pdf(path):
         return {"arxiv_id": paper["arxiv_id"], "status": "exists", "path": str(path), "bytes": path.stat().st_size}
     return {"arxiv_id": paper["arxiv_id"], "status": "missing", "url": paper.get("pdf_url", "")}
 
@@ -304,7 +372,7 @@ def write_review(selected: list[dict]) -> None:
         "",
     ]
 
-    must_read_ids = {"2604.14148", "2503.20314", "2412.03603", "2410.13720", "2408.06072"}
+    must_read_ids = {"2604.07823", "2604.14148", "2503.20314", "2412.03603", "2410.13720", "2408.06072"}
     must = [p for p in selected if p["arxiv_id"].split("v")[0] in must_read_ids]
     for paper in must[:8]:
         lines += [
@@ -353,6 +421,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-downloads", type=int, default=24)
     parser.add_argument("--skip-download", action="store_true")
+    parser.add_argument("--manual-only", action="store_true")
     args = parser.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -360,21 +429,31 @@ def main() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
 
     all_papers: dict[str, dict] = {}
-    for name, query, max_results in QUERIES:
-        print(f"[query] {name}: {query}", flush=True)
+    if not args.manual_only:
+        for name, query, max_results in QUERIES:
+            print(f"[query] {name}: {query}", flush=True)
+            try:
+                papers = arxiv_query(name, query, max_results)
+            except Exception as exc:
+                print(f"[warn] query failed {name}: {exc}")
+                continue
+            print(f"[query] {name}: {len(papers)} papers", flush=True)
+            for paper in papers:
+                key = paper["arxiv_id"].split("v")[0]
+                if key in all_papers:
+                    all_papers[key]["source_queries"].extend(paper["source_queries"])
+                else:
+                    all_papers[key] = paper
+            time.sleep(3)
+
+    existing_path = OUT / "papers.json"
+    if existing_path.exists():
         try:
-            papers = arxiv_query(name, query, max_results)
+            for paper in json.loads(existing_path.read_text(encoding="utf-8")):
+                key = re.sub(r"v\d+$", "", paper["arxiv_id"])
+                all_papers.setdefault(key, paper)
         except Exception as exc:
-            print(f"[warn] query failed {name}: {exc}")
-            continue
-        print(f"[query] {name}: {len(papers)} papers", flush=True)
-        for paper in papers:
-            key = paper["arxiv_id"].split("v")[0]
-            if key in all_papers:
-                all_papers[key]["source_queries"].extend(paper["source_queries"])
-            else:
-                all_papers[key] = paper
-        time.sleep(3)
+            print(f"[warn] failed loading existing papers.json: {exc}", flush=True)
 
     try:
         print(f"[query] manual_ids: {', '.join(MANUAL_IDS)}", flush=True)
@@ -386,6 +465,9 @@ def main() -> None:
                 all_papers[key] = paper
     except Exception as exc:
         print(f"[warn] manual id query failed: {exc}")
+        for key, paper in MANUAL_FALLBACKS.items():
+            if key not in all_papers:
+                all_papers[key] = paper
 
     scored = []
     for paper in all_papers.values():
@@ -398,7 +480,7 @@ def main() -> None:
             scored.append(paper)
 
     scored.sort(key=lambda p: (p["score"], p.get("published", "")), reverse=True)
-    selected = scored[:36]
+    selected = scored[:SELECT_LIMIT]
 
     (OUT / "papers.json").write_text(json.dumps(selected, ensure_ascii=False, indent=2), encoding="utf-8")
     write_review(selected)

@@ -22,6 +22,8 @@ gpt-image -p "PROMPT" [-f OUT] [-i REF...] [-m MASK] [options]
 
 Reads `OPENAI_API_KEY` from env. Writes to `OUT` (or auto-named `YYYY-MM-DD-HH-MM-SS-<slug>.png` in `./fig/` or cwd). Prints output path(s) on stdout. Exit 0 on success, 1 on API error, 2 on bad args / missing key.
 
+Default output for this skill is `high` quality at `4k` (`3840x2160`) unless you override `--size` or `--quality`.
+
 ## CLI flags (complete reference)
 
 | Flag | Type / Values | Default | Applies to | Description |
@@ -32,7 +34,7 @@ Reads `OPENAI_API_KEY` from env. Writes to `OUT` (or auto-named `YYYY-MM-DD-HH-M
 | `-m, --mask` | path | — | edits | Alpha-channel PNG mask. Opaque pixels are preserved, transparent pixels are regenerated. Edits endpoint only — requires `-i`. |
 | `--input-fidelity` | `low` \| `high` | — | edits | Controls how closely the output tracks the reference. Supported on `gpt-image-1` and `gpt-image-1.5`. `gpt-image-2` rejects this parameter, so the CLI strips it locally before calling the API. |
 | `--model` | str | `gpt-image-2` | both | Model ID. Fallbacks: `gpt-image-1.5`, `gpt-image-1`, `gpt-image-1-mini`. |
-| `--size` | literal / shortcut | `1024x1024` | both | Literals: `1024x1024`, `1536x1024`, `1024x1536`, `2048x2048`, `2048x1152`, `3840x2160`, `2160x3840`, or any 16-px multiple up to 3840 max edge (3:1 ratio cap, 655k–8.3M total pixels). Shortcuts: `1k` `2k` `4k` `portrait` `landscape` `square` `wide` `tall`. |
+| `--size` | literal / shortcut | `4k` | both | Literals: `1024x1024`, `1536x1024`, `1024x1536`, `2048x2048`, `2048x1152`, `3840x2160`, `2160x3840`, or any 16-px multiple up to 3840 max edge (3:1 ratio cap, 655k–8.3M total pixels). Shortcuts: `1k` `2k` `4k` `portrait` `landscape` `square` `wide` `tall`. |
 | `--quality` | `auto` \| `low` \| `medium` \| `high` | `high` | both | Cost roughly 10× per step. `low` ≈ $0.005/img, `medium` ≈ $0.04, `high` ≈ $0.17. CLI default stays `high`, but agents should choose deliberately: `low` for cheap drafts / large sweeps, `medium` for normal exploration, `high` for final assets, typography, Chinese text, diagrams, or anything shipping-facing. |
 | `-n, --n` | int | `1` | both | Number of images to return. `>1` suffixes filenames `_0`, `_1`, … |
 | `--background` | `auto` \| `opaque` | API default | generations only | `opaque` disables transparent background. |
@@ -70,8 +72,8 @@ Both endpoints accept `gpt-image-2` as of April 2026 — verified against OpenAI
 ## Canonical examples
 
 ```bash
-# 1. Vanilla generate, 1K square, auto quality
-gpt-image -p "a photorealistic convenience store at 10pm"
+# 1. Vanilla generate, 4K widescreen, high quality
+gpt-image -p "a photorealistic convenience store at 10pm" --size 4k --quality high
 
 # 2. 2K portrait poster with exact Chinese text, high quality
 gpt-image \
@@ -119,9 +121,11 @@ When an agent hits exit 1, it should surface the response body verbatim — it u
 
 ## Size picking guide
 
+The default for this skill is 4K widescreen (`3840x2160`) at high quality. Use the table below when you intentionally want a different shape.
+
 | Intent | Size |
 |--------|------|
-| Default / social square | `1024x1024` (1k) |
+| Square / social media post | `1024x1024` (1k) |
 | Mobile screenshot, portrait poster, beauty/skincare | `1024x1536` (portrait) |
 | Landscape photo, gameplay screenshot | `1536x1024` (landscape) |
 | Hi-res print, paper figure | `2048x2048` (2k) |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open Design - 技能体系"
+  short_description: "Design a knowledge-network-plus-skills suite for Open Design."
+  default_prompt: "把 open-design 组织成一套知识网络 + skills 套件，告诉我根目录、子 skill、真源和 bridge 应该怎么分。"

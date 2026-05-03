@@ -64,7 +64,7 @@ These are useful reference points that fit the constraints above:
 | --- | --- | --- |
 | HD portrait | `1024x1536` | Standard portrait option |
 | HD landscape | `1536x1024` | Standard landscape option |
-| Square | `1024x1024` | Good general-purpose default |
+| Square | `1024x1024` | Good square option |
 | 2K / QHD | `2560x1440` | Popular widescreen format and recommended upper reliability boundary for `gpt-image-2` |
 | 4K / UHD | `3840x2160` | Experimental upper-end target. If the max-edge rule is enforced literally as `< 3840`, round down to the nearest valid size such as `3824x2144` |
 

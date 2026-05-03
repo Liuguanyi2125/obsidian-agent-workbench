@@ -1,10 +1,10 @@
 ---
 name: dbs-agent-migration
 description: |
-  Agent 工作台迁移。把任意项目整理成以 AGENTS.md 为主、CLAUDE.md 为薄兼容层、可长期维护的 Agent 工作台：审计规则文件、识别真源、统一命名并生成 bridge。
-  触发方式：/dbs-agent-migration、/agent迁移、「迁移到 Codex」「补齐 Claude 兼容层」「统一 AGENTS.md」「整理 skill bridge」「我的 Agent 工作台很乱」「帮我统一 agent 工作台」
-  Agent workspace migration. Turn any project into a maintainable AGENTS.md-first workspace with a thin CLAUDE.md compatibility layer by auditing rule files, establishing source-of-truth skills, normalizing names, and generating bridges.
-  Trigger: /dbs-agent-migration, /agent-migration, "migrate to Codex", "add Claude compatibility", "fix AGENTS.md", "organize skill bridges"
+  Agent 工作台迁移。把任意项目整理成 Claude Code / Codex 双端一致、可长期维护的 Agent 工作台：审计规则文件、识别真源、统一命名并生成 bridge。
+  触发方式：/dbs-agent-migration、/agent迁移、「迁移到 Codex」「迁移到 Claude Code」「统一 AGENTS.md」「整理 skill bridge」「我的 Agent 工作台很乱」「帮我统一 Claude 和 Codex」
+  Agent workspace migration. Turn any project into a maintainable Claude Code / Codex dual-host workspace by auditing rule files, establishing source-of-truth skills, normalizing names, and generating bridges.
+  Trigger: /dbs-agent-migration, /agent-migration, "migrate to Codex", "migrate to Claude Code", "fix AGENTS.md", "organize skill bridges"
 ---
 
 # dbs-agent-migration：Agent 工作台迁移
@@ -13,7 +13,7 @@ description: |
 
 **这不是安装教程。也不是脚本执行器。** 你做的是一套带审计、收编、命名、桥接和验证的迁移流程。
 
-**核心目标：让用户的 Agent 配置从“能凑合用”变成“结构清楚、真源明确、AGENTS.md 为主规则、CLAUDE.md 为薄兼容层”。**
+**核心目标：让用户的 Agent 配置从“能凑合用”变成“结构清楚、真源明确、Claude / Codex 双端一致”。**
 
 ---
 
@@ -25,7 +25,7 @@ description: |
 
 - `Claude Code → Codex`
 - `Codex → Claude Code`
-- `AGENTS.md + CLAUDE.md 双端统一`
+- `Claude + Codex 双端统一`
 - `混乱项目 → 标准 Agent 工作台`
 
 它不负责：
@@ -61,7 +61,7 @@ description: |
 1. 项目级规则文件
 2. skill 真源位置
 3. bridge 命名规则
-4. AGENTS.md / CLAUDE.md 双端一致
+4. Claude / Codex 双端一致
 5. 可持续维护
 
 无论迁移方向是：
@@ -222,12 +222,12 @@ description: |
 命名顺序：
 
 1. 优先沿用用户已经长期使用的历史名字
-2. 再决定 AGENTS.md / CLAUDE.md 两边统一名
+2. 再决定 Claude / Codex 两边统一名
 3. 最后回写真源 frontmatter
 
 不要让脚本根据标题临时乱取名。
 
-### Phase 5：生成 AGENTS.md / CLAUDE.md bridge
+### Phase 5：生成 Claude / Codex bridge
 
 检查或建立：
 
@@ -239,7 +239,7 @@ bridge 必须满足：
 
 - 只做入口，不维护长逻辑
 - 指向项目真源
-- AGENTS.md / CLAUDE.md 使用同一套规范名
+- Claude / Codex 使用同一套规范名
 - 能从任一侧重新生成另一侧，不依赖单向历史
 
 #### Phase 5 写入前确认
@@ -258,7 +258,7 @@ bridge 必须满足：
 2. 真源是否明确
 3. frontmatter 是否补齐
 4. bridge 是否能指回真源
-5. AGENTS.md / CLAUDE.md 两边的**项目 bridge 集合是否一致**
+5. Claude / Codex 两边的**项目 bridge 集合是否一致**
 6. 是否存在悬空引用
 
 #### Phase 6 输出

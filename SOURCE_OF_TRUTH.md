@@ -238,6 +238,7 @@
 
 | 要找什么 | 权威位置 | 说明 |
 |---|---|---|
+| 独立 Obsidian 知识库 | `outputs/ai做视频/` | 可直接用 Obsidian 打开的《ai做视频》vault，整合核心知识、工作流、提示词、工具模型、前沿知识点、案例拆解、来源和练习 |
 | 主题入口 | `主题/AI生视频.md` | AI 生视频原理、工具格局、提示词控制、工作流、诊断和学习路线 |
 | 剧情短视频课程转写 | `outputs/elevenlabs/video-course-pdf-20260426/transcripts/05-第五节：AI 剧情短视频制作.segmented.md` | 本地 AI 工具课第 5 节，包含剧情短视频从脚本到剪辑的流程 |
 | 数字人课程转写 | `outputs/elevenlabs/video-course-pdf-20260426/transcripts/10-第十节：数字人.segmented.md` | 本地 AI 工具课第 10 节，包含数字人、视频替换、配音和翻译链路 |
@@ -245,6 +246,19 @@
 | 抖音批处理索引 | `outputs/douyin-video-pipeline/dashi-ai-video-79099027493-20260430/batch-index.md` | 每条公开视频的抓取状态、转写和总结入口 |
 | 抖音候选清单 | `outputs/douyin-video-pipeline/dashi-ai-video-79099027493-20260430/candidate-list.json` | 已清理排除项后的强相关候选列表 |
 | MyElc 同合集索引 | `outputs/douyin-video-pipeline/myelc-same-collection-20260429/batch-index.md` | 其中 5 条 AI 视频系统课纳入主知识体系，偏 Agent / AI Coding 的条目不纳入 AI 生视频主线 |
+| 前沿论文索引 | `outputs/ai-video-papers-20260430/paper-index.md` | 2026-04-30 抓取筛选的 AI 生视频硬核技术论文，已补入 Anuttacon / LPM 1.0 |
+| 前沿论文综述 | `outputs/ai-video-papers-20260430/frontier-review.md` | 按基础大模型、文生视频、图生视频、音画同步、视频编辑、长视频和数字人分类的阅读综述 |
+| 前沿论文元数据 | `outputs/ai-video-papers-20260430/papers.json` | 机器可读论文元数据、摘要、主题标签和 arXiv 链接 |
+| 前沿论文 PDF | `outputs/ai-video-papers-20260430/pdfs/` | 已完整下载的论文 PDF；未完整下载的条目保留 arXiv PDF 链接 |
+| 前沿论文 PDF 文本片段 | `outputs/ai-video-papers-20260430/pdf-text-snippets/` | 每篇 PDF 前 8 页抽取文本，用于《ai做视频》论文原子知识网络的关键词匹配 |
+| 《ai做视频》前沿知识点 | `outputs/ai做视频/05-前沿知识点/知识点/` | 从后台技术资料消化出的 37 个可直接阅读的概念节点，不在正文标注论文 |
+| 《ai做视频》前沿知识索引 | `outputs/ai做视频/05-前沿知识点/知识点索引.md` | 前沿知识点的 Obsidian 入口 |
+| 《ai做视频》前沿知识 Canvas | `outputs/ai做视频/05-前沿知识点/知识网络.canvas` | 前沿知识点的 Obsidian Canvas |
+| 《ai做视频》后台技术关系 | `outputs/ai做视频/07-来源与排除/论文来源/论文概念关系.json` | 机器可读的后台技术来源、知识点和关系边；不作为主阅读入口 |
+| 非论文线索记录 | `outputs/ai-video-papers-20260430/non-paper-watchlist.md` | LiblibAI / LibTV / Star-3 Alpha 等产品线索，不进入硬核论文清单，除非后续出现公开论文或技术报告 |
+| 《ai做视频》生成脚本 | `scripts/build_ai_video_obsidian_vault.py` | 从现有主题页、抖音 / MyElc 摘要、论文元数据和来源索引生成独立 Obsidian vault |
+| 《ai做视频》前沿知识网络脚本 | `scripts/build_ai_video_paper_atomic_network.py` | 抽取 PDF 文本片段，生成前沿知识点、后台关系 JSON 和 Canvas；主知识点页不显示论文标注 |
+| 前沿论文抓取脚本 | `scripts/crawl_ai_video_papers.py` | 可续跑的 arXiv 公开 API 抓取、筛选、索引生成和 PDF 下载脚本 |
 
 ## 罗耀 S89 版式设计原理 ElevenLabs 转写 PDF 索引
 
@@ -326,6 +340,8 @@
 | 自由的晶体 Skill 子工具 | `skills/晶体-*` | 顾问思维、结构化表达、单页版式、图表表达、图示模型、文字配色、工具效率、学习系统 8 个子 skill |
 | 自由的晶体 Skill 生成脚本 | `scripts/build_free_crystal_skill_family.cjs` | 从知识网络关系数据生成总入口和 8 个子 skill，并维护桥接映射 |
 | 转写来源索引 | `原始资料/自由的晶体/转写来源索引.md` | 101 个视频转写路径索引，支撑知识网络溯源 |
+| 图示案例原始资料目录 | `原始资料/自由的晶体/图示案例20241014（分享）/` | 2024-10-14 本地补充案例 deck，保留 `PPTX` 副本、课件全文、页码索引和 `slides.json` |
+| 图示案例主题入口 | `主题/自由的晶体/图示结构案例库.md` | 把 9 大图示结构族和常见子类型固定成 Obsidian 可跳转的案例索引 |
 | 知识网络生成脚本 | `scripts/build_free_crystal_knowledge_network.cjs` | 生成原子笔记、分区页、来源索引、Canvas 和关系数据 |
 | 知识网络关系数据 | `outputs/free_crystal_knowledge_network/knowledge_graph.json` | 机器可读的分区、知识点和关系数据 |
 | 输入视频清单 | `outputs/elevenlabs/free-crystal-video-pdf-20260426/inputs/*.txt` | 每个合集的 mp4 输入列表 |

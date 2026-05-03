@@ -1,0 +1,4 @@
+interface:
+  display_name: "文风分析"
+  short_description: "Analyze a text's style DNA with philosophy, rhetoric, and power lenses."
+  default_prompt: "请对这段文本做文风分析，输出六维雷达图、核心矛盾点和可复用的逆向生成提示词。"
