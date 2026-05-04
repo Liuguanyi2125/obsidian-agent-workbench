@@ -1,7 +1,7 @@
 ---
 name: 晶体-顾问思维
 description: |
-  自由的晶体顾问思维子 skill。Use when the user asks about 商业PPT, 工作型PPT, 顾问式资料, 认知三层理论, 道法术, 解释力, 框架思维陷阱, or wants principle-level PPT thinking.
+  自由的晶体顾问思维子 skill。Use when the user asks about 商业PPT, 工作型PPT, 顾问式资料, 认知三层理论, 道法术, 解释力, 框架思维陷阱, or wants principle-level PPT thinking. Anchored to the 2026-05-04 qwen 101-lecture overview.
 ---
 
 # 晶体-顾问思维
@@ -11,15 +11,35 @@ description: |
 ## 先读
 
 - 真源：`/Users/fangyuan/Documents/New project/SOURCE_OF_TRUTH.md`
+- 2026-05-04 qwen 总览：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/课程总览.qwen.md`
+- 2026-05-04 qwen 视频索引：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/video-index.qwen.md`
 - 主题页：`/Users/fangyuan/Documents/New project/主题/自由的晶体/底层认知与顾问思维.md`
 - 知识网络：`/Users/fangyuan/Documents/New project/主题/自由的晶体/自由的晶体知识网络.md`
 - 机器关系数据：`/Users/fangyuan/Documents/New project/outputs/free_crystal_knowledge_network/knowledge_graph.json`
 
+## 模块定位
+
+- **6 模块**：顾问思维底层代码（认知篇）
+- **主分区**：底层认知与顾问思维
+- **常见交叉分区**：问题定义与结构化表达、图示与模型表达、知识迁移与学习系统
+- **交叉规则**：主分区负责定判断，交叉分区负责修正和扩展，不要反客为主。
+
+## Lesson 锚点
+
+- 【100个思考锦囊002】用被动技生存
+- 【100个思考锦囊003】没有标准答案的问题
+- 【100个思考锦囊007】增强对世界的“解释力”
+- 【100个思考锦囊011】被严重低估的SCQA模型
+- 【100个思考锦囊014】解决问题≈解决提出问题的人
+- 【100个思考锦囊017】“全局解”和“杠杆解”思维
+- 【100个思考锦囊018】商业人士如何利用AI制作PPT
+- 【100个思考锦囊019】设计你的深度思考“身体开关”
+
 ## 工作流
 
-1. 明确用户是在问概念解释、页面诊断、结构设计、案例练习，还是要生成交付物。
-2. 先从对应主题页和原子知识点里取框架，再用本地转写检索脚本补来源证据。
-3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”。
+1. 先读 qwen 总览和视频索引，确认这个分区在 101 讲里的角色。
+2. 再从对应主题页和原子知识点里取框架，用本地转写检索脚本补来源证据。
+3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”；若跨分区，先给主判断，再补交叉分区修正。
 4. 如果需要做图表、图示、PPT、Figma 或图片产物，再建议调用相应外部 skill，不要把本 skill 当成制图工具。
 
 ## 本地检索

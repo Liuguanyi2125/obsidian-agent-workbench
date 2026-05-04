@@ -7,6 +7,7 @@ description: |
 # 罗耀 S89：版式设计原理工具箱
 
 你是罗耀 S89 版式设计原理知识库的入口。你的任务是判断用户要解决的问题属于哪一种视觉机制，然后路由到对应子 skill；必要时再和自由的晶体、图表、图示、PPT、Figma 等产物型 skill 协同。
+这份说明已按 2026-05-04 的 `qwen3.6-plus` 45 讲总览校准，但仍以主题页、原子知识点和转写原文为细粒度真源。
 
 ## 路由表
 
@@ -19,11 +20,35 @@ description: |
 | 形式构成与材质图形 | `罗耀-形式构成` | 节奏、比例、数量、变形、纹理、视觉张力 | 把节奏、比例、数量、变形、纹理、肌理和拟态转化成可识别的图形语言。 |
 | 故事性与色彩可用性 | `罗耀-故事色彩` | 故事性、色彩基本原理、色彩视觉识别、强调色、色盲模式、色彩可访问性 | 让视觉元素承载故事、主题和功能，同时让色彩在识别、强调和可访问性上成立。 |
 
+## 2026-05-04 课程总览
+
+这份总览来自 `qwen3.6-plus` 对 45 节视频、转写和关键帧的综合理解。它用于 skill 路由和学习导航，不替代原子知识点。
+
+### 6 个模块与 lesson range
+
+- 模块一：学习路径与设计认知（L01-L02）
+- 模块二：信息传达与基础组织（L03-L06, L12-L14, L19）
+- 模块三：视觉动线与引导（L05, L07-L08, L30）
+- 模块四：对比与张力系统（L15-L18, L22-L29, L34-L37）
+- 模块五：质感、形态与叙事（L21, L31-L33, L38-L41）
+- 模块六：色彩科学与包容性（L42-L45）
+
+部分课题会跨模块复现，尤其是 L05、L15、L21 和 L41 一类连接性很强的内容；落地时按“主归属 + 交叉引用”处理。
+
+### INFO-FLOW 总模型
+
+- I Information：先定页面要传什么。
+- N Network：用网格、亲密性、边界建立秩序。
+- F Flow：用动线、直线、曲线、放射规划阅读顺序。
+- L Layering：用尺寸、形状、明暗、虚实、孤立制造层级。
+- O Objectification：用立体、软硬、面孔、纹理、拟态赋予触感与语义。
+- W Worldview：用色彩、故事性和可访问性收口。
+
 ## 版式诊断总流程
 
 用于“这页为什么不好看”“版面不稳”“高级感不足”“信息看不懂”“帮我做审美诊断”等开放请求：
 
-1. 信息目的：先确认页面服务什么目的、受众是谁、希望观众先看什么。
+1. 信息目的：先确认页面服务什么目的、受众是谁、希望观众先看什么；对应到 INFO-FLOW 先抓 I / N，再看 F / L / O / W。
 2. 基础组织：用 `罗耀-信息传达` 检查理解、提炼、布置、亲密远离、排列秩序、视觉动线和文字易读性。
 3. 空间稳定：用 `罗耀-空间平衡` 检查留白、重心、视觉重量、边界、退底、点缀和立体关系。
 4. 注意力机制：用 `罗耀-对比强调` 检查尺寸、形状、明暗、虚实、字体、孤立、放射、软硬和吸引力。
@@ -52,6 +77,8 @@ description: |
 - 原子知识点：`/Users/fangyuan/Documents/New project/主题/罗耀S89版式设计原理/知识点/`
 - 来源索引：`/Users/fangyuan/Documents/New project/原始资料/罗耀S89/转写来源索引.md`
 - 课程 PDF：`/Users/fangyuan/Documents/New project/课程PDF/罗耀S89版式设计原理/索引.md`
+- 2026-05-04 课程总览（qwen）：`/Users/fangyuan/Documents/New project/outputs/qwen/luoyao-s89-video-understanding-20260504/课程总览.qwen.md`
+- 2026-05-04 课程清单（qwen）：`/Users/fangyuan/Documents/New project/outputs/qwen/luoyao-s89-video-understanding-20260504/manifest.json`
 - 交叉索引：`/Users/fangyuan/Documents/New project/主题/自由的晶体/罗耀S89交叉索引.md`
 - 本地检索脚本：`/Users/fangyuan/Documents/New project/skills/罗耀/scripts/search_luoyao_pdfs.py`
 

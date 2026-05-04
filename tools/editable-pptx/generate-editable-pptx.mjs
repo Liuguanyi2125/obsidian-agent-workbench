@@ -1336,10 +1336,27 @@ function renderPreviewSvg(slide, spec, outputDir, index) {
         parts.push(`<text x="${element.x + 0.12}" y="${element.y + 0.3}" font-size="0.13" fill="${spec.theme.colors.primary}">${escapeXml(element.assetId || "image")}</text>`);
       }
     } else if (element.type === "text") {
-      const lines = wrapText(element.content, Math.max(8, Math.floor(element.w * 4.4)));
+      const content = String(element.content || "");
+      const explicitLines = content.split(/\r?\n/);
+      const fitMode = element.style?.fit || "";
+      const align = String(element.style?.align || "left").toLowerCase();
+      const textAnchor = align === "center" ? "middle" : align === "right" ? "end" : "start";
+      const xPos =
+        align === "center"
+          ? element.x + element.w / 2
+          : align === "right"
+            ? element.x + element.w
+            : element.x;
+      const lines =
+        explicitLines.length > 1
+          ? explicitLines
+          : fitMode === "shrink"
+            ? [content]
+            : wrapText(content, Math.max(8, Math.floor(element.w * 4.4)));
       const fontSize = (element.style.fontSize || 12) / 72;
       lines.forEach((line, lineIndex) => {
-        parts.push(`<text x="${element.x}" y="${element.y + fontSize * (lineIndex + 1)}" font-size="${fontSize}" font-family="${escapeXml(element.style.fontFace || spec.theme.fonts.body)}" font-weight="${element.style.bold ? 700 : 400}" fill="${element.style.color || spec.theme.colors.ink}">${escapeXml(line)}</text>`);
+        const textLength = fitMode === "shrink" ? Math.max(0.01, element.w - 0.02) : null;
+        parts.push(`<text x="${xPos}" y="${element.y + fontSize * (lineIndex + 1)}" font-size="${fontSize}" font-family="${escapeXml(element.style.fontFace || spec.theme.fonts.body)}" font-weight="${element.style.bold ? 700 : 400}" fill="${element.style.color || spec.theme.colors.ink}" text-anchor="${textAnchor}"${textLength ? ` textLength="${textLength}" lengthAdjust="spacingAndGlyphs"` : ""}>${escapeXml(line)}</text>`);
       });
     } else if (element.type === "chart") {
       parts.push(`<rect x="${element.x}" y="${element.y}" width="${element.w}" height="${element.h}" fill="${spec.theme.colors.surface}" stroke="${spec.theme.colors.line}"/>`);

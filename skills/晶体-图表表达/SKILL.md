@@ -1,7 +1,7 @@
 ---
 name: 晶体-图表表达
 description: |
-  自由的晶体图表表达子 skill。Use when the user asks about 图表, 数据图, 题图匹配, 最少墨迹, 坐标轴为王, 直观性, 图表论点, 望文生图, think-cell, 图表美化, 图表审美, 数据可视化审美, 商务图表, 汇报图表, 图表诊断, or chart diagnosis.
+  自由的晶体图表表达子 skill。Use when the user asks about 图表, 数据图, 题图匹配, 最少墨迹, 坐标轴为王, 直观性, 图表论点, 望文生图, think-cell, or chart diagnosis. Anchored to the 2026-05-04 qwen 101-lecture overview.
 ---
 
 # 晶体-图表表达
@@ -11,15 +11,39 @@ description: |
 ## 先读
 
 - 真源：`/Users/fangyuan/Documents/New project/SOURCE_OF_TRUTH.md`
+- 2026-05-04 qwen 总览：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/课程总览.qwen.md`
+- 2026-05-04 qwen 视频索引：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/video-index.qwen.md`
 - 主题页：`/Users/fangyuan/Documents/New project/主题/自由的晶体/图表与数据表达.md`
 - 知识网络：`/Users/fangyuan/Documents/New project/主题/自由的晶体/自由的晶体知识网络.md`
 - 机器关系数据：`/Users/fangyuan/Documents/New project/outputs/free_crystal_knowledge_network/knowledge_graph.json`
 
+## 模块定位
+
+- **6 模块**：数据可视化与图表修辞（证据篇）
+- **主分区**：图表与数据表达
+- **常见交叉分区**：问题定义与结构化表达、单页构建与版式系统、图示与模型表达、工具效率与实战流程
+- **交叉规则**：主分区负责定判断，交叉分区负责修正和扩展，不要反客为主。
+
+## Lesson 锚点
+
+- 【PPT图表篇】2.概述篇
+- 【PPT图表篇】3.1原则1：题图匹配
+- 【PPT图表篇】3.2原则2：最少墨迹（下）
+- 【PPT图表篇】3.4原则4：坐标轴为王（上）
+- 【PPT图表篇】4.1案例篇：望文生图1
+- 【PPT图表篇】4.3案例篇：望文生图3
+- 【实战篇1】挑战二十分钟制作一页工作型PPT＃像咨询顾问一样画片子【重制版】
+- 【实战篇3】商业顾问式PPT图表修改
+- 【实战篇8】商业顾问式PPT图表修改
+- 【实战篇10】商业PPT观点驱动思维(下)—两种咨询风格优化一页PPT
+- 【实战篇11】商业PPT“图表篇”(序章)
+- 【实战篇13】实战修改一页工作型PPT（数据图表2）
+
 ## 工作流
 
-1. 明确用户是在问概念解释、页面诊断、结构设计、案例练习，还是要生成交付物。
-2. 先从对应主题页和原子知识点里取框架，再用本地转写检索脚本补来源证据。
-3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”。
+1. 先读 qwen 总览和视频索引，确认这个分区在 101 讲里的角色。
+2. 再从对应主题页和原子知识点里取框架，用本地转写检索脚本补来源证据。
+3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”；若跨分区，先给主判断，再补交叉分区修正。
 4. 如果需要做图表、图示、PPT、Figma 或图片产物，再建议调用相应外部 skill，不要把本 skill 当成制图工具。
 
 ## 本地检索

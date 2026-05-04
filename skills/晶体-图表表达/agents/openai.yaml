@@ -1,4 +1,4 @@
 interface:
   display_name: "晶体-图表表达"
-  short_description: "图表与数据表达 diagnostic workflow."
-  default_prompt: "用自由的晶体的「图表与数据表达」体系帮我诊断或设计当前 PPT 问题。"
+  short_description: "图表与数据表达 diagnostic workflow anchored to qwen 2026-05-04."
+  default_prompt: "先读 qwen 总览与视频索引，再用自由的晶体的「图表与数据表达」体系帮我诊断或设计当前 PPT 问题。"

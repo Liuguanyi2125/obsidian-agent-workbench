@@ -15,11 +15,19 @@ description: |
 - 知识网络：`/Users/fangyuan/Documents/New project/主题/罗耀S89版式设计原理/罗耀S89版式设计原理知识网络.md`
 - 全量索引：`/Users/fangyuan/Documents/New project/主题/罗耀S89版式设计原理/全量知识点索引.md`
 - 机器关系数据：`/Users/fangyuan/Documents/New project/outputs/luoyao_s89_knowledge_network/knowledge_graph.json`
+- 最新课程总览：`/Users/fangyuan/Documents/New project/outputs/qwen/luoyao-s89-video-understanding-20260504/课程总览.qwen.md`
+- 课程清单：`/Users/fangyuan/Documents/New project/outputs/qwen/luoyao-s89-video-understanding-20260504/manifest.json`
+
+## 2026-05-04 总览定位
+
+- 对应课题：L09、L12-L19。
+- 主归属模块：模块二，负责留白、重心、重量、边界和稳定感；这条线决定页面先稳不稳。
+- 交叉关系：模块四的对比与张力会改变重量感，模块五的立体、软硬和纹理会改变空间气质，所以空间平衡不是单独算空白，而是算关系。
 
 ## 工作流
 
 1. 明确用户是在问概念解释、版面诊断、视觉机制选择、案例练习，还是要生成交付物。
-2. 先判断页面的信息目的和受众阅读路径，再判断形式机制是否成立；不要只从“好看不好看”开始。
+2. 先对照 2026-05-04 qwen 总览，确认主归属模块和交叉课题，再判断页面的信息目的和受众阅读路径；不要只从“好看不好看”开始。
 3. 先从对应主题页和原子知识点里取框架，再用本地检索脚本补课程来源。
 4. 输出时区分“罗耀 S89 资料里的视觉机制”和“当前任务的具体判断”。
 5. 如果用户处理的是商业 PPT，罗耀负责视觉机制解释；页面任务、论证结构和交付动作再结合 `自由的晶体` skill 家族。

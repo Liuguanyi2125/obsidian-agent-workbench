@@ -15,11 +15,19 @@ description: |
 - 知识网络：`/Users/fangyuan/Documents/New project/主题/罗耀S89版式设计原理/罗耀S89版式设计原理知识网络.md`
 - 全量索引：`/Users/fangyuan/Documents/New project/主题/罗耀S89版式设计原理/全量知识点索引.md`
 - 机器关系数据：`/Users/fangyuan/Documents/New project/outputs/luoyao_s89_knowledge_network/knowledge_graph.json`
+- 最新课程总览：`/Users/fangyuan/Documents/New project/outputs/qwen/luoyao-s89-video-understanding-20260504/课程总览.qwen.md`
+- 课程清单：`/Users/fangyuan/Documents/New project/outputs/qwen/luoyao-s89-video-understanding-20260504/manifest.json`
+
+## 2026-05-04 总览定位
+
+- 对应课题：L02-L06、L11-L14、L19。
+- 主归属模块：模块二，负责把信息分组、秩序、留白和阅读路径摆顺；它是“信息能不能看懂”的主战场。
+- 交叉关系：模块一决定先理解再布置，模块三决定视线如何进入和移动，所以信息传达不是单纯排整齐，而是先定目的再定路径。
 
 ## 工作流
 
 1. 明确用户是在问概念解释、版面诊断、视觉机制选择、案例练习，还是要生成交付物。
-2. 先判断页面的信息目的和受众阅读路径，再判断形式机制是否成立；如果是高密度信息页，先把模块边界、主次关系和阅读顺序定下来，再谈空间平衡，不要只从“好看不好看”开始。
+2. 先对照 2026-05-04 qwen 总览，确认主归属模块和交叉课题，再判断页面的信息目的和受众阅读路径；如果是高密度信息页，先把模块边界、主次关系和阅读顺序定下来，再谈空间平衡，不要只从“好看不好看”开始。
 3. 先从对应主题页和原子知识点里取框架，再用本地检索脚本补课程来源。
 4. 输出时区分“罗耀 S89 资料里的视觉机制”和“当前任务的具体判断”。
 5. 如果用户处理的是商业 PPT，罗耀负责视觉机制解释；页面任务、论证结构和高密度信息页的模块编排再结合 `自由的晶体` skill 家族。

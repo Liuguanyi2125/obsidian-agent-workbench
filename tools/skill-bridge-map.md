@@ -54,6 +54,11 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | infographic-creator | `skills/infographic-creator` | `~/.claude/skills/infographic-creator` | `~/.codex/skills/infographic-creator` | active |
 | dbs-interactive-learning | `skills/dbs-interactive-learning` | `~/.claude/skills/dbs-interactive-learning` | `~/.codex/skills/dbs-interactive-learning` | active |
 | narrative-text-visualization | `skills/narrative-text-visualization` | `~/.claude/skills/narrative-text-visualization` | `~/.codex/skills/narrative-text-visualization` | active |
+| open-design | `skills/open-design` | `~/.claude/skills/open-design` | `~/.codex/skills/open-design` | active |
+| open-design-总览 | `skills/open-design-总览` | `~/.claude/skills/open-design-总览` | `~/.codex/skills/open-design-总览` | active |
+| open-design-技能体系 | `skills/open-design-技能体系` | `~/.claude/skills/open-design-技能体系` | `~/.codex/skills/open-design-技能体系` | active |
+| open-design-排障 | `skills/open-design-排障` | `~/.claude/skills/open-design-排障` | `~/.codex/skills/open-design-排障` | active |
+| open-design-生产落地 | `skills/open-design-生产落地` | `~/.claude/skills/open-design-生产落地` | `~/.codex/skills/open-design-生产落地` | active |
 | pencil-ui-design-system-echarts | `skills/pencil-ui-design-system-echarts` | `~/.claude/skills/pencil-ui-design-system-echarts` | `~/.codex/skills/pencil-ui-design-system-echarts` | active |
 | remotion-animation | `skills/remotion-animation` | `~/.claude/skills/remotion-animation` | `~/.codex/skills/remotion-animation` | active |
 | 自由的晶体 | `skills/自由的晶体` | `~/.claude/skills/自由的晶体` | `~/.codex/skills/自由的晶体` | active |

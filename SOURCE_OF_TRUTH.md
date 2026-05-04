@@ -323,6 +323,8 @@
 | 新版转写 PDF 总入口 | `outputs/elevenlabs/free-crystal-video-pdf-20260426/` | 新版权威产物目录 |
 | 新版完成总览 | `outputs/elevenlabs/free-crystal-video-pdf-20260426/STATUS.md` | 人可读总览，记录 15 个合集、101 个视频均已完成 |
 | 新版机器状态表 | `outputs/elevenlabs/free-crystal-video-pdf-20260426/conversion_status.csv` | 供脚本读取的总状态表 |
+| qwen 视频理解总览 | `outputs/qwen/free-crystal-video-understanding-20260504/课程总览.qwen.md` | 用 `qwen3.6-plus` 对自由的晶体 101 个视频逐条理解后生成的课程总览 |
+| qwen 视频索引 | `outputs/qwen/free-crystal-video-understanding-20260504/video-index.qwen.md` | 101 条逐视频结构化索引，便于按分区和标题检索 |
 | 新版合集目录 | `outputs/elevenlabs/free-crystal-video-pdf-20260426/collections/<序号-season_id-合集名>/` | 每个合集一个目录 |
 | 每个合集的合并完整版 PDF | `outputs/elevenlabs/free-crystal-video-pdf-20260426/collections/<合集>/*-合集-完整版.pdf` | 每个投稿合集内部所有单集 PDF 的合并版 |
 | 每个视频的单独 PDF | `outputs/elevenlabs/free-crystal-video-pdf-20260426/collections/<合集>/pdfs/*.pdf` | 单集 PDF，文件名前缀包含序号和 BV 号 |

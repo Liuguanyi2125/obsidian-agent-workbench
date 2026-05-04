@@ -219,7 +219,19 @@ PPT 中的图表、表格默认不调用 `echarts-chart`、`antv-g2-chart`、`ch
 - `layout-audit.md`：装配前后的版式审稿要点，包括动线、留白、重心、视觉重量、对比和可读性；如果由自由的晶体主导且本轮视觉问题很轻，写明只做基础复核。
 - `claude-design-final-audit.md`：最终 PPTX 生成后，基于 montage 和关键单页截图再次调用 `Claude Design审美工作流` 的审美复核记录；必须列出通过项、失败页、返工动作和最终结论。
 
+### 最小前置交付
+
+只要本轮会进入任何生成工具（`imagegen`、`可编辑PPTX生成`、`Presentations`），先把 `Claude Design` 的结果显式交付出来，不能只在内部阅读：
+
+- `claude-design-brief.md`：一句话判断、体验目标、强约束、风格禁区、审美验收标准。
+- `route-decision.md`：理性专业线 / 感性视觉线 / 混合线的判定依据，主导 skill 和辅助 skill，以及为什么。
+- `visual-direction-matrix.md`：至少 3 个可比较方向，哪怕最终只走一个方向，也要先比较。
+- `page-design-contract.md`：当前页或当前页组的体验目标、主视觉机制、3 秒判断和失败条件。
+
+如果只是纯诊断、纯方案讨论，且明确不进入任何生成工具，可以不落盘后两项；但仍必须在回复里先给出前两项和至少 3 个方向。
+
 如果用户只要求单页快速诊断或小范围局部修改，可以不落盘这些中间文件，但仍必须在回复中体现 `Claude Design审美工作流` 的判断框架，并在涉及主视觉时做 imagegen 机会扫描。
+如果任务后续要进入生成工具，单页也不例外，至少要先落盘 `claude-design-brief.md` 和 `route-decision.md`。
 
 ## 总流程
 
@@ -233,6 +245,7 @@ PPT 中的图表、表格默认不调用 `echarts-chart`、`antv-g2-chart`、`ch
    把“高级、好看、美化”翻译成可执行体验：
    `具体体验 + 强约束 + 多变体 + 可调参 + 可迭代`。
    随后判定 `理性专业线 / 感性视觉线 / 混合线`，选出主导 skill。
+   这一层的结果必须先落成可引用的 brief / route decision，再允许进入主导 skill 和任何产物执行。
 
 4. **主导 skill 产出骨架和叶子诊断**
    - 自由的晶体主导：定义任务、StoryLine、一页一观点、页面标题、分论点、证据、图表 / 图示任务和行动建议。
@@ -266,8 +279,8 @@ PPT 中的图表、表格默认不调用 `echarts-chart`、`antv-g2-chart`、`ch
    完成 PPTX 装配和预览图后，必须再次读取并执行 `Claude Design审美工作流` 做最终复核。
    最终复核至少检查：
    - 是否仍能用一句话解释整套视觉决策。
-   - 高密度页面是否有明确的 panel hierarchy、标题层级和注释层级，而不是把内容平均摊平。
    - 是否有连续模板化页面：大圆角浅色卡片、普通柱图、普通时间线、三列 KPI 卡、左图右表、底部万能结论条。
+   - 高密度页面是否有明确的 panel hierarchy、标题层级和注释层级，而不是把内容平均摊平。
    - imagegen 是否真正服务关键页面，而不是只装饰封面。
    - 每页是否有独立视觉机制，且不牺牲商业信息可编辑性。
    - 关键页是否达到 3 秒判断。
@@ -279,9 +292,11 @@ PPT 中的图表、表格默认不调用 `echarts-chart`、`antv-g2-chart`、`ch
 
 输出：
 
+- Claude Design brief
+- route-decision
+- 视觉方向矩阵
 - 审美总纲
 - 内容结构
-- 视觉方向矩阵
 - imagegen 资产清单
 - 版式审稿清单
 - PPTX 装配建议
@@ -291,6 +306,7 @@ PPT 中的图表、表格默认不调用 `echarts-chart`、`antv-g2-chart`、`ch
 输出并执行：
 
 - Claude Design brief
+- route-decision
 - StoryLine 和页面清单
 - 每页页面任务
 - 视觉方向矩阵
@@ -300,7 +316,7 @@ PPT 中的图表、表格默认不调用 `echarts-chart`、`antv-g2-chart`、`ch
 
 ### 要先做视觉探索
 
-先用 Claude Design 生成 3-5 个方向，再用 imagegen 生成对应主视觉或关键资产。
+先用 Claude Design 固定 `route-decision`，生成 3-5 个方向，再用 imagegen 生成对应主视觉或关键资产。
 不要在没选定视觉方向前直接装配整套 PPT。
 
 ## imagegen Prompt 骨架

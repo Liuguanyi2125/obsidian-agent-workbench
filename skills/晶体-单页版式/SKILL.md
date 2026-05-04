@@ -1,34 +1,49 @@
 ---
 name: 晶体-单页版式
 description: |
-  自由的晶体单页版式子 skill。Use when the user asks about 观点驱动, 一页一观点, 页面标题, 分论点, 标注重点, 版式选择, 七大布局, 表格化布局, 留白, 对齐, 视觉动线, 视觉降噪, 信息密度, 高密度信息页, 专业高级感, 商务高级感, PPT 美化, 版式审美, 审美诊断, or slide page diagnosis.
+  自由的晶体单页版式子 skill。Use when the user asks about 观点驱动, 一页一观点, 页面标题, 分论点, 标注重点, 版式选择, 七大布局, 表格化布局, 留白, 对齐, or slide page diagnosis. Anchored to the 2026-05-04 qwen 101-lecture overview.
 ---
 
 # 晶体-单页版式
 
-把一页 PPT 从观点、论据、布局、标注、细节规整五步压成专业单页；高密度信息页先定 panelMap 和阅读顺序。
+把一页PPT从观点、论据、布局、标注、细节规整五步压成专业单页。
 
 ## 先读
 
 - 真源：`/Users/fangyuan/Documents/New project/SOURCE_OF_TRUTH.md`
+- 2026-05-04 qwen 总览：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/课程总览.qwen.md`
+- 2026-05-04 qwen 视频索引：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/video-index.qwen.md`
 - 主题页：`/Users/fangyuan/Documents/New project/主题/自由的晶体/单页构建与版式系统.md`
 - 知识网络：`/Users/fangyuan/Documents/New project/主题/自由的晶体/自由的晶体知识网络.md`
 - 机器关系数据：`/Users/fangyuan/Documents/New project/outputs/free_crystal_knowledge_network/knowledge_graph.json`
 
+## 模块定位
+
+- **6 模块**：单页工程与版式系统（骨架篇）
+- **主分区**：单页构建与版式系统
+- **常见交叉分区**：问题定义与结构化表达、图表与数据表达、文字配色与视觉规范、工具效率与实战流程
+- **交叉规则**：主分区负责定判断，交叉分区负责修正和扩展，不要反客为主。
+
+## Lesson 锚点
+
+- 【版式篇1】快速制作商业PPT的行军装备--你没见过的商业PPT版式运用
+- 【版式篇2】商业顾问PPT模板奥义（上）
+- 【版式篇3】关于商业PPT模板几个问题的回答
+- 【版式篇4】商业顾问PPT模板奥义（中）
+- 【版式篇5】商业顾问PPT版式奥义（下）
+- 【版式篇6】最深刻的PPT版式理解
+- 【实战篇6】鉴赏和优化一页经典商业PPT幻灯片
+- 【实战篇9】商业顾问实战优化一页PPT
+- 【实战篇12】实战修改一页工作型PPT（数据图表）
+- 【技巧篇3】你不知道的PPT网格化布局思路
+- 【技巧篇6】6分钟完成PPT默认表格商务化调整
+
 ## 工作流
 
-1. 明确用户是在问概念解释、页面诊断、结构设计、案例练习，还是要生成交付物。
-2. 先从对应主题页和原子知识点里取框架，再用本地转写检索脚本补来源证据；如果是高密度信息页，先定 panelMap、主判断和阅读顺序，再选版式骨架。
-3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”。
+1. 先读 qwen 总览和视频索引，确认这个分区在 101 讲里的角色。
+2. 再从对应主题页和原子知识点里取框架，用本地转写检索脚本补来源证据。
+3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”；若跨分区，先给主判断，再补交叉分区修正。
 4. 如果需要做图表、图示、PPT、Figma 或图片产物，再建议调用相应外部 skill，不要把本 skill 当成制图工具。
-
-## 高密度信息页
-
-- 适用场景：一页要同时承载结论、证据、补充说明、指标或流程，但仍要让受众一眼抓住主判断。
-- 先做 `panelMap`：每个面板写清职责、顺序、主次和信息重量，再决定版式骨架。
-- 一页只保留一个主判断，其余模块都在支撑它，不要把密度做成拥挤。
-- 常用骨架优先从 `左图右注`、`上结论下证据`、`2x2 面板`、`三栏并置`、`主视觉 + 证据矩阵` 里选。
-- 如果某块只是补充说明，就降到注释层或脚注层，不要和主证据抢权重。
 
 ## 本地检索
 
@@ -80,5 +95,4 @@ python3 "/Users/fangyuan/Documents/New project/skills/自由的晶体/scripts/se
 - **适用原则**：引用本分区的 2-5 个关键知识点。
 - **具体判断**：对当前页面、想法或任务给出判断。
 - **修改动作**：给出可执行步骤。
-- **高密度信息页**：补 `panelMap`、主判断和阅读顺序。
 - **来源线索**：列出检索到的课程或转写路径。

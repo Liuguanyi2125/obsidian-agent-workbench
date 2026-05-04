@@ -1,4 +1,4 @@
 interface:
   display_name: "自由的晶体"
-  short_description: "Route PPT questions into the 自由的晶体 skill family."
-  default_prompt: "根据我的 PPT 问题，把它路由到自由的晶体对应子 skill 并给出执行建议。"
+  short_description: "Route PPT questions through the 2026-05-04 qwen 101-lecture router."
+  default_prompt: "先读自由的晶体 2026-05-04 的 qwen 总览和视频索引，再把我的 PPT 问题路由到对应子 skill 并给出执行建议。"

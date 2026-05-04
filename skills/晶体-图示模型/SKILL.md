@@ -1,7 +1,7 @@
 ---
 name: 晶体-图示模型
 description: |
-  自由的晶体图示模型子 skill。Use when the user asks about 图示, 形状技巧, 并列图, 比较图, 阶梯图, 流程图, 循环图, 层级图, 矩阵图, 韦恩图, or 因式分解图.
+  自由的晶体图示模型子 skill。Use when the user asks about 图示, 形状技巧, 并列图, 比较图, 阶梯图, 流程图, 循环图, 层级图, 矩阵图, 韦恩图, or 因式分解图. Anchored to the 2026-05-04 qwen 101-lecture overview.
 ---
 
 # 晶体-图示模型
@@ -11,19 +11,36 @@ description: |
 ## 先读
 
 - 真源：`/Users/fangyuan/Documents/New project/SOURCE_OF_TRUTH.md`
+- 2026-05-04 qwen 总览：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/课程总览.qwen.md`
+- 2026-05-04 qwen 视频索引：`/Users/fangyuan/Documents/New project/outputs/qwen/free-crystal-video-understanding-20260504/video-index.qwen.md`
 - 主题页：`/Users/fangyuan/Documents/New project/主题/自由的晶体/图示与模型表达.md`
 - 知识网络：`/Users/fangyuan/Documents/New project/主题/自由的晶体/自由的晶体知识网络.md`
-- 图示案例库：`/Users/fangyuan/Documents/New project/主题/自由的晶体/图示结构案例库.md`
-- 补充原始资料：`/Users/fangyuan/Documents/New project/原始资料/自由的晶体/图示案例20241014（分享）/索引.md`
 - 机器关系数据：`/Users/fangyuan/Documents/New project/outputs/free_crystal_knowledge_network/knowledge_graph.json`
+
+## 模块定位
+
+- **6 模块**：定性逻辑与模型图示（逻辑篇）
+- **主分区**：图示与模型表达
+- **常见交叉分区**：问题定义与结构化表达、图表与数据表达、单页构建与版式系统
+- **交叉规则**：主分区负责定判断，交叉分区负责修正和扩展，不要反客为主。
+
+## Lesson 锚点
+
+- 【100个思考锦囊020】一个很有趣的思考模型
+- 【PPT图表篇】3.2原则2：最少墨迹（下）
+- 【PPT图表篇】3.4原则4：坐标轴为王（上）
+- 【图示篇2】PPT图示_模型の奥义—迄今含金量最高的一期
+- 【技巧篇5】三分钟绘制正态分布图
+- 【技巧篇4】三分钟绘制PPT螺旋图
+- 【PPT图表篇】4.1案例篇：望文生图1
+- 【PPT图表篇】4.3案例篇：望文生图3
 
 ## 工作流
 
-1. 明确用户是在问概念解释、页面诊断、结构设计、案例练习，还是要生成交付物。
-2. 如果用户要具体案例、子类型目录或“我该套哪种结构”，先看 `图示结构案例库` 和 `课件页码索引`，再回到对应知识点核对原则。
-3. 先从对应主题页和原子知识点里取框架，再用本地转写检索脚本补来源证据。
-4. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”。
-5. 如果需要做图表、图示、PPT、Figma 或图片产物，再建议调用相应外部 skill，不要把本 skill 当成制图工具。
+1. 先读 qwen 总览和视频索引，确认这个分区在 101 讲里的角色。
+2. 再从对应主题页和原子知识点里取框架，用本地转写检索脚本补来源证据。
+3. 输出时区分“自由的晶体资料里的原则”和“当前任务的具体判断”；若跨分区，先给主判断，再补交叉分区修正。
+4. 如果需要做图表、图示、PPT、Figma 或图片产物，再建议调用相应外部 skill，不要把本 skill 当成制图工具。
 
 ## 本地检索
 
