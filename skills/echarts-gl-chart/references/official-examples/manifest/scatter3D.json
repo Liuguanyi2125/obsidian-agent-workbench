@@ -1,0 +1,221 @@
+[
+  {
+    "category": [
+      "scatter3D"
+    ],
+    "id": "scatter3d",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "Scatter3D",
+    "titleCN": "三维散点图",
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d.js",
+    "runtimePath": "runtime/scatter3d.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/nutrients.json",
+        "detail": "/data/asset/data/nutrients.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter3D"
+    ],
+    "id": "scatter3D-dataset",
+    "ts": false,
+    "tags": [],
+    "title": "3D Scatter with Dataset",
+    "titleCN": "使用 dataset 为三维散点图设置数据",
+    "difficulty": 10,
+    "sourcePath": "source/scatter3D-dataset.js",
+    "runtimePath": "runtime/scatter3D-dataset.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3D-dataset&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/life-expectancy-table.json",
+        "detail": "/data/asset/data/life-expectancy-table.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter3D"
+    ],
+    "id": "scatter3d-globe-population",
+    "ts": false,
+    "tags": [],
+    "title": "Scatter3D - Global Population",
+    "titleCN": "三维散点图 - 全球人口分布",
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-globe-population.js",
+    "runtimePath": "runtime/scatter3d-globe-population.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-globe-population&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/population.json",
+        "detail": "/data-gl/asset/data/population.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/lake.hdr",
+        "detail": "/data-gl/asset/lake.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter3D"
+    ],
+    "id": "scatter3d-orthographic",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "Scatter3D - Orthographic",
+    "titleCN": "三维散点图 - 正交投影",
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-orthographic.js",
+    "runtimePath": "runtime/scatter3d-orthographic.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-orthographic&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter3D"
+    ],
+    "id": "scatter3d-scatter",
+    "ts": false,
+    "tags": [],
+    "title": "3D Scatter with Scatter Matrix",
+    "titleCN": "三维散点图和散点矩阵结合使用",
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-scatter.js",
+    "runtimePath": "runtime/scatter3d-scatter.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-scatter&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/life-expectancy-table.json",
+        "detail": "/data/asset/data/life-expectancy-table.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter3D"
+    ],
+    "id": "scatter3d-simplex-noise",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "Scatter3D - Simplex Noise",
+    "titleCN": "三维散点图 - 单纯形噪声",
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-simplex-noise.js",
+    "runtimePath": "runtime/scatter3d-simplex-noise.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-simplex-noise&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

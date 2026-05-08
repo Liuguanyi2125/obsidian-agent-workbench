@@ -1,0 +1,266 @@
+[
+  {
+    "category": [
+      "candlestick"
+    ],
+    "id": "candlestick-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Basic Candlestick",
+    "titleCN": "基础 K 线图",
+    "difficulty": 0,
+    "sourcePath": "source/candlestick-simple.ts",
+    "runtimePath": "runtime/candlestick-simple.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick"
+    ],
+    "id": "custom-ohlc",
+    "ts": true,
+    "tags": [],
+    "title": "OHLC Chart",
+    "titleCN": "OHLC 图（使用自定义系列）",
+    "difficulty": 1,
+    "sourcePath": "source/custom-ohlc.ts",
+    "runtimePath": "runtime/custom-ohlc.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=custom-ohlc",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/stock-DJI.json",
+        "detail": "/data/asset/data/stock-DJI.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick"
+    ],
+    "id": "candlestick-sh",
+    "ts": true,
+    "tags": [],
+    "title": "ShangHai Index",
+    "titleCN": "上证指数",
+    "difficulty": 2,
+    "sourcePath": "source/candlestick-sh.ts",
+    "runtimePath": "runtime/candlestick-sh.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-sh",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick"
+    ],
+    "id": "candlestick-large",
+    "ts": true,
+    "tags": [],
+    "title": "Large Scale Candlestick",
+    "titleCN": "大数据量K线图",
+    "difficulty": 3,
+    "sourcePath": "source/candlestick-large.ts",
+    "runtimePath": "runtime/candlestick-large.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-large",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "matrix",
+      "candlestick"
+    ],
+    "id": "matrix-stock",
+    "ts": true,
+    "tags": [],
+    "title": "Matrix Stock Application",
+    "titleCN": "股市矩阵图",
+    "difficulty": 3,
+    "since": "6.0.0",
+    "sourcePath": "source/matrix-stock.ts",
+    "runtimePath": "runtime/matrix-stock.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=matrix-stock",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick"
+    ],
+    "id": "candlestick-touch",
+    "ts": true,
+    "tags": [],
+    "title": "Axis Pointer Link and Touch",
+    "titleCN": "触屏上的坐标轴指示器",
+    "difficulty": 4,
+    "sourcePath": "source/candlestick-touch.ts",
+    "runtimePath": "runtime/candlestick-touch.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-touch",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick",
+      "line"
+    ],
+    "id": "intraday-breaks-1",
+    "ts": true,
+    "tags": [],
+    "title": "Intraday Chart with Breaks",
+    "titleCN": "断轴上的日内走势图",
+    "difficulty": 4,
+    "since": "6.0.0",
+    "sourcePath": "source/intraday-breaks-1.ts",
+    "runtimePath": "runtime/intraday-breaks-1.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=intraday-breaks-1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick",
+      "line"
+    ],
+    "id": "intraday-breaks-2",
+    "ts": true,
+    "tags": [],
+    "title": "Intraday Chart with Breaks (II)",
+    "titleCN": "断轴上的日内走势图 (II)",
+    "difficulty": 4,
+    "since": "6.0.0",
+    "sourcePath": "source/intraday-breaks-2.ts",
+    "runtimePath": "runtime/intraday-breaks-2.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=intraday-breaks-2",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick"
+    ],
+    "id": "candlestick-brush",
+    "ts": true,
+    "tags": [],
+    "title": "Candlestick Brush",
+    "titleCN": "K 线图刷选",
+    "difficulty": 10,
+    "sourcePath": "source/candlestick-brush.ts",
+    "runtimePath": "runtime/candlestick-brush.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-brush",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/stock-DJI.json",
+        "detail": "/data/asset/data/stock-DJI.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "candlestick"
+    ],
+    "id": "candlestick-sh-2015",
+    "ts": true,
+    "tags": [],
+    "title": "ShangHai Index, 2015",
+    "titleCN": "2015 年上证指数",
+    "difficulty": 10,
+    "sourcePath": "source/candlestick-sh-2015.ts",
+    "runtimePath": "runtime/candlestick-sh-2015.js",
+    "manifestPath": "manifest/candlestick.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-sh-2015",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

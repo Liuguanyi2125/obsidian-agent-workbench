@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECharts Official Example Smoke Host</title>
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    #main {
+      width: 960px;
+      height: 640px;
+    }
+  </style>
+</head>
+<body>
+  <div id="main"></div>
+  <script>
+    window.__ECHARTS_SMOKE_ERRORS__ = [];
+    window.__ECHARTS_SMOKE_READY__ = false;
+    window.__ECHARTS_SMOKE_DONE__ = false;
+
+    window.addEventListener("unhandledrejection", (event) => {
+      window.__ECHARTS_SMOKE_ERRORS__.push(String(event.reason && event.reason.stack || event.reason));
+    });
+
+    window.addEventListener("error", (event) => {
+      window.__ECHARTS_SMOKE_ERRORS__.push(String(event.error && event.error.stack || event.message));
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const runtime = params.get("runtime");
+    const libs = JSON.parse(decodeURIComponent(params.get("libs") || "{}"));
+
+    function loadScript(src, integrity) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        if (integrity && integrity !== "unavailable") {
+          script.integrity = integrity;
+          script.crossOrigin = "anonymous";
+        }
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Failed to load script: ${src}`));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function boot() {
+      if (!runtime) throw new Error("Missing runtime query parameter");
+      await loadScript(libs.echarts.url, libs.echarts.sri);
+      await loadScript(libs.jquery.url, libs.jquery.sri);
+      await loadScript(libs.d3.url, libs.d3.sri);
+      if (params.get("gl") === "1") {
+        await loadScript(libs.echartsGl.url, libs.echartsGl.sri);
+      }
+
+      window.app = window.app || {};
+      window.CDN_PATH = "https://cdn.jsdelivr.net/npm/";
+      window.myChart = window.echarts.init(document.getElementById("main"), null, { renderer: "canvas" });
+      let markedDone = false;
+      function markDone() {
+        if (markedDone) return;
+        markedDone = true;
+        window.__ECHARTS_SMOKE_DONE__ = true;
+      }
+      const originalSetOption = window.myChart.setOption.bind(window.myChart);
+      window.myChart.setOption = function (...args) {
+        const result = originalSetOption(...args);
+        setTimeout(markDone, 1800);
+        return result;
+      };
+      window.myChart.on("finished", () => {
+        setTimeout(markDone, 500);
+      });
+      window.__ECHARTS_SMOKE_READY__ = true;
+      if (params.get("world") === "1") {
+        try {
+          const world = await Promise.race([
+            fetch("https://echarts.apache.org/examples/data/asset/geo/world.json").then((response) => response.json()),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("world map preload timeout")), 8000))
+          ]);
+          window.echarts.registerMap("world", world);
+        } catch (error) {
+          console.warn(`world map preload failed: ${error && error.message || error}`);
+        }
+      }
+      await loadScript(runtime);
+      setTimeout(() => {
+        markDone();
+      }, 22000);
+    }
+
+    boot().catch((error) => {
+      window.__ECHARTS_SMOKE_ERRORS__.push(String(error && error.stack || error));
+      window.__ECHARTS_SMOKE_DONE__ = true;
+    });
+  </script>
+</body>
+</html>

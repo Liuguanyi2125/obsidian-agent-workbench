@@ -1,0 +1,95 @@
+[
+  {
+    "category": [
+      "graphGL"
+    ],
+    "id": "graphgl-gpu-layout",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "GraphGL - GPU Layout",
+    "titleCN": "GraphGL - GPU 布局",
+    "difficulty": 10,
+    "sourcePath": "source/graphgl-gpu-layout.js",
+    "runtimePath": "runtime/graphgl-gpu-layout.js",
+    "manifestPath": "manifest/graphGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graphgl-gpu-layout&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graphGL"
+    ],
+    "id": "graphgl-large-internet",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "GraphGL - Large Internet",
+    "titleCN": "GraphGL - 大规模互联网图谱",
+    "difficulty": 10,
+    "sourcePath": "source/graphgl-large-internet.js",
+    "runtimePath": "runtime/graphgl-large-internet.js",
+    "manifestPath": "manifest/graphGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graphgl-large-internet&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/internet.graph.json",
+        "detail": "/data-gl/asset/data/internet.graph.json",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graphGL"
+    ],
+    "id": "graphgl-npm-dep",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "NPM Dependencies with graphGL",
+    "titleCN": "1w 节点 2w7 边的 NPM 依赖图",
+    "difficulty": 10,
+    "sourcePath": "source/graphgl-npm-dep.js",
+    "runtimePath": "runtime/graphgl-npm-dep.js",
+    "manifestPath": "manifest/graphGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graphgl-npm-dep&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/npmdep.json",
+        "detail": "/data-gl/asset/data/npmdep.json",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

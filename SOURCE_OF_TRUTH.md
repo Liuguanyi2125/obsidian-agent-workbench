@@ -42,7 +42,7 @@
 更新时间：2026-04-30
 
 - 当前目录已是本地 Git 仓库，主分支为 `main`。
-- 已配置 `origin` 远端：`ssh://git@ssh.github.com:443/sjk123940/obsidian-agent-workbench.git`，`main` 已跟踪 `origin/main`。
+- 已配置 `origin` 远端：`ssh://git@ssh.github.com:443/Liuguanyi2125/obsidian-agent-workbench.git`，`main` 已跟踪 `origin/main`。
 - 首次 `push` 已完成，基础同步提交为 `70b9445 Configure Obsidian Git workspace sync`。
 - `.gitignore` 已排除 `.env*`、Obsidian workspace、缓存、虚拟环境、`node_modules/`、`.trash/`、`outputs/`、旧版 PDF 归档、课程 PDF、超大 PPTX 原件和 PPT 截图附件。
 - Git 当前管理 Markdown 笔记、Obsidian 基础配置、`skills/`、`tools/`、`scripts/` 和中小型附件；大型课程 PDF / PPT 原件 / PPT 截图保留在本机，不进 Git。
@@ -107,6 +107,19 @@
 ## 导入的源集合
 
 初始项目源集合来自 `~/.codex/skills/` 中非系统管理的 Codex skills。
+
+## dbskill GitHub 更新源
+
+更新时间：2026-05-08
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 上游仓库 | `https://github.com/dontbesilent2025/dbskill` | dontbesilent 商业诊断 Agent Skills，当前收编版本为 `VERSION` 2.8.0，上游提交 `82ad0b4` |
+| 本地 dbskill 真源 | `skills/dbs*` | 从上游 `skills/` 收编并按本工作台 bridge 规范同步到 Claude / Codex |
+| 新增目标清晰化 skill | `skills/dbs-goal/` | v2.8.0 新增，用于把模糊目标审计成可检查交付物 |
+| dbskill 方法论知识包 | `知识库/Skill知识包/` | 上游 skill 引用的深度方法论材料 |
+| dbskill 原子库 | `知识库/原子库/` | 上游 4,176 条结构化知识原子，供 RAG 或人工检索 |
+| dbskill 高频概念词典 | `知识库/高频概念词典.md` | `dbs-deconstruct` 等 skill 的术语校准资料 |
 
 不归本项目维护：
 
@@ -391,3 +404,16 @@
 - Obsidian 阅读入口以 `课程PDF/自由的晶体/索引.md` 为准；该目录下 PDF 是指向新版产物的硬链接。
 - 旧版未用 ElevenLabs 转写的 PDF 已从 `课程PDF/自由的晶体/`、`outputs/bili_collections/`、`outputs/bili_ppt_charts/` 移入 `归档/自由的晶体旧版PDF-20260426/`。
 - 输入视频仍以 `outputs/bili_collections/`、`outputs/bili_ppt_charts/` 中的 `videos/*.mp4` 为准；`raw/`、`raw_safari/`、`safari_playurl/` 只用于复现下载和调试。
+
+## ECharts 官方示例 skill
+
+更新时间：2026-05-08
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| ECharts 普通图表 skill | `skills/echarts-chart/` | 生成二维 ECharts 图表，包含官方示例索引和离线 / 联网检索规则 |
+| ECharts GL 三维图表 skill | `skills/echarts-gl-chart/` | 生成 globe、bar3D、surface、scatter3D、map3D 等 WebGL 图表 |
+| 官方示例审计与同步脚本 | `tools/echarts-examples/` | 从 `apache/echarts-examples` 锁定 commit 生成 official examples 引用库、索引和冒烟测试 |
+| 普通图表示例库 | `skills/echarts-chart/references/official-examples/` | 普通 ECharts 官方示例 source、runtime、manifest、index 和 NOTICE |
+| GL 图表示例库 | `skills/echarts-gl-chart/references/official-examples/` | ECharts GL 官方示例 source、runtime、manifest、index 和 NOTICE |
+

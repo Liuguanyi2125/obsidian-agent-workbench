@@ -1,0 +1,224 @@
+[
+  {
+    "category": [
+      "treemap"
+    ],
+    "id": "treemap-sunburst-transition",
+    "ts": true,
+    "tags": [],
+    "title": "Transition between Treemap and Sunburst",
+    "titleCN": "矩形树图和旭日图的动画过渡",
+    "difficulty": 4,
+    "sourcePath": "source/treemap-sunburst-transition.ts",
+    "runtimePath": "runtime/treemap-sunburst-transition.js",
+    "manifestPath": "manifest/treemap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-sunburst-transition",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/echarts-package-size.json",
+        "detail": "/data/asset/data/echarts-package-size.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "treemap"
+    ],
+    "id": "treemap-disk",
+    "ts": true,
+    "tags": [],
+    "title": "Disk Usage",
+    "titleCN": "磁盘占用",
+    "difficulty": 10,
+    "sourcePath": "source/treemap-disk.ts",
+    "runtimePath": "runtime/treemap-disk.js",
+    "manifestPath": "manifest/treemap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-disk",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/disk.tree.json",
+        "detail": "/data/asset/data/disk.tree.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "treemap"
+    ],
+    "id": "treemap-drill-down",
+    "ts": true,
+    "tags": [],
+    "title": "ECharts Option Query",
+    "titleCN": "ECharts 配置项查询分布",
+    "difficulty": 10,
+    "sourcePath": "source/treemap-drill-down.ts",
+    "runtimePath": "runtime/treemap-drill-down.js",
+    "manifestPath": "manifest/treemap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-drill-down",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/ec-option-doc-statistics-201604.json",
+        "detail": "/data/asset/data/ec-option-doc-statistics-201604.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "treemap"
+    ],
+    "id": "treemap-obama",
+    "ts": true,
+    "tags": [],
+    "title": "How $3.7 Trillion is Spent",
+    "titleCN": "3.7 万亿美元支出构成",
+    "difficulty": 10,
+    "sourcePath": "source/treemap-obama.ts",
+    "runtimePath": "runtime/treemap-obama.js",
+    "manifestPath": "manifest/treemap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-obama",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/obama_budget_proposal_2012.json",
+        "detail": "/data/asset/data/obama_budget_proposal_2012.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "treemap"
+    ],
+    "id": "treemap-show-parent",
+    "ts": true,
+    "tags": [],
+    "title": "Show Parent Labels",
+    "titleCN": "显示父层级标签",
+    "difficulty": 10,
+    "sourcePath": "source/treemap-show-parent.ts",
+    "runtimePath": "runtime/treemap-show-parent.js",
+    "manifestPath": "manifest/treemap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-show-parent",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/disk.tree.json",
+        "detail": "/data/asset/data/disk.tree.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "treemap"
+    ],
+    "id": "treemap-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Basic Treemap",
+    "titleCN": "基础矩形树图",
+    "difficulty": 10,
+    "sourcePath": "source/treemap-simple.ts",
+    "runtimePath": "runtime/treemap-simple.js",
+    "manifestPath": "manifest/treemap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "treemap"
+    ],
+    "id": "treemap-visual",
+    "ts": true,
+    "tags": [],
+    "title": "Gradient Mapping",
+    "titleCN": "映射为渐变色",
+    "difficulty": 10,
+    "sourcePath": "source/treemap-visual.ts",
+    "runtimePath": "runtime/treemap-visual.js",
+    "manifestPath": "manifest/treemap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-visual",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/obama_budget_proposal_2012.json",
+        "detail": "/data/asset/data/obama_budget_proposal_2012.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

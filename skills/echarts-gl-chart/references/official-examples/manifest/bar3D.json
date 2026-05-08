@@ -1,0 +1,437 @@
+[
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "bar3d-dataset",
+    "ts": false,
+    "tags": [],
+    "title": "3D Bar with Dataset",
+    "titleCN": "使用 dataset 为三维柱状图设置数据",
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-dataset.js",
+    "runtimePath": "runtime/bar3d-dataset.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-dataset&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/life-expectancy-table.json",
+        "detail": "/data/asset/data/life-expectancy-table.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "bar3d-global-population",
+    "ts": false,
+    "tags": [],
+    "title": "Bar3D - Global Population",
+    "titleCN": "Bar3D - 全球人口分布",
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-global-population.js",
+    "runtimePath": "runtime/bar3d-global-population.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-global-population&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/population.json",
+        "detail": "/data-gl/asset/data/population.json",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "bar3d-myth",
+    "ts": false,
+    "tags": [],
+    "title": "Bar3D - Myth",
+    "titleCN": "Bar3D - 星云",
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-myth.js",
+    "runtimePath": "runtime/bar3d-myth.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-myth&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/sample.jpg",
+        "detail": "/data-gl/asset/sample.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "bar3d-noise-modified-from-marpi-demo",
+    "ts": false,
+    "tags": [],
+    "title": "Noise modified from marpi's demo",
+    "titleCN": "基于 marpi 示例修改的噪声效果",
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-noise-modified-from-marpi-demo.js",
+    "runtimePath": "runtime/bar3d-noise-modified-from-marpi-demo.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-noise-modified-from-marpi-demo&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "bar3d-punch-card",
+    "ts": false,
+    "tags": [],
+    "title": "Bar3D - Punch Card",
+    "titleCN": "Bar3D - 打卡统计柱状图",
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-punch-card.js",
+    "runtimePath": "runtime/bar3d-punch-card.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-punch-card&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "bar3d-simplex-noise",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "Bar3D - Simplex Noise",
+    "titleCN": "Bar3D - 单纯形噪声",
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-simplex-noise.js",
+    "runtimePath": "runtime/bar3d-simplex-noise.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-simplex-noise&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "bar3d-voxelize-image",
+    "ts": false,
+    "tags": [],
+    "title": "Voxelize image",
+    "titleCN": "图像体素化",
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-voxelize-image.js",
+    "runtimePath": "runtime/bar3d-voxelize-image.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-voxelize-image&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bitcoin.png",
+        "detail": "/data-gl/asset/bitcoin.png",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "global-population-bar3d-on-globe",
+    "ts": false,
+    "tags": [],
+    "title": "Global Population - Bar3D on Globe",
+    "titleCN": "全球人口分布 - 地球上的 Bar3D",
+    "difficulty": 10,
+    "sourcePath": "source/global-population-bar3d-on-globe.js",
+    "runtimePath": "runtime/global-population-bar3d-on-globe.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=global-population-bar3d-on-globe&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/population.json",
+        "detail": "/data-gl/asset/data/population.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/world.topo.bathy.200401.jpg",
+        "detail": "/data-gl/asset/world.topo.bathy.200401.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "image-to-bar3d",
+    "ts": false,
+    "tags": [],
+    "title": "Image to Bar3D",
+    "titleCN": "图像转三维柱状图",
+    "difficulty": 10,
+    "sourcePath": "source/image-to-bar3d.js",
+    "runtimePath": "runtime/image-to-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=image-to-bar3d&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "metal-bar3d",
+    "ts": false,
+    "tags": [],
+    "title": "Metal Bar3D",
+    "titleCN": "三维柱状图 - 金属质感",
+    "difficulty": 10,
+    "sourcePath": "source/metal-bar3d.js",
+    "runtimePath": "runtime/metal-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=metal-bar3d&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "stacked-bar3d",
+    "ts": false,
+    "tags": [],
+    "title": "Stacked Bar3D",
+    "titleCN": "三维堆叠柱状图",
+    "difficulty": 10,
+    "sourcePath": "source/stacked-bar3d.js",
+    "runtimePath": "runtime/stacked-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=stacked-bar3d&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar3D"
+    ],
+    "id": "transparent-bar3d",
+    "ts": false,
+    "tags": [],
+    "title": "Transparent Bar3D",
+    "titleCN": "三维柱状图 - 透明效果",
+    "difficulty": 10,
+    "sourcePath": "source/transparent-bar3d.js",
+    "runtimePath": "runtime/transparent-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=transparent-bar3d&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

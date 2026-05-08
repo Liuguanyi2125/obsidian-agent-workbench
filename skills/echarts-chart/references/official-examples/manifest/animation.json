@@ -1,0 +1,86 @@
+[
+  {
+    "category": [
+      "pictorialBar",
+      "animation"
+    ],
+    "id": "pictorialBar-bar-transition",
+    "ts": true,
+    "tags": [],
+    "title": "Transition between pictorialBar and bar",
+    "titleCN": "象形主图变形为柱状图",
+    "difficulty": 4,
+    "sourcePath": "source/pictorialBar-bar-transition.ts",
+    "runtimePath": "runtime/pictorialBar-bar-transition.js",
+    "manifestPath": "manifest/animation.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-bar-transition",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter",
+      "animation"
+    ],
+    "id": "scatter-aggregate-bar",
+    "ts": true,
+    "tags": [],
+    "title": "Aggregate Scatter to Bar",
+    "titleCN": "散点图聚合为柱状图动画",
+    "difficulty": 4,
+    "sourcePath": "source/scatter-aggregate-bar.ts",
+    "runtimePath": "runtime/scatter-aggregate-bar.js",
+    "manifestPath": "manifest/animation.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-aggregate-bar",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "animation"
+    ],
+    "id": "map-bar-morph",
+    "ts": true,
+    "tags": [],
+    "title": "Morphing between Map and Bar",
+    "titleCN": "地图柱状图变形动画",
+    "difficulty": 10,
+    "sourcePath": "source/map-bar-morph.ts",
+    "runtimePath": "runtime/map-bar-morph.js",
+    "manifestPath": "manifest/animation.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-bar-morph",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/USA.json",
+        "detail": "/data/asset/geo/USA.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

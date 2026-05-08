@@ -1,0 +1,102 @@
+[
+  {
+    "category": [
+      "chord"
+    ],
+    "id": "chord-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Basic Chord",
+    "titleCN": "基础和弦图",
+    "difficulty": 0,
+    "since": "6.0.0",
+    "sourcePath": "source/chord-simple.ts",
+    "runtimePath": "runtime/chord-simple.js",
+    "manifestPath": "manifest/chord.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=chord-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "chord"
+    ],
+    "id": "chord-minAngle",
+    "ts": true,
+    "tags": [],
+    "title": "Chord minAngle",
+    "titleCN": "和弦图 minAngle",
+    "difficulty": 1,
+    "since": "6.0.0",
+    "sourcePath": "source/chord-minAngle.ts",
+    "runtimePath": "runtime/chord-minAngle.js",
+    "manifestPath": "manifest/chord.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=chord-minAngle",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "chord"
+    ],
+    "id": "chord-lineStyle-color",
+    "ts": true,
+    "tags": [],
+    "title": "Chord lineStyle.color",
+    "titleCN": "和弦图边的颜色",
+    "difficulty": 3,
+    "since": "6.0.0",
+    "sourcePath": "source/chord-lineStyle-color.ts",
+    "runtimePath": "runtime/chord-lineStyle-color.js",
+    "manifestPath": "manifest/chord.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=chord-lineStyle-color",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "chord"
+    ],
+    "id": "chord-style",
+    "ts": true,
+    "tags": [],
+    "title": "Chord Style",
+    "titleCN": "和弦图样式",
+    "difficulty": 10,
+    "since": "6.0.0",
+    "sourcePath": "source/chord-style.ts",
+    "runtimePath": "runtime/chord-style.js",
+    "manifestPath": "manifest/chord.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=chord-style",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

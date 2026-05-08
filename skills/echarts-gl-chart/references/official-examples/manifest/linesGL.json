@@ -1,0 +1,41 @@
+[
+  {
+    "category": [
+      "linesGL"
+    ],
+    "id": "linesGL-ny",
+    "ts": false,
+    "tags": [],
+    "title": "Use linesGL to draw 1 million New York streets",
+    "titleCN": "LinesGL - 实时交互的纽约街道可视化",
+    "difficulty": 10,
+    "sourcePath": "source/linesGL-ny.js",
+    "runtimePath": "runtime/linesGL-ny.js",
+    "manifestPath": "manifest/linesGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=linesGL-ny&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/links-ny/links_ny_",
+        "detail": "/data/asset/data/links-ny/links_ny_",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

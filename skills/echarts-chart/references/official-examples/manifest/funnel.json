@@ -1,0 +1,98 @@
+[
+  {
+    "category": [
+      "funnel"
+    ],
+    "id": "funnel",
+    "ts": true,
+    "tags": [],
+    "title": "Funnel Chart",
+    "titleCN": "漏斗图",
+    "difficulty": 10,
+    "sourcePath": "source/funnel.ts",
+    "runtimePath": "runtime/funnel.js",
+    "manifestPath": "manifest/funnel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=funnel",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "funnel"
+    ],
+    "id": "funnel-align",
+    "ts": true,
+    "tags": [],
+    "title": "Funnel Compare",
+    "titleCN": "漏斗图(对比)",
+    "difficulty": 10,
+    "sourcePath": "source/funnel-align.ts",
+    "runtimePath": "runtime/funnel-align.js",
+    "manifestPath": "manifest/funnel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=funnel-align",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "funnel"
+    ],
+    "id": "funnel-customize",
+    "ts": true,
+    "tags": [],
+    "title": "Customized Funnel",
+    "titleCN": "漏斗图",
+    "difficulty": 10,
+    "sourcePath": "source/funnel-customize.ts",
+    "runtimePath": "runtime/funnel-customize.js",
+    "manifestPath": "manifest/funnel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=funnel-customize",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "funnel"
+    ],
+    "id": "funnel-mutiple",
+    "ts": true,
+    "tags": [],
+    "title": "Multiple Funnels",
+    "titleCN": "多漏斗图",
+    "difficulty": 10,
+    "sourcePath": "source/funnel-mutiple.ts",
+    "runtimePath": "runtime/funnel-mutiple.js",
+    "manifestPath": "manifest/funnel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=funnel-mutiple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

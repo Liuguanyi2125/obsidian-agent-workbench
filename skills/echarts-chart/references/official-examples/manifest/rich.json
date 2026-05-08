@@ -1,0 +1,119 @@
+[
+  {
+    "category": [
+      "pie",
+      "rich"
+    ],
+    "id": "pie-rich-text",
+    "ts": true,
+    "tags": [],
+    "title": "Pie Special Label",
+    "titleCN": "富文本标签",
+    "difficulty": 4,
+    "sourcePath": "source/pie-rich-text.ts",
+    "runtimePath": "runtime/pie-rich-text.js",
+    "manifestPath": "manifest/rich.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pie-rich-text",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/cloudy_128.png",
+        "detail": "/data/asset/img/weather/cloudy_128.png",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/showers_128.png",
+        "detail": "/data/asset/img/weather/showers_128.png",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/sunny_128.png",
+        "detail": "/data/asset/img/weather/sunny_128.png",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pie",
+      "rich"
+    ],
+    "id": "pie-nest",
+    "ts": true,
+    "tags": [],
+    "title": "Nested Pies",
+    "titleCN": "嵌套环形图",
+    "difficulty": 5,
+    "sourcePath": "source/pie-nest.ts",
+    "runtimePath": "runtime/pie-nest.js",
+    "manifestPath": "manifest/rich.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pie-nest",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "bar",
+      "rich"
+    ],
+    "id": "bar-rich-text",
+    "ts": true,
+    "tags": [],
+    "title": "Weather Statistics",
+    "titleCN": "天气统计（富文本）",
+    "difficulty": 6,
+    "sourcePath": "source/bar-rich-text.ts",
+    "runtimePath": "runtime/bar-rich-text.js",
+    "manifestPath": "manifest/rich.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-rich-text",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/cloudy_128.png",
+        "detail": "/data/asset/img/weather/cloudy_128.png",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/showers_128.png",
+        "detail": "/data/asset/img/weather/showers_128.png",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/sunny_128.png",
+        "detail": "/data/asset/img/weather/sunny_128.png",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

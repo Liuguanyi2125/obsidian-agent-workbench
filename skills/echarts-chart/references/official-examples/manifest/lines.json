@@ -1,0 +1,214 @@
+[
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-airline",
+    "ts": true,
+    "tags": [],
+    "title": "65k+ Airline",
+    "titleCN": "65k+ 飞机航线",
+    "difficulty": 10,
+    "sourcePath": "source/lines-airline.ts",
+    "runtimePath": "runtime/lines-airline.js",
+    "manifestPath": "manifest/lines.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-airline",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/flights.json",
+        "detail": "/data/asset/data/flights.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-ny",
+    "ts": true,
+    "tags": [],
+    "title": "Use lines to draw 1 million New York streets",
+    "titleCN": "使用线图绘制近100万纽约街道数据",
+    "difficulty": 10,
+    "sourcePath": "source/lines-ny.ts",
+    "runtimePath": "runtime/lines-ny.js",
+    "manifestPath": "manifest/lines.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-ny",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/links-ny/links_ny_",
+        "detail": "/data/asset/data/links-ny/links_ny_",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-bmap",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "A Hiking Trail in Hangzhou - Baidu Map",
+    "titleCN": "杭州热门步行路线 - 百度地图",
+    "difficulty": 10,
+    "sourcePath": "source/lines-bmap.ts",
+    "runtimePath": "runtime/lines-bmap.js",
+    "manifestPath": "manifest/lines.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-bmap",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/hangzhou-tracks.json",
+        "detail": "/data/asset/data/hangzhou-tracks.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-bmap-bus",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "Bus Lines of Beijing - Baidu Map",
+    "titleCN": "北京公交路线 - 百度地图",
+    "difficulty": 10,
+    "sourcePath": "source/lines-bmap-bus.ts",
+    "runtimePath": "runtime/lines-bmap-bus.js",
+    "manifestPath": "manifest/lines.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-bmap-bus",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/lines-bus.json",
+        "detail": "/data/asset/data/lines-bus.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-bmap-effect",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "Bus Lines of Beijing - Line Effect",
+    "titleCN": "北京公交路线 - 线特效",
+    "difficulty": 10,
+    "sourcePath": "source/lines-bmap-effect.ts",
+    "runtimePath": "runtime/lines-bmap-effect.js",
+    "manifestPath": "manifest/lines.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-bmap-effect",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/lines-bus.json",
+        "detail": "/data/asset/data/lines-bus.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

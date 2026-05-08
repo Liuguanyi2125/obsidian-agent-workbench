@@ -1,0 +1,54 @@
+[
+  {
+    "category": [
+      "dataset",
+      "bar",
+      "transform"
+    ],
+    "id": "data-transform-sort-bar",
+    "ts": true,
+    "tags": [],
+    "title": "Sort Data in Bar Chart",
+    "titleCN": "柱状图排序",
+    "difficulty": 0,
+    "sourcePath": "source/data-transform-sort-bar.ts",
+    "runtimePath": "runtime/data-transform-sort-bar.js",
+    "manifestPath": "manifest/transform.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=data-transform-sort-bar",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "dataset",
+      "pie",
+      "transform"
+    ],
+    "id": "data-transform-multiple-pie",
+    "ts": true,
+    "tags": [],
+    "title": "Partition Data to Pies",
+    "titleCN": "分割数据到数个饼图",
+    "difficulty": 3,
+    "sourcePath": "source/data-transform-multiple-pie.ts",
+    "runtimePath": "runtime/data-transform-multiple-pie.js",
+    "manifestPath": "manifest/transform.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=data-transform-multiple-pie",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

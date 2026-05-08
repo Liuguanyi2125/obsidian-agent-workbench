@@ -1,0 +1,356 @@
+[
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "image-surface-sushuang",
+    "ts": false,
+    "tags": [],
+    "title": "Image Surface Sushuang",
+    "titleCN": "Image Surface Sushuang",
+    "difficulty": 10,
+    "sourcePath": "source/image-surface-sushuang.js",
+    "runtimePath": "runtime/image-surface-sushuang.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=image-surface-sushuang&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "metal-surface",
+    "ts": false,
+    "tags": [],
+    "title": "Metal Surface",
+    "titleCN": "Metal Surface",
+    "difficulty": 10,
+    "sourcePath": "source/metal-surface.js",
+    "runtimePath": "runtime/metal-surface.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=metal-surface&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "parametric-surface-rose",
+    "ts": false,
+    "tags": [],
+    "title": "Parametric Surface Rose",
+    "titleCN": "Parametric Surface Rose",
+    "difficulty": 10,
+    "sourcePath": "source/parametric-surface-rose.js",
+    "runtimePath": "runtime/parametric-surface-rose.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=parametric-surface-rose&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "simple-surface",
+    "ts": false,
+    "tags": [],
+    "title": "Simple Surface",
+    "titleCN": "Simple Surface",
+    "difficulty": 10,
+    "sourcePath": "source/simple-surface.js",
+    "runtimePath": "runtime/simple-surface.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=simple-surface&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "sphere-parametric-surface",
+    "ts": false,
+    "tags": [],
+    "title": "Sphere Parametric Surface",
+    "titleCN": "Sphere Parametric Surface",
+    "difficulty": 10,
+    "sourcePath": "source/sphere-parametric-surface.js",
+    "runtimePath": "runtime/sphere-parametric-surface.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sphere-parametric-surface&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "surface-breather",
+    "ts": false,
+    "tags": [],
+    "title": "Breather",
+    "titleCN": "Breather",
+    "difficulty": 10,
+    "sourcePath": "source/surface-breather.js",
+    "runtimePath": "runtime/surface-breather.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-breather&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "surface-golden-rose",
+    "ts": false,
+    "tags": [],
+    "title": "Golden Rose",
+    "titleCN": "Golden Rose",
+    "difficulty": 10,
+    "sourcePath": "source/surface-golden-rose.js",
+    "runtimePath": "runtime/surface-golden-rose.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-golden-rose&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "surface-leather",
+    "ts": false,
+    "tags": [],
+    "title": "Leather Material",
+    "titleCN": "皮革材质",
+    "difficulty": 10,
+    "sourcePath": "source/surface-leather.js",
+    "runtimePath": "runtime/surface-leather.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-leather&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/leather/leather_height.jpg",
+        "detail": "/data-gl/asset/leather/leather_height.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/leather/leather_normal.jpg",
+        "detail": "/data-gl/asset/leather/leather_normal.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/leather/leather_roughness.jpg",
+        "detail": "/data-gl/asset/leather/leather_roughness.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "surface-mollusc-shell",
+    "ts": false,
+    "tags": [],
+    "title": "Mollusc Shell",
+    "titleCN": "Mollusc Shell",
+    "difficulty": 10,
+    "sourcePath": "source/surface-mollusc-shell.js",
+    "runtimePath": "runtime/surface-mollusc-shell.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-mollusc-shell&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "surface-theme-roses",
+    "ts": false,
+    "tags": [],
+    "title": "Theme Roses",
+    "titleCN": "Theme Roses",
+    "difficulty": 10,
+    "sourcePath": "source/surface-theme-roses.js",
+    "runtimePath": "runtime/surface-theme-roses.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-theme-roses&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "surface"
+    ],
+    "id": "surface-wave",
+    "ts": false,
+    "tags": [],
+    "title": "Surface Wave",
+    "titleCN": "Surface Wave",
+    "difficulty": 10,
+    "sourcePath": "source/surface-wave.js",
+    "runtimePath": "runtime/surface-wave.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-wave&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

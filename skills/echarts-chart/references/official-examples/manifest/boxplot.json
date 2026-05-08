@@ -1,0 +1,114 @@
+[
+  {
+    "category": [
+      "boxplot"
+    ],
+    "id": "data-transform-aggregate",
+    "ts": false,
+    "tags": [],
+    "title": "Data Transform Simple Aggregate",
+    "titleCN": "简单的数据聚合",
+    "difficulty": 4,
+    "sourcePath": "source/data-transform-aggregate.js",
+    "runtimePath": "runtime/data-transform-aggregate.js",
+    "manifestPath": "manifest/boxplot.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=data-transform-aggregate",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/life-expectancy-table.json",
+        "detail": "/data/asset/data/life-expectancy-table.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "boxplot"
+    ],
+    "id": "boxplot-light-velocity",
+    "ts": true,
+    "tags": [],
+    "title": "Boxplot Light Velocity",
+    "titleCN": "基础盒须图",
+    "difficulty": 10,
+    "sourcePath": "source/boxplot-light-velocity.ts",
+    "runtimePath": "runtime/boxplot-light-velocity.js",
+    "manifestPath": "manifest/boxplot.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=boxplot-light-velocity",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "boxplot"
+    ],
+    "id": "boxplot-light-velocity2",
+    "ts": true,
+    "tags": [],
+    "title": "Boxplot Light Velocity2",
+    "titleCN": "垂直方向盒须图",
+    "difficulty": 10,
+    "sourcePath": "source/boxplot-light-velocity2.ts",
+    "runtimePath": "runtime/boxplot-light-velocity2.js",
+    "manifestPath": "manifest/boxplot.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=boxplot-light-velocity2",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "boxplot"
+    ],
+    "id": "boxplot-multi",
+    "ts": true,
+    "tags": [],
+    "title": "Multiple Categories",
+    "titleCN": "多系列盒须图",
+    "difficulty": 10,
+    "sourcePath": "source/boxplot-multi.ts",
+    "runtimePath": "runtime/boxplot-multi.js",
+    "manifestPath": "manifest/boxplot.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=boxplot-multi",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

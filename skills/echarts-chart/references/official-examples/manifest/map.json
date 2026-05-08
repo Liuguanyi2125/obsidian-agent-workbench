@@ -1,0 +1,945 @@
+[
+  {
+    "category": [
+      "map",
+      "graph"
+    ],
+    "id": "geo-graph",
+    "ts": true,
+    "tags": [],
+    "title": "Geo Graph",
+    "titleCN": "地理坐标系上的关系图",
+    "difficulty": 3,
+    "sourcePath": "source/geo-graph.ts",
+    "runtimePath": "runtime/geo-graph.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-graph",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/ch.geo.json",
+        "detail": "/data/asset/geo/ch.geo.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "scatter"
+    ],
+    "id": "geo-choropleth-scatter",
+    "ts": true,
+    "tags": [],
+    "title": "Geo Choropleth and Scatter",
+    "titleCN": "地理坐标系上的等值区划图和散点图",
+    "difficulty": 5,
+    "sourcePath": "source/geo-choropleth-scatter.ts",
+    "runtimePath": "runtime/geo-choropleth-scatter.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-choropleth-scatter",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: ",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/iceland.geo.json",
+        "detail": "/data/asset/geo/iceland.geo.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "pie"
+    ],
+    "id": "map-iceland-pie",
+    "ts": true,
+    "tags": [],
+    "title": "Pie Charts on GEO Map",
+    "titleCN": "在地图上显示饼图",
+    "difficulty": 5,
+    "since": "5.4.0",
+    "sourcePath": "source/map-iceland-pie.ts",
+    "runtimePath": "runtime/map-iceland-pie.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-iceland-pie",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/iceland.geo.json",
+        "detail": "/data/asset/geo/iceland.geo.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "custom",
+      "map"
+    ],
+    "id": "custom-hexbin",
+    "ts": false,
+    "tags": [],
+    "title": "Hexagonal Binning",
+    "titleCN": "六边形分箱图（自定义系列）",
+    "difficulty": 6,
+    "sourcePath": "source/custom-hexbin.js",
+    "runtimePath": "runtime/custom-hexbin.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=custom-hexbin",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/kawhi-leonard-16-17-regular.json",
+        "detail": "/data/asset/data/kawhi-leonard-16-17-regular.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/nba-court.json",
+        "detail": "/data/asset/data/nba-court.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter",
+      "map"
+    ],
+    "id": "effectScatter-bmap",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "title": "Air Quality - Baidu Map",
+    "titleCN": "全国主要城市空气质量 - 百度地图",
+    "difficulty": 10,
+    "sourcePath": "source/effectScatter-bmap.ts",
+    "runtimePath": "runtime/effectScatter-bmap.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=effectScatter-bmap",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.pm25.in",
+        "detail": "http://www.pm25.in",
+        "corsCheckStatus": "failed"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "remote-data",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-beef-cuts",
+    "ts": true,
+    "tags": [],
+    "title": "GEO Beef Cuts",
+    "titleCN": "庖丁解牛",
+    "difficulty": 10,
+    "sourcePath": "source/geo-beef-cuts.ts",
+    "runtimePath": "runtime/geo-beef-cuts.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-beef-cuts",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/Beef_cuts_France.svg",
+        "detail": "/data/asset/geo/Beef_cuts_France.svg",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-organ",
+    "ts": false,
+    "tags": [],
+    "title": "Organ Data with SVG",
+    "titleCN": "内脏数据（SVG）",
+    "difficulty": 10,
+    "sourcePath": "source/geo-organ.js",
+    "runtimePath": "runtime/geo-organ.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-organ",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/Veins_Medical_Diagram_clip_art.svg",
+        "detail": "/data/asset/geo/Veins_Medical_Diagram_clip_art.svg",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-seatmap-flight",
+    "ts": true,
+    "tags": [],
+    "title": "Flight Seatmap with SVG",
+    "titleCN": "航班选座（SVG）",
+    "difficulty": 10,
+    "sourcePath": "source/geo-seatmap-flight.ts",
+    "runtimePath": "runtime/geo-seatmap-flight.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-seatmap-flight",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/flight-seats.svg",
+        "detail": "/data/asset/geo/flight-seats.svg",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-svg-lines",
+    "ts": true,
+    "tags": [],
+    "title": "GEO SVG Lines",
+    "titleCN": "GEO 路径图（SVG）",
+    "difficulty": 10,
+    "sourcePath": "source/geo-svg-lines.ts",
+    "runtimePath": "runtime/geo-svg-lines.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-svg-lines",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/MacOdrum-LV5-floorplan-web.svg",
+        "detail": "/data/asset/geo/MacOdrum-LV5-floorplan-web.svg",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-svg-map",
+    "ts": true,
+    "tags": [],
+    "title": "GEO SVG Map",
+    "titleCN": "地图（SVG）",
+    "difficulty": 10,
+    "sourcePath": "source/geo-svg-map.ts",
+    "runtimePath": "runtime/geo-svg-map.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-svg-map",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/Sicily_prehellenic_topographic_map.svg",
+        "detail": "/data/asset/geo/Sicily_prehellenic_topographic_map.svg",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-svg-scatter-simple",
+    "ts": true,
+    "tags": [],
+    "title": "GEO SVG Scatter",
+    "titleCN": "散点图（SVG）",
+    "difficulty": 10,
+    "sourcePath": "source/geo-svg-scatter-simple.ts",
+    "runtimePath": "runtime/geo-svg-scatter-simple.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-svg-scatter-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/Map_of_Iceland.svg",
+        "detail": "/data/asset/geo/Map_of_Iceland.svg",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-svg-traffic",
+    "ts": true,
+    "tags": [],
+    "title": "GEO SVG Traffic",
+    "titleCN": "交通（SVG）",
+    "difficulty": 10,
+    "sourcePath": "source/geo-svg-traffic.ts",
+    "runtimePath": "runtime/geo-svg-traffic.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-svg-traffic",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/ksia-ext-plan-min.svg",
+        "detail": "/data/asset/geo/ksia-ext-plan-min.svg",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-airline",
+    "ts": true,
+    "tags": [],
+    "title": "65k+ Airline",
+    "titleCN": "65k+ 飞机航线",
+    "difficulty": 10,
+    "sourcePath": "source/lines-airline.ts",
+    "runtimePath": "runtime/lines-airline.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-airline",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/flights.json",
+        "detail": "/data/asset/data/flights.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-ny",
+    "ts": true,
+    "tags": [],
+    "title": "Use lines to draw 1 million New York streets",
+    "titleCN": "使用线图绘制近100万纽约街道数据",
+    "difficulty": 10,
+    "sourcePath": "source/lines-ny.ts",
+    "runtimePath": "runtime/lines-ny.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-ny",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/links-ny/links_ny_",
+        "detail": "/data/asset/data/links-ny/links_ny_",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "animation"
+    ],
+    "id": "map-bar-morph",
+    "ts": true,
+    "tags": [],
+    "title": "Morphing between Map and Bar",
+    "titleCN": "地图柱状图变形动画",
+    "difficulty": 10,
+    "sourcePath": "source/map-bar-morph.ts",
+    "runtimePath": "runtime/map-bar-morph.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-bar-morph",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/USA.json",
+        "detail": "/data/asset/geo/USA.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "map-HK",
+    "ts": true,
+    "tags": [],
+    "title": "Population Density of HongKong (2011)",
+    "titleCN": "香港18区人口密度 （2011）",
+    "difficulty": 10,
+    "sourcePath": "source/map-HK.ts",
+    "runtimePath": "runtime/map-HK.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-HK",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/HK.json",
+        "detail": "/data/asset/geo/HK.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "remote-data",
+        "url": "http://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83#cite_note-12",
+        "detail": "http://zh.wikipedia.org/wiki/%E9%A6%99%E6%B8%AF%E8%A1%8C%E6%94%BF%E5%8D%80%E5%8A%83#cite_note-12",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "map-usa",
+    "ts": true,
+    "tags": [],
+    "title": "USA Population Estimates (2012)",
+    "titleCN": "2012 年美国人口统计",
+    "difficulty": 10,
+    "sourcePath": "source/map-usa.ts",
+    "runtimePath": "runtime/map-usa.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-usa",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "credit-link",
+        "url": "http://www.census.gov/popest/data/datasets.html",
+        "detail": "http://www.census.gov/popest/data/datasets.html",
+        "corsCheckStatus": "timeout"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/USA.json",
+        "detail": "/data/asset/geo/USA.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "credit-link",
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "timeout",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "map-usa-projection",
+    "ts": true,
+    "tags": [],
+    "title": "USA Choropleth Map with Projection",
+    "titleCN": "自定义地图投影",
+    "difficulty": 10,
+    "sourcePath": "source/map-usa-projection.ts",
+    "runtimePath": "runtime/map-usa-projection.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-usa-projection",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "credit-link",
+        "url": "http://www.census.gov/popest/data/datasets.html",
+        "detail": "http://www.census.gov/popest/data/datasets.html",
+        "corsCheckStatus": "timeout"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/USA.json",
+        "detail": "/data/asset/geo/USA.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "credit-link",
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "timeout",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-lines",
+    "ts": false,
+    "tags": [],
+    "noExplore": true,
+    "title": "Migration",
+    "titleCN": "模拟迁徙",
+    "difficulty": 10,
+    "sourcePath": "source/geo-lines.js",
+    "runtimePath": "runtime/geo-lines.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-lines",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "geo-map-scatter",
+    "ts": false,
+    "tags": [],
+    "noExplore": true,
+    "title": "map and scatter share a geo",
+    "titleCN": "map and scatter share a geo",
+    "difficulty": 10,
+    "sourcePath": "source/geo-map-scatter.js",
+    "runtimePath": "runtime/geo-map-scatter.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-map-scatter",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-bmap",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "A Hiking Trail in Hangzhou - Baidu Map",
+    "titleCN": "杭州热门步行路线 - 百度地图",
+    "difficulty": 10,
+    "sourcePath": "source/lines-bmap.ts",
+    "runtimePath": "runtime/lines-bmap.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-bmap",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/hangzhou-tracks.json",
+        "detail": "/data/asset/data/hangzhou-tracks.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-bmap-bus",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "Bus Lines of Beijing - Baidu Map",
+    "titleCN": "北京公交路线 - 百度地图",
+    "difficulty": 10,
+    "sourcePath": "source/lines-bmap-bus.ts",
+    "runtimePath": "runtime/lines-bmap-bus.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-bmap-bus",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/lines-bus.json",
+        "detail": "/data/asset/data/lines-bus.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "lines"
+    ],
+    "id": "lines-bmap-effect",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "Bus Lines of Beijing - Line Effect",
+    "titleCN": "北京公交路线 - 线特效",
+    "difficulty": 10,
+    "sourcePath": "source/lines-bmap-effect.ts",
+    "runtimePath": "runtime/lines-bmap-effect.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines-bmap-effect",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/lines-bus.json",
+        "detail": "/data/asset/data/lines-bus.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "map-bin",
+    "ts": false,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "Binning on Map",
+    "titleCN": "在地图上显示分箱图",
+    "difficulty": 10,
+    "sourcePath": "source/map-bin.js",
+    "runtimePath": "runtime/map-bin.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-bin",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map"
+    ],
+    "id": "map-polygon",
+    "ts": false,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "Draw Polygon on Map",
+    "titleCN": "在地图上绘制多边形",
+    "difficulty": 10,
+    "sourcePath": "source/map-polygon.js",
+    "runtimePath": "runtime/map-polygon.js",
+    "manifestPath": "manifest/map.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map-polygon",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.pm25.in",
+        "detail": "http://www.pm25.in",
+        "corsCheckStatus": "failed"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "remote-data",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

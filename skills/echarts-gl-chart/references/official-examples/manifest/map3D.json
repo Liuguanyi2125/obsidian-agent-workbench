@@ -1,0 +1,212 @@
+[
+  {
+    "category": [
+      "map3D"
+    ],
+    "id": "map3d-alcohol-consumption",
+    "ts": false,
+    "tags": [],
+    "title": "Map3D - Alcohol Consumption",
+    "titleCN": "Map3D - Alcohol Consumption",
+    "difficulty": 10,
+    "sourcePath": "source/map3d-alcohol-consumption.js",
+    "runtimePath": "runtime/map3d-alcohol-consumption.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-alcohol-consumption&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/alcohol.json",
+        "detail": "/data-gl/asset/data/alcohol.json",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map3D"
+    ],
+    "id": "map3d-buildings",
+    "ts": false,
+    "tags": [],
+    "title": "Buildings",
+    "titleCN": "三维建筑",
+    "difficulty": 10,
+    "sourcePath": "source/map3d-buildings.js",
+    "runtimePath": "runtime/map3d-buildings.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-buildings&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/buildings.json",
+        "detail": "/data-gl/asset/data/buildings.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map3D"
+    ],
+    "id": "map3d-wood-city",
+    "ts": false,
+    "tags": [],
+    "title": "Wood City",
+    "titleCN": "木质风格城市",
+    "difficulty": 10,
+    "sourcePath": "source/map3d-wood-city.js",
+    "runtimePath": "runtime/map3d-wood-city.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-wood-city&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/buildings.json",
+        "detail": "/data-gl/asset/data/buildings.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/woods.jpg",
+        "detail": "/data-gl/asset/woods.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map3D"
+    ],
+    "id": "map3d-wood-map",
+    "ts": false,
+    "tags": [],
+    "title": "木质世界地图",
+    "titleCN": "木质世界地图",
+    "difficulty": 10,
+    "sourcePath": "source/map3d-wood-map.js",
+    "runtimePath": "runtime/map3d-wood-map.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-wood-map&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/canyon.hdr",
+        "detail": "/data-gl/asset/canyon.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/alcohol.json",
+        "detail": "/data-gl/asset/data/alcohol.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/redbricks/diffuse.jpg",
+        "detail": "/data-gl/asset/redbricks/diffuse.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/redbricks/normal.jpg",
+        "detail": "/data-gl/asset/redbricks/normal.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/redbricks/roughness.jpg",
+        "detail": "/data-gl/asset/redbricks/roughness.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/wood/diffuse.jpg",
+        "detail": "/data-gl/asset/wood/diffuse.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/wood/normal.jpg",
+        "detail": "/data-gl/asset/wood/normal.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/wood/roughness.jpg",
+        "detail": "/data-gl/asset/wood/roughness.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

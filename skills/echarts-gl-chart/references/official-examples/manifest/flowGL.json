@@ -1,0 +1,120 @@
+[
+  {
+    "category": [
+      "flowGL"
+    ],
+    "id": "flowGL-noise",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "Flow on the cartesian",
+    "titleCN": "直角坐标系上的向量场",
+    "difficulty": 10,
+    "sourcePath": "source/flowGL-noise.js",
+    "runtimePath": "runtime/flowGL-noise.js",
+    "manifestPath": "manifest/flowGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=flowGL-noise&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "flowGL"
+    ],
+    "id": "global-wind-visualization",
+    "ts": false,
+    "tags": [
+      "bmap"
+    ],
+    "title": "Global wind visualization",
+    "titleCN": "Global wind visualization",
+    "difficulty": 10,
+    "sourcePath": "source/global-wind-visualization.js",
+    "runtimePath": "runtime/global-wind-visualization.js",
+    "manifestPath": "manifest/flowGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=global-wind-visualization&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/winds.json",
+        "detail": "/data-gl/asset/data/winds.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "flowGL"
+    ],
+    "id": "global-wind-visualization-2",
+    "ts": false,
+    "tags": [
+      "bmap"
+    ],
+    "title": "Global Wind Visualization 2",
+    "titleCN": "Global Wind Visualization 2",
+    "difficulty": 10,
+    "sourcePath": "source/global-wind-visualization-2.js",
+    "runtimePath": "runtime/global-wind-visualization-2.js",
+    "manifestPath": "manifest/flowGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=global-wind-visualization-2&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/gfs.json",
+        "detail": "/data-gl/asset/data/gfs.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

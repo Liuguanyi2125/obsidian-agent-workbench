@@ -1,0 +1,210 @@
+[
+  {
+    "category": [
+      "pictorialBar",
+      "animation"
+    ],
+    "id": "pictorialBar-bar-transition",
+    "ts": true,
+    "tags": [],
+    "title": "Transition between pictorialBar and bar",
+    "titleCN": "象形主图变形为柱状图",
+    "difficulty": 4,
+    "sourcePath": "source/pictorialBar-bar-transition.ts",
+    "runtimePath": "runtime/pictorialBar-bar-transition.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-bar-transition",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pictorialBar"
+    ],
+    "id": "pictorialBar-body-fill",
+    "ts": true,
+    "tags": [],
+    "title": "Water Content",
+    "titleCN": "人体含水量",
+    "difficulty": 10,
+    "sourcePath": "source/pictorialBar-body-fill.ts",
+    "runtimePath": "runtime/pictorialBar-body-fill.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-body-fill",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pictorialBar"
+    ],
+    "id": "pictorialBar-dotted",
+    "ts": true,
+    "tags": [],
+    "title": "Dotted bar",
+    "titleCN": "虚线柱状图效果",
+    "difficulty": 10,
+    "sourcePath": "source/pictorialBar-dotted.ts",
+    "runtimePath": "runtime/pictorialBar-dotted.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-dotted",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pictorialBar"
+    ],
+    "id": "pictorialBar-forest",
+    "ts": true,
+    "tags": [],
+    "title": "Expansion of forest",
+    "titleCN": "森林的增长",
+    "difficulty": 10,
+    "sourcePath": "source/pictorialBar-forest.ts",
+    "runtimePath": "runtime/pictorialBar-forest.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-forest",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pictorialBar"
+    ],
+    "id": "pictorialBar-hill",
+    "ts": true,
+    "tags": [],
+    "title": "Wish List and Mountain Height",
+    "titleCN": "圣诞愿望清单和山峰高度",
+    "difficulty": 10,
+    "sourcePath": "source/pictorialBar-hill.ts",
+    "runtimePath": "runtime/pictorialBar-hill.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-hill",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/hill-Kilimanjaro.png",
+        "detail": "/data/asset/img/hill-Kilimanjaro.png",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/hill-Qomolangma.png",
+        "detail": "/data/asset/img/hill-Qomolangma.png",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pictorialBar"
+    ],
+    "id": "pictorialBar-spirit",
+    "ts": true,
+    "tags": [],
+    "title": "Spirits",
+    "titleCN": "精灵",
+    "difficulty": 10,
+    "sourcePath": "source/pictorialBar-spirit.ts",
+    "runtimePath": "runtime/pictorialBar-spirit.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-spirit",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pictorialBar"
+    ],
+    "id": "pictorialBar-vehicle",
+    "ts": true,
+    "tags": [],
+    "title": "Vehicles",
+    "titleCN": "交通工具",
+    "difficulty": 10,
+    "sourcePath": "source/pictorialBar-vehicle.ts",
+    "runtimePath": "runtime/pictorialBar-vehicle.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-vehicle",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "pictorialBar"
+    ],
+    "id": "pictorialBar-velocity",
+    "ts": true,
+    "tags": [],
+    "title": "Velocity of Christmas Reindeers",
+    "titleCN": "驯鹿的速度",
+    "difficulty": 10,
+    "sourcePath": "source/pictorialBar-velocity.ts",
+    "runtimePath": "runtime/pictorialBar-velocity.js",
+    "manifestPath": "manifest/pictorialBar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-velocity",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

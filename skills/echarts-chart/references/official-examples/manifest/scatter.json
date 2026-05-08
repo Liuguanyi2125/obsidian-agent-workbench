@@ -1,0 +1,1124 @@
+[
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Basic Scatter Chart",
+    "titleCN": "基础散点图",
+    "difficulty": 0,
+    "sourcePath": "source/scatter-simple.ts",
+    "runtimePath": "runtime/scatter-simple.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-anscombe-quartet",
+    "ts": true,
+    "tags": [],
+    "title": "Anscomb's quartet",
+    "titleCN": "安斯库姆四重奏",
+    "difficulty": 1,
+    "sourcePath": "source/scatter-anscombe-quartet.ts",
+    "runtimePath": "runtime/scatter-anscombe-quartet.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-anscombe-quartet",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-clustering",
+    "ts": true,
+    "tags": [],
+    "title": "Clustering Process",
+    "titleCN": "数据聚合",
+    "difficulty": 1,
+    "sourcePath": "source/scatter-clustering.ts",
+    "runtimePath": "runtime/scatter-clustering.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-clustering",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "ecStat runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-clustering-process",
+    "ts": false,
+    "tags": [],
+    "title": "Clustering Process",
+    "titleCN": "聚合过程可视化",
+    "difficulty": 1,
+    "sourcePath": "source/scatter-clustering-process.js",
+    "runtimePath": "runtime/scatter-clustering-process.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-clustering-process",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "ecStat runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-exponential-regression",
+    "ts": true,
+    "tags": [],
+    "title": "Exponential Regression",
+    "titleCN": "指数回归（使用统计插件）",
+    "difficulty": 1,
+    "sourcePath": "source/scatter-exponential-regression.ts",
+    "runtimePath": "runtime/scatter-exponential-regression.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-exponential-regression",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "remote-data",
+        "url": "https://github.com/ecomfe/echarts-stat",
+        "detail": "https://github.com/ecomfe/echarts-stat",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "ecStat runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "remote-data",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-effect",
+    "ts": true,
+    "tags": [],
+    "title": "Effect Scatter Chart",
+    "titleCN": "涟漪特效散点图",
+    "difficulty": 2,
+    "sourcePath": "source/scatter-effect.ts",
+    "runtimePath": "runtime/scatter-effect.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-effect",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-linear-regression",
+    "ts": true,
+    "tags": [],
+    "title": "Linear Regression",
+    "titleCN": "线性回归（使用统计插件）",
+    "difficulty": 2,
+    "sourcePath": "source/scatter-linear-regression.ts",
+    "runtimePath": "runtime/scatter-linear-regression.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-linear-regression",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "remote-data",
+        "url": "https://github.com/ecomfe/echarts-stat",
+        "detail": "https://github.com/ecomfe/echarts-stat",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "ecStat runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "remote-data",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-polynomial-regression",
+    "ts": true,
+    "tags": [],
+    "title": "Polynomial Regression",
+    "titleCN": "多项式回归（使用统计插件）",
+    "difficulty": 2,
+    "sourcePath": "source/scatter-polynomial-regression.ts",
+    "runtimePath": "runtime/scatter-polynomial-regression.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-polynomial-regression",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "remote-data",
+        "url": "https://github.com/ecomfe/echarts-stat",
+        "detail": "https://github.com/ecomfe/echarts-stat",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "ecStat runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "remote-data",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-jitter",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter with Jittering",
+    "titleCN": "带抖动的散点图",
+    "difficulty": 3,
+    "since": "6.0.0",
+    "sourcePath": "source/scatter-jitter.ts",
+    "runtimePath": "runtime/scatter-jitter.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-jitter",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-punchCard",
+    "ts": true,
+    "tags": [],
+    "title": "Punch Card of Github",
+    "titleCN": "GitHub 打卡气泡图",
+    "difficulty": 3,
+    "sourcePath": "source/scatter-punchCard.ts",
+    "runtimePath": "runtime/scatter-punchCard.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-punchCard",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-single-axis",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter on Single Axis",
+    "titleCN": "单轴散点图",
+    "difficulty": 3,
+    "sourcePath": "source/scatter-single-axis.ts",
+    "runtimePath": "runtime/scatter-single-axis.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-single-axis",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-weight",
+    "ts": true,
+    "tags": [],
+    "title": "Distribution of Height and Weight",
+    "titleCN": "男性女性身高体重分布",
+    "difficulty": 3,
+    "sourcePath": "source/scatter-weight.ts",
+    "runtimePath": "runtime/scatter-weight.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-weight",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter",
+      "animation"
+    ],
+    "id": "scatter-aggregate-bar",
+    "ts": true,
+    "tags": [],
+    "title": "Aggregate Scatter to Bar",
+    "titleCN": "散点图聚合为柱状图动画",
+    "difficulty": 4,
+    "sourcePath": "source/scatter-aggregate-bar.ts",
+    "runtimePath": "runtime/scatter-aggregate-bar.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-aggregate-bar",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-label-align-right",
+    "ts": true,
+    "tags": [],
+    "title": "Align Label on the Top",
+    "titleCN": "散点图标签顶部对齐",
+    "difficulty": 4,
+    "sourcePath": "source/scatter-label-align-right.ts",
+    "runtimePath": "runtime/scatter-label-align-right.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-label-align-right",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-label-align-top",
+    "ts": true,
+    "tags": [],
+    "title": "Align Label on the Top",
+    "titleCN": "散点图标签顶部对齐",
+    "difficulty": 4,
+    "sourcePath": "source/scatter-label-align-top.ts",
+    "runtimePath": "runtime/scatter-label-align-top.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-label-align-top",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-symbol-morph",
+    "ts": true,
+    "tags": [],
+    "title": "Symbol Shape Morph",
+    "titleCN": "散点图变形动画",
+    "difficulty": 4,
+    "sourcePath": "source/scatter-symbol-morph.ts",
+    "runtimePath": "runtime/scatter-symbol-morph.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-symbol-morph",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "scatter"
+    ],
+    "id": "geo-choropleth-scatter",
+    "ts": true,
+    "tags": [],
+    "title": "Geo Choropleth and Scatter",
+    "titleCN": "地理坐标系上的等值区划图和散点图",
+    "difficulty": 5,
+    "sourcePath": "source/geo-choropleth-scatter.ts",
+    "runtimePath": "runtime/geo-choropleth-scatter.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-choropleth-scatter",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: ",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/iceland.geo.json",
+        "detail": "/data/asset/geo/iceland.geo.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-large",
+    "ts": true,
+    "tags": [],
+    "title": "Large Scatter",
+    "titleCN": "大规模散点图",
+    "difficulty": 5,
+    "sourcePath": "source/scatter-large.ts",
+    "runtimePath": "runtime/scatter-large.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-large",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-nebula",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter Nebula",
+    "titleCN": "大规模星云散点图",
+    "difficulty": 5,
+    "sourcePath": "source/scatter-nebula.ts",
+    "runtimePath": "runtime/scatter-nebula.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-nebula",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/fake-nebula.bin",
+        "detail": "/data/asset/data/fake-nebula.bin",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-stream-visual",
+    "ts": true,
+    "tags": [],
+    "title": "Visual interaction with stream",
+    "titleCN": "流式渲染和视觉映射操作",
+    "difficulty": 5,
+    "sourcePath": "source/scatter-stream-visual.ts",
+    "runtimePath": "runtime/scatter-stream-visual.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-stream-visual",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/house-price-area2.json",
+        "detail": "/data/asset/data/house-price-area2.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "bubble-gradient",
+    "ts": true,
+    "tags": [],
+    "title": "Bubble Chart",
+    "titleCN": "气泡图",
+    "difficulty": 6,
+    "sourcePath": "source/bubble-gradient.ts",
+    "runtimePath": "runtime/bubble-gradient.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bubble-gradient",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-aqi-color",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter Aqi Color",
+    "titleCN": "AQI 气泡图",
+    "difficulty": 7,
+    "sourcePath": "source/scatter-aqi-color.ts",
+    "runtimePath": "runtime/scatter-aqi-color.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-aqi-color",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-nutrients",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter Nutrients",
+    "titleCN": "营养分布散点图",
+    "difficulty": 7,
+    "sourcePath": "source/scatter-nutrients.ts",
+    "runtimePath": "runtime/scatter-nutrients.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-nutrients",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/nutrients.json",
+        "detail": "/data/asset/data/nutrients.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-nutrients-matrix",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter Nutrients Matrix",
+    "titleCN": "营养分布散点矩阵",
+    "difficulty": 7,
+    "sourcePath": "source/scatter-nutrients-matrix.ts",
+    "runtimePath": "runtime/scatter-nutrients-matrix.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-nutrients-matrix",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/nutrients.json",
+        "detail": "/data/asset/data/nutrients.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-polar-punchCard",
+    "ts": true,
+    "tags": [],
+    "title": "Punch Card of Github",
+    "titleCN": "GitHub 打卡气泡图（极坐标）",
+    "difficulty": 8,
+    "sourcePath": "source/scatter-polar-punchCard.ts",
+    "runtimePath": "runtime/scatter-polar-punchCard.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-polar-punchCard",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-life-expectancy-timeline",
+    "ts": false,
+    "tags": [],
+    "title": "Life Expectancy and GDP",
+    "titleCN": "各国人均寿命与GDP关系演变",
+    "difficulty": 9,
+    "sourcePath": "source/scatter-life-expectancy-timeline.js",
+    "runtimePath": "runtime/scatter-life-expectancy-timeline.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-life-expectancy-timeline",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/life-expectancy.json",
+        "detail": "/data/asset/data/life-expectancy.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-painter-choice",
+    "ts": true,
+    "tags": [],
+    "title": "Master Painter Color Choices Throughout History",
+    "titleCN": "历代绘画大师的色彩运用",
+    "difficulty": 9,
+    "sourcePath": "source/scatter-painter-choice.ts",
+    "runtimePath": "runtime/scatter-painter-choice.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-painter-choice",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/masterPainterColorChoice.json",
+        "detail": "/data/asset/data/masterPainterColorChoice.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter",
+      "map"
+    ],
+    "id": "effectScatter-bmap",
+    "ts": true,
+    "tags": [
+      "bmap"
+    ],
+    "title": "Air Quality - Baidu Map",
+    "titleCN": "全国主要城市空气质量 - 百度地图",
+    "difficulty": 10,
+    "sourcePath": "source/effectScatter-bmap.ts",
+    "runtimePath": "runtime/effectScatter-bmap.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=effectScatter-bmap",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.pm25.in",
+        "detail": "http://www.pm25.in",
+        "corsCheckStatus": "failed"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "remote-data",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "parallel",
+      "scatter"
+    ],
+    "id": "scatter-matrix",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter Matrix",
+    "titleCN": "散点矩阵和平行坐标",
+    "difficulty": 10,
+    "sourcePath": "source/scatter-matrix.ts",
+    "runtimePath": "runtime/scatter-matrix.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-matrix",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-world-population",
+    "ts": false,
+    "tags": [],
+    "title": "World Population (2011)",
+    "titleCN": "World Population (2011)",
+    "difficulty": 10,
+    "sourcePath": "source/scatter-world-population.js",
+    "runtimePath": "runtime/scatter-world-population.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-world-population",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "calendar",
+      "scatter"
+    ],
+    "id": "calendar-charts",
+    "ts": true,
+    "tags": [],
+    "title": "Calendar Charts",
+    "titleCN": "日历图",
+    "difficulty": 11,
+    "sourcePath": "source/calendar-charts.ts",
+    "runtimePath": "runtime/calendar-charts.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=calendar-charts",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-logarithmic-regression",
+    "ts": true,
+    "tags": [],
+    "title": "Logarithmic Regression",
+    "titleCN": "对数回归（使用统计插件）",
+    "difficulty": 16,
+    "sourcePath": "source/scatter-logarithmic-regression.ts",
+    "runtimePath": "runtime/scatter-logarithmic-regression.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-logarithmic-regression",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "remote-data",
+        "url": "https://github.com/ecomfe/echarts-stat",
+        "detail": "https://github.com/ecomfe/echarts-stat",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "ecStat runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "remote-data",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "effectScatter-map",
+    "ts": true,
+    "tags": [],
+    "noExplore": true,
+    "title": "Air Quality",
+    "titleCN": "全国主要城市空气质量",
+    "difficulty": 2,
+    "sourcePath": "source/effectScatter-map.ts",
+    "runtimePath": "runtime/effectScatter-map.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=effectScatter-map",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.pm25.in",
+        "detail": "http://www.pm25.in",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-map",
+    "ts": false,
+    "tags": [],
+    "noExplore": true,
+    "title": "Air Quality",
+    "titleCN": "全国主要城市空气质量",
+    "difficulty": 10,
+    "sourcePath": "source/scatter-map.js",
+    "runtimePath": "runtime/scatter-map.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-map",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.pm25.in",
+        "detail": "http://www.pm25.in",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-map-brush",
+    "ts": true,
+    "tags": [],
+    "noExplore": true,
+    "title": "Scatter Map Brush",
+    "titleCN": "Scatter Map Brush",
+    "difficulty": 10,
+    "sourcePath": "source/scatter-map-brush.ts",
+    "runtimePath": "runtime/scatter-map-brush.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-map-brush",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.pm25.in",
+        "detail": "http://www.pm25.in",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatter"
+    ],
+    "id": "scatter-weibo",
+    "ts": true,
+    "tags": [],
+    "noExplore": true,
+    "title": "Sign in of weibo",
+    "titleCN": "微博签到数据点亮中国",
+    "difficulty": 10,
+    "sourcePath": "source/scatter-weibo.ts",
+    "runtimePath": "runtime/scatter-weibo.js",
+    "manifestPath": "manifest/scatter.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-weibo",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/weibo.json",
+        "detail": "/data/asset/data/weibo.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.thinkgis.cn/public/sina",
+        "detail": "http://www.thinkgis.cn/public/sina",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

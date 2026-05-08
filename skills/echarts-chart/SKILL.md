@@ -1,136 +1,50 @@
 ---
 name: echarts-chart
 description: |
-  ECharts 图表生成技能。当用户需要生成数据可视化图表、柱状图、折线图、饼图、组合图表时触发。
+  ECharts 图表生成技能。当用户需要生成数据可视化图表、柱状图、折线图、饼图、组合图表，或明确要求使用 ECharts / Apache ECharts 示例时触发。
   触发词：图表、画图、可视化、echarts、柱状图、折线图、饼图、双Y轴、数据展示
 ---
 
 # ECharts 图表生成技能
 
-## 概述
+## 使用原则
 
-这是一个专业的数据可视化技能，根据用户提供的数据，生成可直接运行的 ECharts 图表代码。
+用 ECharts 生成可直接运行的图表 HTML / JS。优先产出清晰、可复用的 `option`，再根据需要补完整 HTML。
 
-## 核心能力
+## 三档检索流程
 
-### 1. 基础图表类型
+1. **quick-start**：常见商业图优先使用 `references/chart-templates.md` 里的 6 个手写模板，适合柱状图、折线图、饼图、散点图、雷达图、柱线组合图。
+2. **离线 official examples**：复杂图形或用户点名某类图时，先查 `references/official-examples/index.json`，优先选择 `offlineRunnable: true` 的示例，再读取对应 `runtimePath` 或 `manifestPath`。
+3. **联网 official examples**：用户接受联网或需要 map / graph / sankey / tree / treemap / custom 等依赖外部资产的示例时，再放开 `requiresExternalAsset: true`，并提示外部资产和 CORS 风险。
 
-| 图表类型 | 用途 | 示例场景 |
-|---------|------|---------|
-| 柱状图 (bar) | 分类数据对比 | 销售对比、市场份额 |
-| 折线图 (line) | 趋势变化 | 增长趋势、时间序列 |
-| 饼图 (pie) | 占比分布 | 市场份额、成本构成 |
-| 散点图 (scatter) | 相关性分析 | 用户分布、价格销量关系 |
-| 面积图 (area) | 累积趋势 | 累计销售、市场份额变化 |
+## 官方示例库
 
-### 2. 组合图表
+- 轻量索引：`references/official-examples/index.json`
+- 分类清单：`references/official-examples/manifest/<category>.json`
+- 可读导航：`references/official-examples/index.md`
+- 原始代码：`references/official-examples/source/`
+- 转译 runtime：`references/official-examples/runtime/`
 
-- **柱状图 + 折线图**：展示数值与增速（双Y轴）
-- **多系列柱状图**：多年份数据对比
-- **堆叠柱状图**：展示构成变化
-- **多折线图**：多指标趋势对比
+所有索引里的路径都相对 `references/official-examples/`。
 
-### 3. 高级特性
+## 输出规范
 
-- 双Y轴设计（金额/百分比）
-- 数据标签显示
-- 图例与标题配置
-- 颜色主题定制
-- 响应式布局
-
-## 输入格式
-
-用户提供数据时，支持以下格式：
-
-### 格式一：表格形式
-
-```
-年份    金额(百万)    增速
-2015    578.31       57.80%
-2016    773.13       33.70%
-...
-```
-
-### 格式二：JSON 格式
-
-```json
-{
-  "categories": ["2015", "2016", "2017"],
-  "series": [
-    {"name": "金额", "type": "bar", "data": [578.31, 773.13, 1118.42]},
-    {"name": "增速", "type": "line", "data": [57.80, 33.70, 44.70]}
-  ]
-}
-```
-
-### 格式三：自然语言描述
-
-```
-帮我画一个柱状图，数据如下：
-2015年：578.31，增速57.80%
-2016年：773.13，增速33.70%
-...
-```
-
-## 输出内容
-
-生成的 ECharts 代码包含：
-
-1. **完整 HTML 文件** - 可直接在浏览器打开
-2. **配置项说明** - 关键配置解释
-3. **使用说明** - 如何使用生成的图表
-
-## 图表配色方案
-
-### 商业报告配色
-
-```javascript
-colors: ['#5470c6', '#ee6666', '#91cc75', '#fac858', '#73c0de']
-```
-
-### 行业分析配色
-
-```javascript
-colors: ['#3ba272', '#fc8452', '#9a60b4', '#ea7ccc', '#5470c6']
-```
-
-## 相关命令
-
-| 命令 | 用途 |
-|------|------|
-| `/generate-chart <数据>` | 根据数据生成 ECharts 图表 |
+- 如果用户要完整页面，输出包含容器、依赖和 `echarts.init` 的 HTML。
+- 如果用户在现有工程中使用，只输出 `option` 和必要的依赖说明。
+- 生成可分发 HTML 时，先判断交付场景：
+  - **联网轻量版**：HTML 可用 CDN 加载 `echarts.min.js`，文件最小，但离线不可保证。
+  - **文件夹离线版**：多个 HTML 共用 `assets/echarts.min.js`；交付时必须把整个输出文件夹一起发走，适合一组图表统一交付。
+  - **独立单文件版**：把 `echarts.min.js` 内联进 HTML，不依赖 `assets/`、CDN 或兄弟目录；代价是每个 HTML 增加约 1 MB。
+- **默认规则**：所有“单独存在的单图 HTML”（例如 `charts/northport.html`、`charts/sales-q1.html`）默认必须使用独立单文件版，保证这个 HTML 被单独发送到第三台设备、断网打开时仍能正常运行。
+- 只有在用户明确要求“文件更小”“整包发送”“共用 assets”“CDN 版”或“嵌入现有工程”时，才改用文件夹离线版、联网轻量版或只输出 `option`。
+- 总览页、索引页或看板页可以按交付目标选择文件夹离线版或独立单文件版；但它不能替代每个单图 HTML 的独立离线能力。
+- 生成 `manifest.json` 时记录依赖模式，例如 `dependencyMode: "cdn" | "shared-local" | "standalone-inline"`。
+- 对联网 official examples，保留示例自带的 `ROOT_PATH`；如 runtime banner 标记 `ROOT_PATH injected: true`，说明脚本已注入官方示例资产根路径。
+- 不把官方示例的数据资产内联进答案，除非用户明确要求做离线改写。
+- 对依赖外部数据、图片、地图或第三方脚本的 official examples，仅内联 `echarts.min.js` 不等于完全离线；必须同时内联或镜像这些外部资产，才能承诺第三台设备离线可打开。
 
 ## 参考文档
 
 - [常用图表模板](./references/chart-templates.md)
 - [配置项说明](./references/config-guide.md)
-
-## 使用示例
-
-### 示例1：双Y轴组合图
-
-```
-用户: 帮我画一个图表展示近10年市场规模和增速
-      数据：2015年578.31百万，增速57.80%...
-
-AI: [生成 ECharts 双Y轴组合图代码]
-```
-
-### 示例2：多系列柱状图
-
-```
-用户: 画一个柱状图对比2022-2024年各季度销售额
-      Q1: 100/120/150万
-      Q2: 150/180/200万
-      ...
-
-AI: [生成多系列柱状图代码]
-```
-
-## 注意事项
-
-1. **数据精度**：金额类数据保留2位小数，百分比保留1位小数
-2. **单位标注**：在坐标轴标题中明确单位
-3. **颜色选择**：商业报告建议使用蓝色系，避免过于鲜艳
-4. **标签密度**：数据点过多时隐藏部分标签
-5. **移动适配**：考虑移动端显示效果
+- [官方示例索引](./references/official-examples/index.md)

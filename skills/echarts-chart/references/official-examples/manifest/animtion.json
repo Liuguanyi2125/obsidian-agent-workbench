@@ -1,0 +1,27 @@
+[
+  {
+    "category": [
+      "custom",
+      "animtion"
+    ],
+    "id": "pie-parliament-transition",
+    "ts": true,
+    "tags": [],
+    "title": "Transition of Parliament and Pie Chart",
+    "titleCN": "自定义议会图与饼图过渡动画",
+    "difficulty": 10,
+    "sourcePath": "source/pie-parliament-transition.ts",
+    "runtimePath": "runtime/pie-parliament-transition.js",
+    "manifestPath": "manifest/animtion.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pie-parliament-transition",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

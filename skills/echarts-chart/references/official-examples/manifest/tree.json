@@ -1,0 +1,215 @@
+[
+  {
+    "category": [
+      "tree"
+    ],
+    "id": "tree-basic",
+    "ts": true,
+    "tags": [],
+    "title": "From Left to Right Tree",
+    "titleCN": "从左到右树状图",
+    "difficulty": 10,
+    "sourcePath": "source/tree-basic.ts",
+    "runtimePath": "runtime/tree-basic.js",
+    "manifestPath": "manifest/tree.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-basic",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/flare.json",
+        "detail": "/data/asset/data/flare.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "tree"
+    ],
+    "id": "tree-legend",
+    "ts": true,
+    "tags": [],
+    "title": "Multiple Trees",
+    "titleCN": "多棵树",
+    "difficulty": 10,
+    "sourcePath": "source/tree-legend.ts",
+    "runtimePath": "runtime/tree-legend.js",
+    "manifestPath": "manifest/tree.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-legend",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "tree"
+    ],
+    "id": "tree-orient-bottom-top",
+    "ts": true,
+    "tags": [],
+    "title": "From Bottom to Top Tree",
+    "titleCN": "从下到上树状图",
+    "difficulty": 10,
+    "sourcePath": "source/tree-orient-bottom-top.ts",
+    "runtimePath": "runtime/tree-orient-bottom-top.js",
+    "manifestPath": "manifest/tree.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-orient-bottom-top",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/flare.json",
+        "detail": "/data/asset/data/flare.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "tree"
+    ],
+    "id": "tree-orient-right-left",
+    "ts": true,
+    "tags": [],
+    "title": "From Right to Left Tree",
+    "titleCN": "从右到左树状图",
+    "difficulty": 10,
+    "sourcePath": "source/tree-orient-right-left.ts",
+    "runtimePath": "runtime/tree-orient-right-left.js",
+    "manifestPath": "manifest/tree.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-orient-right-left",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/flare.json",
+        "detail": "/data/asset/data/flare.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "tree"
+    ],
+    "id": "tree-polyline",
+    "ts": true,
+    "tags": [],
+    "title": "Tree with Polyline Edge",
+    "titleCN": "折线树图",
+    "difficulty": 10,
+    "sourcePath": "source/tree-polyline.ts",
+    "runtimePath": "runtime/tree-polyline.js",
+    "manifestPath": "manifest/tree.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-polyline",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "tree"
+    ],
+    "id": "tree-radial",
+    "ts": true,
+    "tags": [],
+    "title": "Radial Tree",
+    "titleCN": "径向树状图",
+    "difficulty": 10,
+    "sourcePath": "source/tree-radial.ts",
+    "runtimePath": "runtime/tree-radial.js",
+    "manifestPath": "manifest/tree.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-radial",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/flare.json",
+        "detail": "/data/asset/data/flare.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "tree"
+    ],
+    "id": "tree-vertical",
+    "ts": true,
+    "tags": [],
+    "title": "From Top to Bottom Tree",
+    "titleCN": "从上到下树状图",
+    "difficulty": 10,
+    "sourcePath": "source/tree-vertical.ts",
+    "runtimePath": "runtime/tree-vertical.js",
+    "manifestPath": "manifest/tree.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-vertical",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/flare.json",
+        "detail": "/data/asset/data/flare.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

@@ -16,6 +16,89 @@ const option = {
 
 ---
 
+## HTML 交付与离线包装
+
+生成完整 HTML 时，先按产物类型选择依赖包装。**默认要求：凡是单独存在的单图 HTML，都必须能在第三台设备断网时独立打开。**
+
+| 场景 | HTML 写法 | 交付要求 | 适合情况 |
+|------|----------|----------|----------|
+| 联网轻量版 | `<script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>` | 第三台设备需要联网 | 临时预览、文件越小越好 |
+| 文件夹离线版 | `<script src="assets/echarts.min.js"></script>` 或子页用 `../assets/echarts.min.js` | 必须把整个输出文件夹一起发送 | 总览页、整包交付、文件体积优先 |
+| 独立单文件版 | `<script>/* inline echarts.min.js */</script>` | 只发送单个 HTML 即可 | 单独存在的单图 HTML 默认模式 |
+
+### 默认规则
+
+- 每个单独存在的单图 HTML，例如 `charts/northport.html`、`charts/sales-q1.html`、`northport.html`，默认使用 `standalone-inline`。
+- 不要把“用户没有特别说明”理解成可以共用 `assets/echarts.min.js`。共用 `assets/` 只有在整包交付、总览页、项目工程或用户明确要求轻量体积时才使用。
+- 批量生成多个小图 HTML 时，每个小图 HTML 都要各自内联 ECharts，保证任意一个文件被单独发走也能离线运行。
+- 总览页 / 索引页可以继续用 `shared-local`，也可以做成 `standalone-inline`；但单图 HTML 的默认独立离线能力不能省。
+
+### 文件夹离线版
+
+一组图表共用同一个本地运行库：
+
+```text
+chart-output/
+├── index.html
+├── charts/
+│   ├── northport.html
+│   └── solmere.html
+└── assets/
+    └── echarts.min.js
+```
+
+根目录页面：
+
+```html
+<script src="assets/echarts.min.js"></script>
+```
+
+子目录页面：
+
+```html
+<script src="../assets/echarts.min.js"></script>
+```
+
+这种模式下不能只发送单个 HTML；必须把 `assets/echarts.min.js` 一起带走，否则第三台设备离线打开时图表不会运行。不要把这种模式用于默认的单图 HTML。
+
+### 独立单文件版
+
+单独存在的单图 HTML 默认把 ECharts 运行库内联进每个 HTML：
+
+```html
+<script>
+/* echarts.min.js 的全部压缩代码 */
+</script>
+<script>
+const chart = echarts.init(document.getElementById('chart'));
+chart.setOption(option);
+</script>
+```
+
+这种模式每个 HTML 会重复包含一份 `echarts.min.js`，单文件体积通常增加约 1 MB，但换来的是单文件可移植。批量小图交付时默认用这个模式；只有用户明确要求整包发送或轻量体积时，才退回文件夹离线版。
+
+### Manifest 记录
+
+生成图表目录时，在 `manifest.json` 里记录依赖模式：
+
+```json
+{
+  "dependencyMode": "standalone-inline",
+  "offlinePortable": true,
+  "requiresBundledAssets": false
+}
+```
+
+推荐取值：
+
+- `dependencyMode: "cdn"`：依赖网络。
+- `dependencyMode: "shared-local"`：依赖同目录或上级目录的 `assets/echarts.min.js`。
+- `dependencyMode: "standalone-inline"`：每个 HTML 内联 ECharts，可单文件离线打开。
+
+如果图表还依赖外部数据、图片、地图、字体或第三方脚本，仅内联 `echarts.min.js` 不足以承诺完全离线；必须同时内联或镜像所有外部资产。
+
+---
+
 ## Title 标题
 
 ```javascript

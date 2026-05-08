@@ -1,0 +1,163 @@
+[
+  {
+    "category": [
+      "custom",
+      "dataZoom"
+    ],
+    "id": "custom-error-scatter",
+    "ts": true,
+    "tags": [],
+    "title": "Error Scatter on Catesian",
+    "titleCN": "使用自定系列给散点图添加误差范围",
+    "difficulty": 2,
+    "sourcePath": "source/custom-error-scatter.ts",
+    "runtimePath": "runtime/custom-error-scatter.js",
+    "manifestPath": "manifest/dataZoom.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=custom-error-scatter",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "line",
+      "dataZoom"
+    ],
+    "id": "area-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Large scale area chart",
+    "titleCN": "大数据量面积图",
+    "difficulty": 4,
+    "sourcePath": "source/area-simple.ts",
+    "runtimePath": "runtime/area-simple.js",
+    "manifestPath": "manifest/dataZoom.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=area-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "custom",
+      "dataZoom"
+    ],
+    "id": "custom-gantt-flight",
+    "ts": false,
+    "tags": [],
+    "title": "Gantt Chart of Airport Flights",
+    "titleCN": "机场航班甘特图",
+    "difficulty": 4,
+    "sourcePath": "source/custom-gantt-flight.js",
+    "runtimePath": "runtime/custom-gantt-flight.js",
+    "manifestPath": "manifest/dataZoom.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=custom-gantt-flight",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/airport-schedule.json",
+        "detail": "/data/asset/data/airport-schedule.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "custom",
+      "dataZoom"
+    ],
+    "id": "wind-barb",
+    "ts": true,
+    "tags": [],
+    "title": "Wind Barb",
+    "titleCN": "风向图",
+    "difficulty": 5,
+    "sourcePath": "source/wind-barb.ts",
+    "runtimePath": "runtime/wind-barb.js",
+    "manifestPath": "manifest/dataZoom.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=wind-barb",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/wind-barb-hobart.json",
+        "detail": "/data/asset/data/wind-barb-hobart.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/cloudy_128.png",
+        "detail": "/data/asset/img/weather/cloudy_128.png",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/showers_128.png",
+        "detail": "/data/asset/img/weather/showers_128.png",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/img/weather/sunny_128.png",
+        "detail": "/data/asset/img/weather/sunny_128.png",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "line",
+      "dataZoom"
+    ],
+    "id": "line-tooltip-touch",
+    "ts": true,
+    "tags": [],
+    "title": "Tooltip and DataZoom on Mobile",
+    "titleCN": "移动端上的 dataZoom 和 tooltip",
+    "difficulty": 10,
+    "sourcePath": "source/line-tooltip-touch.ts",
+    "runtimePath": "runtime/line-tooltip-touch.js",
+    "manifestPath": "manifest/dataZoom.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-tooltip-touch",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

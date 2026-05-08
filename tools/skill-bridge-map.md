@@ -15,6 +15,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | antv-g6-graph | `skills/antv-g6-graph` | `~/.claude/skills/antv-g6-graph` | `~/.codex/skills/antv-g6-graph` | active |
 | antv-s2-expert | `skills/antv-s2-expert` | `~/.claude/skills/antv-s2-expert` | `~/.codex/skills/antv-s2-expert` | active |
 | bb-browser | `skills/bb-browser` | `~/.claude/skills/bb-browser` | `~/.codex/skills/bb-browser` | active |
+| book-to-skill | `skills/book-to-skill` | `~/.claude/skills/book-to-skill` | `~/.codex/skills/book-to-skill` | active |
 | chart-picker | `skills/chart-picker` | `~/.claude/skills/chart-picker` | `~/.codex/skills/chart-picker` | active |
 | chart-visualization | `skills/chart-visualization` | `~/.claude/skills/chart-visualization` | `~/.codex/skills/chart-visualization` | active |
 | charting-vega-lite | `skills/charting-vega-lite` | `~/.claude/skills/charting-vega-lite` | `~/.codex/skills/charting-vega-lite` | active |
@@ -29,6 +30,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | dbs-content | `skills/dbs-content` | `~/.claude/skills/dbs-content` | `~/.codex/skills/dbs-content` | active |
 | dbs-deconstruct | `skills/dbs-deconstruct` | `~/.claude/skills/dbs-deconstruct` | `~/.codex/skills/dbs-deconstruct` | active |
 | dbs-diagnosis | `skills/dbs-diagnosis` | `~/.claude/skills/dbs-diagnosis` | `~/.codex/skills/dbs-diagnosis` | active |
+| dbs-goal | `skills/dbs-goal` | `~/.claude/skills/dbs-goal` | `~/.codex/skills/dbs-goal` | active |
 | dbs-hook | `skills/dbs-hook` | `~/.claude/skills/dbs-hook` | `~/.codex/skills/dbs-hook` | active |
 | dbs-report | `skills/dbs-report` | `~/.claude/skills/dbs-report` | `~/.codex/skills/dbs-report` | active |
 | dbs-restore | `skills/dbs-restore` | `~/.claude/skills/dbs-restore` | `~/.codex/skills/dbs-restore` | active |
@@ -38,6 +40,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | develop-web-game | `skills/develop-web-game` | `~/.claude/skills/develop-web-game` | `~/.codex/skills/develop-web-game` | active |
 | drawio-skill | `skills/drawio-skill` | `~/.claude/skills/drawio-skill` | `~/.codex/skills/drawio-skill` | active |
 | echarts-chart | `skills/echarts-chart` | `~/.claude/skills/echarts-chart` | `~/.codex/skills/echarts-chart` | active |
+| echarts-gl-chart | `skills/echarts-gl-chart` | `~/.claude/skills/echarts-gl-chart` | `~/.codex/skills/echarts-gl-chart` | active |
 | elevenlabs-tts | `skills/elevenlabs-tts` | `~/.claude/skills/elevenlabs-tts` | `~/.codex/skills/elevenlabs-tts` | active |
 | excalidraw-skill | `skills/excalidraw-skill` | `~/.claude/skills/excalidraw-skill` | `~/.codex/skills/excalidraw-skill` | active |
 | figma | `skills/figma` | `~/.claude/skills/figma` | `~/.codex/skills/figma` | active |

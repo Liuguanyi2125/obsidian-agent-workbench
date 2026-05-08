@@ -1,0 +1,472 @@
+[
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-echarts-gl-hello-world",
+    "ts": false,
+    "tags": [],
+    "title": "ECharts-GL Hello World",
+    "titleCN": "ECharts GL 入门",
+    "difficulty": 0,
+    "sourcePath": "source/globe-echarts-gl-hello-world.js",
+    "runtimePath": "runtime/globe-echarts-gl-hello-world.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-echarts-gl-hello-world&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/world.topo.bathy.200401.jpg",
+        "detail": "/data-gl/asset/world.topo.bathy.200401.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-atmosphere",
+    "ts": false,
+    "tags": [],
+    "title": "Globe with Atmosphere",
+    "titleCN": "大气层显示",
+    "difficulty": 1,
+    "sourcePath": "source/globe-atmosphere.js",
+    "runtimePath": "runtime/globe-atmosphere.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-atmosphere&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/earth.jpg",
+        "detail": "/data-gl/asset/earth.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-layers",
+    "ts": false,
+    "tags": [],
+    "title": "Globe Layers",
+    "titleCN": "地球图层",
+    "difficulty": 1,
+    "sourcePath": "source/globe-layers.js",
+    "runtimePath": "runtime/globe-layers.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-layers&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/clouds.png",
+        "detail": "/data-gl/asset/clouds.png",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/earth.jpg",
+        "detail": "/data-gl/asset/earth.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/night.jpg",
+        "detail": "/data-gl/asset/night.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "animating-contour-on-globe",
+    "ts": false,
+    "tags": [],
+    "title": "Animating Contour on Globe",
+    "titleCN": "地球等值线动画",
+    "difficulty": 10,
+    "sourcePath": "source/animating-contour-on-globe.js",
+    "runtimePath": "runtime/animating-contour-on-globe.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=animating-contour-on-globe&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/lake.hdr",
+        "detail": "/data-gl/asset/lake.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-contour-paint",
+    "ts": false,
+    "tags": [],
+    "title": "Contour Paint",
+    "titleCN": "等值线渲染",
+    "difficulty": 10,
+    "sourcePath": "source/globe-contour-paint.js",
+    "runtimePath": "runtime/globe-contour-paint.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-contour-paint&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/lake.hdr",
+        "detail": "/data-gl/asset/lake.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "CDN_PATH / $.getScript runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-country-carousel",
+    "ts": false,
+    "tags": [],
+    "title": "Country Carousel",
+    "titleCN": "Country Carousel",
+    "difficulty": 10,
+    "sourcePath": "source/globe-country-carousel.js",
+    "runtimePath": "runtime/globe-country-carousel.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-country-carousel&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/lake.hdr",
+        "detail": "/data-gl/asset/lake.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-displacement",
+    "ts": false,
+    "tags": [],
+    "title": "Globe Displacement",
+    "titleCN": "地形位移",
+    "difficulty": 10,
+    "sourcePath": "source/globe-displacement.js",
+    "runtimePath": "runtime/globe-displacement.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-displacement&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-moon",
+    "ts": false,
+    "tags": [],
+    "title": "Moon",
+    "titleCN": "月球",
+    "difficulty": 10,
+    "sourcePath": "source/globe-moon.js",
+    "runtimePath": "runtime/globe-moon.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-moon&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/moon-base.jpg",
+        "detail": "/data-gl/asset/moon-base.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/moon-bump.jpg",
+        "detail": "/data-gl/asset/moon-bump.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "globe-with-echarts-surface",
+    "ts": false,
+    "tags": [],
+    "title": "Globe with ECharts Surface",
+    "titleCN": "Globe with ECharts Surface",
+    "difficulty": 10,
+    "sourcePath": "source/globe-with-echarts-surface.js",
+    "runtimePath": "runtime/globe-with-echarts-surface.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-with-echarts-surface&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "globe"
+    ],
+    "id": "iron-globe",
+    "ts": false,
+    "tags": [],
+    "title": "Iron globe",
+    "titleCN": "铁质感地球",
+    "difficulty": 10,
+    "sourcePath": "source/iron-globe.js",
+    "runtimePath": "runtime/iron-globe.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=iron-globe&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/pisa.hdr",
+        "detail": "/data-gl/asset/pisa.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/world.topo.bathy.200401.jpg",
+        "detail": "/data-gl/asset/world.topo.bathy.200401.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

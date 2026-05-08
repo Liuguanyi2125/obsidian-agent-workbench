@@ -1,0 +1,19 @@
+{
+  "name": "echarts-examples-audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit": "node audit.mjs",
+    "sync": "node sync.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "dependencies": {
+    "d3": "7.9.0",
+    "echarts": "6.0.0",
+    "echarts-gl": "2.0.9",
+    "jquery": "3.7.1",
+    "playwright": "1.59.1",
+    "typescript": "5.9.3"
+  }
+}

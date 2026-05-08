@@ -1,0 +1,27 @@
+[
+  {
+    "category": [
+      "line",
+      "visualMap"
+    ],
+    "id": "area-pieces",
+    "ts": true,
+    "tags": [],
+    "title": "Area Pieces",
+    "titleCN": "折线图区域高亮",
+    "difficulty": 3,
+    "sourcePath": "source/area-pieces.ts",
+    "runtimePath": "runtime/area-pieces.js",
+    "manifestPath": "manifest/visualMap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=area-pieces",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

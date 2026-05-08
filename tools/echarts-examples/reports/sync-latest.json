@@ -1,0 +1,51 @@
+{
+  "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+  "cloneCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+  "generatedAt": "2026-05-08T11:11:49.048Z",
+  "cdnDependencies": {
+    "echarts": {
+      "packageName": "echarts",
+      "version": "6.0.0",
+      "url": "https://cdn.jsdelivr.net/npm/echarts@6.0.0/dist/echarts.min.js",
+      "sri": "sha384-F07Cpw5v8spSU0H113F33m2NQQ/o6GqPTnTjf45ssG4Q6q58ZwhxBiQtIaqvnSpR"
+    },
+    "echartsGl": {
+      "packageName": "echarts-gl",
+      "version": "2.0.9",
+      "url": "https://cdn.jsdelivr.net/npm/echarts-gl@2.0.9/dist/echarts-gl.min.js",
+      "sri": "sha384-f4gAUkb5Y6LE9n50CbiH1hCBCw7021OeJu0ZrgRpgW6G1CZjPR8cu33e8rCFLqCl"
+    },
+    "jquery": {
+      "packageName": "jquery",
+      "version": "3.7.1",
+      "url": "https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js",
+      "sri": "sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"
+    },
+    "d3": {
+      "packageName": "d3",
+      "version": "7.9.0",
+      "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+      "sri": "sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"
+    }
+  },
+  "groupResults": [
+    {
+      "group": "echarts",
+      "skillName": "echarts-chart",
+      "manifestCount": 377,
+      "indexedCount": 377,
+      "categoryCount": 33,
+      "transpileFailures": 0,
+      "missingCode": 0
+    },
+    {
+      "group": "echarts-gl",
+      "skillName": "echarts-gl-chart",
+      "manifestCount": 59,
+      "indexedCount": 59,
+      "categoryCount": 12,
+      "transpileFailures": 0,
+      "missingCode": 0
+    }
+  ]
+}

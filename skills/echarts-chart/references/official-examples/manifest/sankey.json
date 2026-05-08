@@ -1,0 +1,206 @@
+[
+  {
+    "category": [
+      "sankey"
+    ],
+    "id": "sankey-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Basic Sankey",
+    "titleCN": "基础桑基图",
+    "difficulty": 0,
+    "sourcePath": "source/sankey-simple.ts",
+    "runtimePath": "runtime/sankey-simple.js",
+    "manifestPath": "manifest/sankey.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "sankey"
+    ],
+    "id": "sankey-vertical",
+    "ts": true,
+    "tags": [],
+    "title": "Sankey Orient Vertical",
+    "titleCN": "垂直方向的桑基图",
+    "difficulty": 1,
+    "sourcePath": "source/sankey-vertical.ts",
+    "runtimePath": "runtime/sankey-vertical.js",
+    "manifestPath": "manifest/sankey.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-vertical",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "sankey"
+    ],
+    "id": "sankey-itemstyle",
+    "ts": true,
+    "tags": [],
+    "title": "Specify ItemStyle for Each Node in Sankey",
+    "titleCN": "桑基图节点自定义样式",
+    "difficulty": 2,
+    "sourcePath": "source/sankey-itemstyle.ts",
+    "runtimePath": "runtime/sankey-itemstyle.js",
+    "manifestPath": "manifest/sankey.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-itemstyle",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "sankey"
+    ],
+    "id": "sankey-levels",
+    "ts": true,
+    "tags": [],
+    "title": "Sankey with Levels Setting",
+    "titleCN": "桑基图层级自定义样式",
+    "difficulty": 2,
+    "sourcePath": "source/sankey-levels.ts",
+    "runtimePath": "runtime/sankey-levels.js",
+    "manifestPath": "manifest/sankey.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-levels",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/product.json",
+        "detail": "/data/asset/data/product.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "sankey"
+    ],
+    "id": "sankey-energy",
+    "ts": true,
+    "tags": [],
+    "title": "Gradient Edge",
+    "titleCN": "桑基图渐变色边",
+    "difficulty": 3,
+    "sourcePath": "source/sankey-energy.ts",
+    "runtimePath": "runtime/sankey-energy.js",
+    "manifestPath": "manifest/sankey.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-energy",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/energy.json",
+        "detail": "/data/asset/data/energy.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "sankey"
+    ],
+    "id": "sankey-nodeAlign-left",
+    "ts": true,
+    "tags": [],
+    "title": "Node Align Left in Sankey",
+    "titleCN": "桑基图左对齐布局",
+    "difficulty": 3,
+    "sourcePath": "source/sankey-nodeAlign-left.ts",
+    "runtimePath": "runtime/sankey-nodeAlign-left.js",
+    "manifestPath": "manifest/sankey.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-nodeAlign-left",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/energy.json",
+        "detail": "/data/asset/data/energy.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "sankey"
+    ],
+    "id": "sankey-nodeAlign-right",
+    "ts": true,
+    "tags": [],
+    "title": "Node Align Right in Sankey",
+    "titleCN": "桑基图右对齐布局",
+    "difficulty": 3,
+    "sourcePath": "source/sankey-nodeAlign-right.ts",
+    "runtimePath": "runtime/sankey-nodeAlign-right.js",
+    "manifestPath": "manifest/sankey.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-nodeAlign-right",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/energy.json",
+        "detail": "/data/asset/data/energy.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

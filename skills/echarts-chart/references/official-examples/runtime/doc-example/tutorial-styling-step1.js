@@ -1,0 +1,35 @@
+/**
+ * Source: https://echarts.apache.org/examples/zh/editor.html?c=doc-example%2Ftutorial-styling-step1
+ * Source commit: 3b419dd6bb0497044f857b332d97be7e71a9bd20
+ * Requires external assets: none
+ * CORS check: not-applicable
+ * ROOT_PATH injected: false
+ */
+option = {
+    series: [
+        {
+            name: '访问来源',
+            type: 'pie',
+            radius: '55%',
+            roseType: 'angle',
+            data: [
+                { value: 235, name: '视频广告' },
+                { value: 274, name: '联盟广告' },
+                { value: 310, name: '邮件营销' },
+                { value: 335, name: '直接访问' },
+                { value: 400, name: '搜索引擎' }
+            ]
+        }
+    ]
+};
+
+
+try {
+  if (typeof option !== 'undefined' && option && typeof myChart !== 'undefined' && myChart && typeof myChart.setOption === 'function') {
+    myChart.setOption(option);
+  }
+} catch (error) {
+  setTimeout(function () {
+    throw error;
+  });
+}

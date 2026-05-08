@@ -1,0 +1,780 @@
+{
+  "passed": 48,
+  "warned": 6,
+  "failed": 11,
+  "skippedOffline": 0,
+  "skippedOnline": 0,
+  "results": [
+    {
+      "group": "echarts",
+      "id": "pictorialBar-bar-transition",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "pie-parliament-transition",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-animation-delay",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "boxplot-light-velocity",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "calendar-charts",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "candlestick-large",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "chord-lineStyle-color",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "custom-bar-trend",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "area-simple",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "data-transform-multiple-pie",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "funnel",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "gauge",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "matrix-mini-bar-geo",
+      "offlineRunnable": false,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "calendar-graph",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "graphic-loading",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "calendar-heatmap",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "area-basic",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "lines-airline",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts",
+      "id": "custom-hexbin",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts",
+      "id": "matrix-confusion",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "parallel-aqi",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "pictorialBar-body-fill",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "calendar-pie",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "radar",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "pie-nest",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "sankey-itemstyle",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bubble-gradient",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "sunburst-book",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "themeRiver-basic",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "data-transform-sort-bar",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "tree-legend",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "treemap-simple",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "area-pieces",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-background",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-breaks-brush",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "area-rainfall",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "area-stack",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "dataset-default",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "dataset-link",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "scatter-aggregate-bar",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "scatter-anscombe-quartet",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "scatter-aqi-color",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "geo-beef-cuts",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts",
+      "id": "geo-choropleth-scatter",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts",
+      "id": "geo-graph",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts",
+      "id": "area-stack-gradient",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "area-time-axis",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-breaks-simple",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-brush",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-data-color",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-drilldown",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-gradient",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts",
+      "id": "bar-label-rotation",
+      "offlineRunnable": true,
+      "status": "passed",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "group": "echarts-gl",
+      "id": "bar3d-punch-card",
+      "offlineRunnable": true,
+      "status": "warned",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [
+        "canvas pixels not directly readable; checked data URL length"
+      ],
+      "errors": []
+    },
+    {
+      "group": "echarts-gl",
+      "id": "flowGL-noise",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts-gl",
+      "id": "geo3d",
+      "offlineRunnable": false,
+      "status": "warned",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [
+        "canvas pixels not directly readable; checked data URL length"
+      ],
+      "errors": []
+    },
+    {
+      "group": "echarts-gl",
+      "id": "globe-echarts-gl-hello-world",
+      "offlineRunnable": false,
+      "status": "warned",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [
+        "canvas pixels not directly readable; checked data URL length"
+      ],
+      "errors": []
+    },
+    {
+      "group": "echarts-gl",
+      "id": "graphgl-gpu-layout",
+      "offlineRunnable": true,
+      "status": "warned",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [
+        "canvas pixels not directly readable; checked data URL length"
+      ],
+      "errors": []
+    },
+    {
+      "group": "echarts-gl",
+      "id": "line3d-orthographic",
+      "offlineRunnable": true,
+      "status": "warned",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [
+        "canvas pixels not directly readable; checked data URL length"
+      ],
+      "errors": []
+    },
+    {
+      "group": "echarts-gl",
+      "id": "lines3d-airline-on-globe",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts-gl",
+      "id": "linesGL-ny",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts-gl",
+      "id": "map3d-alcohol-consumption",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts-gl",
+      "id": "scatter3d",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts-gl",
+      "id": "scatterGL-gps",
+      "offlineRunnable": false,
+      "status": "failed",
+      "renderType": "none",
+      "width": 0,
+      "height": 0,
+      "warnings": [
+        "no canvas or svg"
+      ],
+      "errors": [
+        "no canvas or svg"
+      ]
+    },
+    {
+      "group": "echarts-gl",
+      "id": "simple-surface",
+      "offlineRunnable": true,
+      "status": "warned",
+      "renderType": "canvas",
+      "width": 960,
+      "height": 640,
+      "warnings": [
+        "canvas pixels not directly readable; checked data URL length"
+      ],
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "category": [
+      "parallel"
+    ],
+    "id": "parallel-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Basic Parallel",
+    "titleCN": "基础平行坐标",
+    "difficulty": 1,
+    "sourcePath": "source/parallel-simple.ts",
+    "runtimePath": "runtime/parallel-simple.js",
+    "manifestPath": "manifest/parallel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=parallel-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "parallel"
+    ],
+    "id": "parallel-aqi",
+    "ts": true,
+    "tags": [],
+    "title": "Parallel Aqi",
+    "titleCN": "AQI 分布（平行坐标）",
+    "difficulty": 2,
+    "sourcePath": "source/parallel-aqi.ts",
+    "runtimePath": "runtime/parallel-aqi.js",
+    "manifestPath": "manifest/parallel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=parallel-aqi",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "parallel"
+    ],
+    "id": "parallel-nutrients",
+    "ts": true,
+    "tags": [],
+    "title": "Parallel Nutrients",
+    "titleCN": "营养结构（平行坐标）",
+    "difficulty": 4,
+    "sourcePath": "source/parallel-nutrients.ts",
+    "runtimePath": "runtime/parallel-nutrients.js",
+    "manifestPath": "manifest/parallel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=parallel-nutrients",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/nutrients.json",
+        "detail": "/data/asset/data/nutrients.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "parallel",
+      "scatter"
+    ],
+    "id": "scatter-matrix",
+    "ts": true,
+    "tags": [],
+    "title": "Scatter Matrix",
+    "titleCN": "散点矩阵和平行坐标",
+    "difficulty": 10,
+    "sourcePath": "source/scatter-matrix.ts",
+    "runtimePath": "runtime/scatter-matrix.js",
+    "manifestPath": "manifest/parallel.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-matrix",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

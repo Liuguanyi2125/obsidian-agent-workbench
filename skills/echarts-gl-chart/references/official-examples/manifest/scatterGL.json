@@ -1,0 +1,88 @@
+[
+  {
+    "category": [
+      "scatterGL"
+    ],
+    "id": "scatterGL-gps",
+    "ts": false,
+    "tags": [],
+    "title": "10 million Bulk GPS points",
+    "titleCN": "1 千万 GPS 点可视化",
+    "difficulty": 10,
+    "sourcePath": "source/scatterGL-gps.js",
+    "runtimePath": "runtime/scatterGL-gps.js",
+    "manifestPath": "manifest/scatterGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatterGL-gps&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/gps/gps_",
+        "detail": "/data/asset/data/gps/gps_",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "scatterGL"
+    ],
+    "id": "scattergl-weibo",
+    "ts": false,
+    "tags": [],
+    "theme": "dark",
+    "title": "微博签到数据点亮中国",
+    "titleCN": "微博签到数据点亮中国",
+    "difficulty": 10,
+    "sourcePath": "source/scattergl-weibo.js",
+    "runtimePath": "runtime/scattergl-weibo.js",
+    "manifestPath": "manifest/scatterGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scattergl-weibo&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/weibo.json",
+        "detail": "/data/asset/data/weibo.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.thinkgis.cn/public/sina",
+        "detail": "http://www.thinkgis.cn/public/sina",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

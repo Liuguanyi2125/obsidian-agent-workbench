@@ -1,0 +1,55 @@
+/**
+ * Source: https://echarts.apache.org/examples/zh/editor.html?c=doc-example%2Fscatter-jitter-avoidOverlap
+ * Source commit: 3b419dd6bb0497044f857b332d97be7e71a9bd20
+ * Requires external assets: none
+ * CORS check: not-applicable
+ * ROOT_PATH injected: false
+ */
+const grid = {
+    left: 80,
+    right: 50
+};
+const width = myChart.getWidth() - grid.left - grid.right;
+const data = [];
+for (let day = 0; day < 7; ++day) {
+    for (let i = 0; i < 30; ++i) {
+        const y = Math.tan(i) / 2 + 7;
+        data.push([day, y, Math.random()]);
+    }
+}
+option = {
+    title: {
+        text: 'Scatter with Jittering'
+    },
+    grid,
+    xAxis: {
+        type: 'category',
+        jitter: (width / 7) * 0.8,
+        jitterOverlap: false,
+        data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    },
+    yAxis: {
+        type: 'value',
+        max: 10,
+        min: 0
+    },
+    series: [
+        {
+            name: 'Sleeping Hours',
+            type: 'scatter',
+            data,
+            colorBy: 'data'
+        }
+    ]
+};
+
+
+try {
+  if (typeof option !== 'undefined' && option && typeof myChart !== 'undefined' && myChart && typeof myChart.setOption === 'function') {
+    myChart.setOption(option);
+  }
+} catch (error) {
+  setTimeout(function () {
+    throw error;
+  });
+}

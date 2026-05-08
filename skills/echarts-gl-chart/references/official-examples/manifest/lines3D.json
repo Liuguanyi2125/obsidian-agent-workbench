@@ -1,0 +1,182 @@
+[
+  {
+    "category": [
+      "lines3D"
+    ],
+    "id": "lines3d-airline-on-globe",
+    "ts": false,
+    "tags": [],
+    "title": "Airline on Globe",
+    "titleCN": "Airline on Globe",
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-airline-on-globe.js",
+    "runtimePath": "runtime/lines3d-airline-on-globe.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-airline-on-globe&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/flights.json",
+        "detail": "/data-gl/asset/data/flights.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/world.topo.bathy.200401.jpg",
+        "detail": "/data-gl/asset/world.topo.bathy.200401.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "lines3D"
+    ],
+    "id": "lines3d-flights",
+    "ts": false,
+    "tags": [],
+    "title": "Flights",
+    "titleCN": "Flights",
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-flights.js",
+    "runtimePath": "runtime/lines3d-flights.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-flights&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "detail": "/data-gl/asset/bathymetry_bw_composite_4k.jpg",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/flights.json",
+        "detail": "/data-gl/asset/data/flights.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/lake.hdr",
+        "detail": "/data-gl/asset/lake.hdr",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "lines3D"
+    ],
+    "id": "lines3d-flights-gl",
+    "ts": false,
+    "tags": [],
+    "title": "Flights GL",
+    "titleCN": "Flights GL",
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-flights-gl.js",
+    "runtimePath": "runtime/lines3d-flights-gl.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-flights-gl&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/flights.json",
+        "detail": "/data-gl/asset/data/flights.json",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "lines3D"
+    ],
+    "id": "lines3d-flights-on-geo3d",
+    "ts": false,
+    "tags": [],
+    "title": "Flights on Geo3D",
+    "titleCN": "Flights on Geo3D",
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-flights-on-geo3d.js",
+    "runtimePath": "runtime/lines3d-flights-on-geo3d.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-flights-on-geo3d&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: world",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/data/flights.json",
+        "detail": "/data-gl/asset/data/flights.json",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data-gl/asset/starfield.jpg",
+        "detail": "/data-gl/asset/starfield.jpg",
+        "corsCheckStatus": "not-checked"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "not-checked",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

@@ -165,3 +165,15 @@ Response:
 ## Chart knowledge base
 
 All 41 chart types this skill knows about (including 6 compound chart patterns) live in `references/chart-catalog.md`. Read that file whenever you need to verify a chart's strengths, limits, or common pitfalls before making a recommendation.
+
+## Downstream Code Generation Routing
+
+This skill only recommends the chart. If the user then asks for code generation, route the implementation by chart family:
+
+| Need | Downstream skill |
+| --- | --- |
+| Ordinary ECharts chart, web chart, or PPT chart-body reconstruction | `echarts-chart` |
+| 3D / WebGL / globe / surface / bar3D / scatter3D / map3D | `echarts-gl-chart` |
+| Statistical chart with AntV G2 style or grammar | `antv-g2-chart` |
+| Network / graph / relationship layout | `antv-g6-graph` |
+| Compact declarative chart spec | `charting-vega-lite` |

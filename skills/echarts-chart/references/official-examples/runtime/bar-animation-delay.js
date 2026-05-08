@@ -1,0 +1,88 @@
+/**
+ * Source: https://echarts.apache.org/examples/zh/editor.html?c=bar-animation-delay
+ * Source commit: 3b419dd6bb0497044f857b332d97be7e71a9bd20
+ * Requires external assets: none
+ * CORS check: not-applicable
+ * ROOT_PATH injected: false
+ */
+/*
+title: Animation Delay
+titleCN: 柱状图动画延迟
+category: bar
+difficulty: 5
+*/
+var xAxisData = [];
+var data1 = [];
+var data2 = [];
+for (var i = 0; i < 100; i++) {
+    xAxisData.push('A' + i);
+    data1.push((Math.sin(i / 5) * (i / 5 - 10) + i / 6) * 5);
+    data2.push((Math.cos(i / 5) * (i / 5 - 10) + i / 6) * 5);
+}
+option = {
+    title: {
+        text: 'Bar Animation Delay'
+    },
+    legend: {
+        data: ['bar', 'bar2']
+    },
+    toolbox: {
+        // y: 'bottom',
+        feature: {
+            magicType: {
+                type: ['stack']
+            },
+            dataView: {},
+            saveAsImage: {
+                pixelRatio: 2
+            }
+        }
+    },
+    tooltip: {},
+    xAxis: {
+        data: xAxisData,
+        splitLine: {
+            show: false
+        }
+    },
+    yAxis: {},
+    series: [
+        {
+            name: 'bar',
+            type: 'bar',
+            data: data1,
+            emphasis: {
+                focus: 'series'
+            },
+            animationDelay: function (idx) {
+                return idx * 10;
+            }
+        },
+        {
+            name: 'bar2',
+            type: 'bar',
+            data: data2,
+            emphasis: {
+                focus: 'series'
+            },
+            animationDelay: function (idx) {
+                return idx * 10 + 100;
+            }
+        }
+    ],
+    animationEasing: 'elasticOut',
+    animationDelayUpdate: function (idx) {
+        return idx * 5;
+    }
+};
+
+
+try {
+  if (typeof option !== 'undefined' && option && typeof myChart !== 'undefined' && myChart && typeof myChart.setOption === 'function') {
+    myChart.setOption(option);
+  }
+} catch (error) {
+  setTimeout(function () {
+    throw error;
+  });
+}

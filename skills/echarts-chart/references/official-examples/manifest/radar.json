@@ -1,0 +1,122 @@
+[
+  {
+    "category": [
+      "radar"
+    ],
+    "id": "radar",
+    "ts": true,
+    "tags": [],
+    "title": "Basic Radar Chart",
+    "titleCN": "基础雷达图",
+    "difficulty": 0,
+    "sourcePath": "source/radar.ts",
+    "runtimePath": "runtime/radar.js",
+    "manifestPath": "manifest/radar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=radar",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "radar"
+    ],
+    "id": "radar-aqi",
+    "ts": true,
+    "tags": [],
+    "title": "AQI - Radar Chart",
+    "titleCN": "AQI - 雷达图",
+    "difficulty": 1,
+    "sourcePath": "source/radar-aqi.ts",
+    "runtimePath": "runtime/radar-aqi.js",
+    "manifestPath": "manifest/radar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=radar-aqi",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "radar"
+    ],
+    "id": "radar-custom",
+    "ts": true,
+    "tags": [],
+    "title": "Customized Radar Chart",
+    "titleCN": "自定义雷达图",
+    "difficulty": 2,
+    "sourcePath": "source/radar-custom.ts",
+    "runtimePath": "runtime/radar-custom.js",
+    "manifestPath": "manifest/radar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=radar-custom",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "radar"
+    ],
+    "id": "radar2",
+    "ts": true,
+    "tags": [],
+    "title": "Proportion of Browsers",
+    "titleCN": "浏览器占比变化",
+    "difficulty": 3,
+    "sourcePath": "source/radar2.ts",
+    "runtimePath": "runtime/radar2.js",
+    "manifestPath": "manifest/radar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=radar2",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "radar"
+    ],
+    "id": "radar-multiple",
+    "ts": true,
+    "tags": [],
+    "title": "Multiple Radar",
+    "titleCN": "多雷达图",
+    "difficulty": 10,
+    "sourcePath": "source/radar-multiple.ts",
+    "runtimePath": "runtime/radar-multiple.js",
+    "manifestPath": "manifest/radar.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=radar-multiple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

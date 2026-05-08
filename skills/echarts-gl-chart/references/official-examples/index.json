@@ -1,0 +1,1238 @@
+[
+  {
+    "id": "animating-contour-on-globe",
+    "title": "Animating Contour on Globe",
+    "titleCN": "地球等值线动画",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/animating-contour-on-globe.js",
+    "runtimePath": "runtime/animating-contour-on-globe.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=animating-contour-on-globe&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "bar3d-dataset",
+    "title": "3D Bar with Dataset",
+    "titleCN": "使用 dataset 为三维柱状图设置数据",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-dataset.js",
+    "runtimePath": "runtime/bar3d-dataset.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-dataset&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "ok",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "bar3d-global-population",
+    "title": "Bar3D - Global Population",
+    "titleCN": "Bar3D - 全球人口分布",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-global-population.js",
+    "runtimePath": "runtime/bar3d-global-population.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-global-population&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "bar3d-myth",
+    "title": "Bar3D - Myth",
+    "titleCN": "Bar3D - 星云",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-myth.js",
+    "runtimePath": "runtime/bar3d-myth.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-myth&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "bar3d-noise-modified-from-marpi-demo",
+    "title": "Noise modified from marpi's demo",
+    "titleCN": "基于 marpi 示例修改的噪声效果",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-noise-modified-from-marpi-demo.js",
+    "runtimePath": "runtime/bar3d-noise-modified-from-marpi-demo.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-noise-modified-from-marpi-demo&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "bar3d-punch-card",
+    "title": "Bar3D - Punch Card",
+    "titleCN": "Bar3D - 打卡统计柱状图",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-punch-card.js",
+    "runtimePath": "runtime/bar3d-punch-card.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-punch-card&gl=1",
+    "offlineRunnable": true,
+    "requiresExternalAsset": false,
+    "assetKinds": [],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "bar3d-simplex-noise",
+    "title": "Bar3D - Simplex Noise",
+    "titleCN": "Bar3D - 单纯形噪声",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-simplex-noise.js",
+    "runtimePath": "runtime/bar3d-simplex-noise.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-simplex-noise&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "bar3d-voxelize-image",
+    "title": "Voxelize image",
+    "titleCN": "图像体素化",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/bar3d-voxelize-image.js",
+    "runtimePath": "runtime/bar3d-voxelize-image.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar3d-voxelize-image&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "flowGL-noise",
+    "title": "Flow on the cartesian",
+    "titleCN": "直角坐标系上的向量场",
+    "category": [
+      "flowGL"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/flowGL-noise.js",
+    "runtimePath": "runtime/flowGL-noise.js",
+    "manifestPath": "manifest/flowGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=flowGL-noise&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "geo3d",
+    "title": "Geo3D",
+    "titleCN": "Geo3D",
+    "category": [
+      "geo3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/geo3d.js",
+    "runtimePath": "runtime/geo3d.js",
+    "manifestPath": "manifest/geo3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo3d&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "geo3d-with-different-height",
+    "title": "Geo3D with Different Height",
+    "titleCN": "Geo3D with Different Height",
+    "category": [
+      "geo3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/geo3d-with-different-height.js",
+    "runtimePath": "runtime/geo3d-with-different-height.js",
+    "manifestPath": "manifest/geo3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo3d-with-different-height&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "global-population-bar3d-on-globe",
+    "title": "Global Population - Bar3D on Globe",
+    "titleCN": "全球人口分布 - 地球上的 Bar3D",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/global-population-bar3d-on-globe.js",
+    "runtimePath": "runtime/global-population-bar3d-on-globe.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=global-population-bar3d-on-globe&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "global-wind-visualization",
+    "title": "Global wind visualization",
+    "titleCN": "Global wind visualization",
+    "category": [
+      "flowGL"
+    ],
+    "tags": [
+      "bmap"
+    ],
+    "difficulty": 10,
+    "sourcePath": "source/global-wind-visualization.js",
+    "runtimePath": "runtime/global-wind-visualization.js",
+    "manifestPath": "manifest/flowGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=global-wind-visualization&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "global-wind-visualization-2",
+    "title": "Global Wind Visualization 2",
+    "titleCN": "Global Wind Visualization 2",
+    "category": [
+      "flowGL"
+    ],
+    "tags": [
+      "bmap"
+    ],
+    "difficulty": 10,
+    "sourcePath": "source/global-wind-visualization-2.js",
+    "runtimePath": "runtime/global-wind-visualization-2.js",
+    "manifestPath": "manifest/flowGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=global-wind-visualization-2&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-atmosphere",
+    "title": "Globe with Atmosphere",
+    "titleCN": "大气层显示",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 1,
+    "sourcePath": "source/globe-atmosphere.js",
+    "runtimePath": "runtime/globe-atmosphere.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-atmosphere&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-contour-paint",
+    "title": "Contour Paint",
+    "titleCN": "等值线渲染",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/globe-contour-paint.js",
+    "runtimePath": "runtime/globe-contour-paint.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-contour-paint&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-country-carousel",
+    "title": "Country Carousel",
+    "titleCN": "Country Carousel",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/globe-country-carousel.js",
+    "runtimePath": "runtime/globe-country-carousel.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-country-carousel&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-displacement",
+    "title": "Globe Displacement",
+    "titleCN": "地形位移",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/globe-displacement.js",
+    "runtimePath": "runtime/globe-displacement.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-displacement&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-echarts-gl-hello-world",
+    "title": "ECharts-GL Hello World",
+    "titleCN": "ECharts GL 入门",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 0,
+    "sourcePath": "source/globe-echarts-gl-hello-world.js",
+    "runtimePath": "runtime/globe-echarts-gl-hello-world.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-echarts-gl-hello-world&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-layers",
+    "title": "Globe Layers",
+    "titleCN": "地球图层",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 1,
+    "sourcePath": "source/globe-layers.js",
+    "runtimePath": "runtime/globe-layers.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-layers&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-moon",
+    "title": "Moon",
+    "titleCN": "月球",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/globe-moon.js",
+    "runtimePath": "runtime/globe-moon.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-moon&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "globe-with-echarts-surface",
+    "title": "Globe with ECharts Surface",
+    "titleCN": "Globe with ECharts Surface",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/globe-with-echarts-surface.js",
+    "runtimePath": "runtime/globe-with-echarts-surface.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=globe-with-echarts-surface&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "graphgl-gpu-layout",
+    "title": "GraphGL - GPU Layout",
+    "titleCN": "GraphGL - GPU 布局",
+    "category": [
+      "graphGL"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/graphgl-gpu-layout.js",
+    "runtimePath": "runtime/graphgl-gpu-layout.js",
+    "manifestPath": "manifest/graphGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graphgl-gpu-layout&gl=1",
+    "offlineRunnable": true,
+    "requiresExternalAsset": false,
+    "assetKinds": [],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "graphgl-large-internet",
+    "title": "GraphGL - Large Internet",
+    "titleCN": "GraphGL - 大规模互联网图谱",
+    "category": [
+      "graphGL"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/graphgl-large-internet.js",
+    "runtimePath": "runtime/graphgl-large-internet.js",
+    "manifestPath": "manifest/graphGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graphgl-large-internet&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "graphgl-npm-dep",
+    "title": "NPM Dependencies with graphGL",
+    "titleCN": "1w 节点 2w7 边的 NPM 依赖图",
+    "category": [
+      "graphGL"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/graphgl-npm-dep.js",
+    "runtimePath": "runtime/graphgl-npm-dep.js",
+    "manifestPath": "manifest/graphGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graphgl-npm-dep&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "image-surface-sushuang",
+    "title": "Image Surface Sushuang",
+    "titleCN": "Image Surface Sushuang",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/image-surface-sushuang.js",
+    "runtimePath": "runtime/image-surface-sushuang.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=image-surface-sushuang&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "image-to-bar3d",
+    "title": "Image to Bar3D",
+    "titleCN": "图像转三维柱状图",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/image-to-bar3d.js",
+    "runtimePath": "runtime/image-to-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=image-to-bar3d&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "iron-globe",
+    "title": "Iron globe",
+    "titleCN": "铁质感地球",
+    "category": [
+      "globe"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/iron-globe.js",
+    "runtimePath": "runtime/iron-globe.js",
+    "manifestPath": "manifest/globe.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=iron-globe&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "line3d-orthographic",
+    "title": "Line3D - Orthographic Projection",
+    "titleCN": "三维折线图 - 正交投影",
+    "category": [
+      "line3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/line3d-orthographic.js",
+    "runtimePath": "runtime/line3d-orthographic.js",
+    "manifestPath": "manifest/line3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line3d-orthographic&gl=1",
+    "offlineRunnable": true,
+    "requiresExternalAsset": false,
+    "assetKinds": [],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "lines3d-airline-on-globe",
+    "title": "Airline on Globe",
+    "titleCN": "Airline on Globe",
+    "category": [
+      "lines3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-airline-on-globe.js",
+    "runtimePath": "runtime/lines3d-airline-on-globe.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-airline-on-globe&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "lines3d-flights",
+    "title": "Flights",
+    "titleCN": "Flights",
+    "category": [
+      "lines3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-flights.js",
+    "runtimePath": "runtime/lines3d-flights.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-flights&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "lines3d-flights-gl",
+    "title": "Flights GL",
+    "titleCN": "Flights GL",
+    "category": [
+      "lines3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-flights-gl.js",
+    "runtimePath": "runtime/lines3d-flights-gl.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-flights-gl&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "lines3d-flights-on-geo3d",
+    "title": "Flights on Geo3D",
+    "titleCN": "Flights on Geo3D",
+    "category": [
+      "lines3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/lines3d-flights-on-geo3d.js",
+    "runtimePath": "runtime/lines3d-flights-on-geo3d.js",
+    "manifestPath": "manifest/lines3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=lines3d-flights-on-geo3d&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "linesGL-ny",
+    "title": "Use linesGL to draw 1 million New York streets",
+    "titleCN": "LinesGL - 实时交互的纽约街道可视化",
+    "category": [
+      "linesGL"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/linesGL-ny.js",
+    "runtimePath": "runtime/linesGL-ny.js",
+    "manifestPath": "manifest/linesGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=linesGL-ny&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "failed",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "map3d-alcohol-consumption",
+    "title": "Map3D - Alcohol Consumption",
+    "titleCN": "Map3D - Alcohol Consumption",
+    "category": [
+      "map3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/map3d-alcohol-consumption.js",
+    "runtimePath": "runtime/map3d-alcohol-consumption.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-alcohol-consumption&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "map3d-buildings",
+    "title": "Buildings",
+    "titleCN": "三维建筑",
+    "category": [
+      "map3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/map3d-buildings.js",
+    "runtimePath": "runtime/map3d-buildings.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-buildings&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "map3d-wood-city",
+    "title": "Wood City",
+    "titleCN": "木质风格城市",
+    "category": [
+      "map3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/map3d-wood-city.js",
+    "runtimePath": "runtime/map3d-wood-city.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-wood-city&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "map3d-wood-map",
+    "title": "木质世界地图",
+    "titleCN": "木质世界地图",
+    "category": [
+      "map3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/map3d-wood-map.js",
+    "runtimePath": "runtime/map3d-wood-map.js",
+    "manifestPath": "manifest/map3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=map3d-wood-map&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "metal-bar3d",
+    "title": "Metal Bar3D",
+    "titleCN": "三维柱状图 - 金属质感",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/metal-bar3d.js",
+    "runtimePath": "runtime/metal-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=metal-bar3d&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "metal-surface",
+    "title": "Metal Surface",
+    "titleCN": "Metal Surface",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/metal-surface.js",
+    "runtimePath": "runtime/metal-surface.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=metal-surface&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "parametric-surface-rose",
+    "title": "Parametric Surface Rose",
+    "titleCN": "Parametric Surface Rose",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/parametric-surface-rose.js",
+    "runtimePath": "runtime/parametric-surface-rose.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=parametric-surface-rose&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scatter3d",
+    "title": "Scatter3D",
+    "titleCN": "三维散点图",
+    "category": [
+      "scatter3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d.js",
+    "runtimePath": "runtime/scatter3d.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "ok",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scatter3D-dataset",
+    "title": "3D Scatter with Dataset",
+    "titleCN": "使用 dataset 为三维散点图设置数据",
+    "category": [
+      "scatter3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scatter3D-dataset.js",
+    "runtimePath": "runtime/scatter3D-dataset.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3D-dataset&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "ok",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scatter3d-globe-population",
+    "title": "Scatter3D - Global Population",
+    "titleCN": "三维散点图 - 全球人口分布",
+    "category": [
+      "scatter3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-globe-population.js",
+    "runtimePath": "runtime/scatter3d-globe-population.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-globe-population&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scatter3d-orthographic",
+    "title": "Scatter3D - Orthographic",
+    "titleCN": "三维散点图 - 正交投影",
+    "category": [
+      "scatter3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-orthographic.js",
+    "runtimePath": "runtime/scatter3d-orthographic.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-orthographic&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scatter3d-scatter",
+    "title": "3D Scatter with Scatter Matrix",
+    "titleCN": "三维散点图和散点矩阵结合使用",
+    "category": [
+      "scatter3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-scatter.js",
+    "runtimePath": "runtime/scatter3d-scatter.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-scatter&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "ok",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scatter3d-simplex-noise",
+    "title": "Scatter3D - Simplex Noise",
+    "titleCN": "三维散点图 - 单纯形噪声",
+    "category": [
+      "scatter3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scatter3d-simplex-noise.js",
+    "runtimePath": "runtime/scatter3d-simplex-noise.js",
+    "manifestPath": "manifest/scatter3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter3d-simplex-noise&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scatterGL-gps",
+    "title": "10 million Bulk GPS points",
+    "titleCN": "1 千万 GPS 点可视化",
+    "category": [
+      "scatterGL"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scatterGL-gps.js",
+    "runtimePath": "runtime/scatterGL-gps.js",
+    "manifestPath": "manifest/scatterGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatterGL-gps&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "failed",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "scattergl-weibo",
+    "title": "微博签到数据点亮中国",
+    "titleCN": "微博签到数据点亮中国",
+    "category": [
+      "scatterGL"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/scattergl-weibo.js",
+    "runtimePath": "runtime/scattergl-weibo.js",
+    "manifestPath": "manifest/scatterGL.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scattergl-weibo&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "corsCheckStatus": "failed",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "simple-surface",
+    "title": "Simple Surface",
+    "titleCN": "Simple Surface",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/simple-surface.js",
+    "runtimePath": "runtime/simple-surface.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=simple-surface&gl=1",
+    "offlineRunnable": true,
+    "requiresExternalAsset": false,
+    "assetKinds": [],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "sphere-parametric-surface",
+    "title": "Sphere Parametric Surface",
+    "titleCN": "Sphere Parametric Surface",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/sphere-parametric-surface.js",
+    "runtimePath": "runtime/sphere-parametric-surface.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sphere-parametric-surface&gl=1",
+    "offlineRunnable": true,
+    "requiresExternalAsset": false,
+    "assetKinds": [],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "stacked-bar3d",
+    "title": "Stacked Bar3D",
+    "titleCN": "三维堆叠柱状图",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/stacked-bar3d.js",
+    "runtimePath": "runtime/stacked-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=stacked-bar3d&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "runtime-dependency"
+    ],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "surface-breather",
+    "title": "Breather",
+    "titleCN": "Breather",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/surface-breather.js",
+    "runtimePath": "runtime/surface-breather.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-breather&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "surface-golden-rose",
+    "title": "Golden Rose",
+    "titleCN": "Golden Rose",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/surface-golden-rose.js",
+    "runtimePath": "runtime/surface-golden-rose.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-golden-rose&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "surface-leather",
+    "title": "Leather Material",
+    "titleCN": "皮革材质",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/surface-leather.js",
+    "runtimePath": "runtime/surface-leather.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-leather&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "surface-mollusc-shell",
+    "title": "Mollusc Shell",
+    "titleCN": "Mollusc Shell",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/surface-mollusc-shell.js",
+    "runtimePath": "runtime/surface-mollusc-shell.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-mollusc-shell&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "surface-theme-roses",
+    "title": "Theme Roses",
+    "titleCN": "Theme Roses",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/surface-theme-roses.js",
+    "runtimePath": "runtime/surface-theme-roses.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-theme-roses&gl=1",
+    "offlineRunnable": false,
+    "requiresExternalAsset": true,
+    "assetKinds": [
+      "data-asset"
+    ],
+    "corsCheckStatus": "not-checked",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "surface-wave",
+    "title": "Surface Wave",
+    "titleCN": "Surface Wave",
+    "category": [
+      "surface"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/surface-wave.js",
+    "runtimePath": "runtime/surface-wave.js",
+    "manifestPath": "manifest/surface.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=surface-wave&gl=1",
+    "offlineRunnable": true,
+    "requiresExternalAsset": false,
+    "assetKinds": [],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  },
+  {
+    "id": "transparent-bar3d",
+    "title": "Transparent Bar3D",
+    "titleCN": "三维柱状图 - 透明效果",
+    "category": [
+      "bar3D"
+    ],
+    "tags": [],
+    "difficulty": 10,
+    "sourcePath": "source/transparent-bar3d.js",
+    "runtimePath": "runtime/transparent-bar3d.js",
+    "manifestPath": "manifest/bar3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=transparent-bar3d&gl=1",
+    "offlineRunnable": true,
+    "requiresExternalAsset": false,
+    "assetKinds": [],
+    "corsCheckStatus": "not-applicable",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20"
+  }
+]

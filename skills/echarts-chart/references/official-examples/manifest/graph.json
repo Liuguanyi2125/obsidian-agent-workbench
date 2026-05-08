@@ -1,0 +1,388 @@
+[
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-force2",
+    "ts": true,
+    "tags": [],
+    "title": "Force Layout",
+    "titleCN": "力引导布局",
+    "difficulty": 1,
+    "sourcePath": "source/graph-force2.ts",
+    "runtimePath": "runtime/graph-force2.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-force2",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-grid",
+    "ts": true,
+    "tags": [],
+    "title": "Graph on Cartesian",
+    "titleCN": "笛卡尔坐标系上的 Graph",
+    "difficulty": 2,
+    "sourcePath": "source/graph-grid.ts",
+    "runtimePath": "runtime/graph-grid.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-grid",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-simple",
+    "ts": true,
+    "tags": [],
+    "title": "Simple Graph",
+    "titleCN": "Graph 简单示例",
+    "difficulty": 2,
+    "sourcePath": "source/graph-simple.ts",
+    "runtimePath": "runtime/graph-simple.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-simple",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "map",
+      "graph"
+    ],
+    "id": "geo-graph",
+    "ts": true,
+    "tags": [],
+    "title": "Geo Graph",
+    "titleCN": "地理坐标系上的关系图",
+    "difficulty": 3,
+    "sourcePath": "source/geo-graph.ts",
+    "runtimePath": "runtime/geo-graph.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-graph",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/geo/ch.geo.json",
+        "detail": "/data/asset/geo/ch.geo.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-force",
+    "ts": true,
+    "tags": [],
+    "title": "Force Layout",
+    "titleCN": "力引导布局",
+    "difficulty": 3,
+    "sourcePath": "source/graph-force.ts",
+    "runtimePath": "runtime/graph-force.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-force",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/les-miserables.json",
+        "detail": "/data/asset/data/les-miserables.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-label-overlap",
+    "ts": true,
+    "tags": [],
+    "title": "Hide Overlapped Label",
+    "titleCN": "关系图自动隐藏重叠标签",
+    "difficulty": 3,
+    "sourcePath": "source/graph-label-overlap.ts",
+    "runtimePath": "runtime/graph-label-overlap.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-label-overlap",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/les-miserables.json",
+        "detail": "/data/asset/data/les-miserables.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "calendar",
+      "graph"
+    ],
+    "id": "calendar-graph",
+    "ts": true,
+    "tags": [],
+    "title": "Calendar Graph",
+    "titleCN": "日历关系图",
+    "difficulty": 4,
+    "sourcePath": "source/calendar-graph.ts",
+    "runtimePath": "runtime/calendar-graph.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=calendar-graph",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph",
+    "ts": true,
+    "tags": [],
+    "title": "Les Miserables",
+    "titleCN": "悲惨世界人物关系图",
+    "difficulty": 4,
+    "sourcePath": "source/graph.ts",
+    "runtimePath": "runtime/graph.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/les-miserables.json",
+        "detail": "/data/asset/data/les-miserables.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-circular-layout",
+    "ts": true,
+    "tags": [],
+    "title": "Les Miserables",
+    "titleCN": "悲惨世界人物关系图(环形布局)",
+    "difficulty": 5,
+    "sourcePath": "source/graph-circular-layout.ts",
+    "runtimePath": "runtime/graph-circular-layout.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-circular-layout",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/les-miserables.json",
+        "detail": "/data/asset/data/les-miserables.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-force-dynamic",
+    "ts": true,
+    "tags": [],
+    "title": "Graph Dynamic",
+    "titleCN": "动态增加图节点",
+    "difficulty": 6,
+    "sourcePath": "source/graph-force-dynamic.ts",
+    "runtimePath": "runtime/graph-force-dynamic.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-force-dynamic",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-life-expectancy",
+    "ts": true,
+    "tags": [],
+    "title": "Graph Life Expectancy",
+    "titleCN": "预期寿命",
+    "difficulty": 7,
+    "sourcePath": "source/graph-life-expectancy.ts",
+    "runtimePath": "runtime/graph-life-expectancy.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-life-expectancy",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/life-expectancy.json",
+        "detail": "/data/asset/data/life-expectancy.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-webkit-dep",
+    "ts": true,
+    "tags": [],
+    "title": "Graph Webkit Dep",
+    "titleCN": "WebKit 模块关系依赖图",
+    "difficulty": 8,
+    "sourcePath": "source/graph-webkit-dep.ts",
+    "runtimePath": "runtime/graph-webkit-dep.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-webkit-dep",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/webkit-dep.json",
+        "detail": "/data/asset/data/webkit-dep.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "graph"
+    ],
+    "id": "graph-npm",
+    "ts": true,
+    "tags": [],
+    "title": "NPM Dependencies",
+    "titleCN": "NPM 依赖关系图",
+    "difficulty": 9,
+    "sourcePath": "source/graph-npm.ts",
+    "runtimePath": "runtime/graph-npm.js",
+    "manifestPath": "manifest/graph.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-npm",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/npmdepgraph.min10.json",
+        "detail": "/data/asset/data/npmdepgraph.min10.json",
+        "corsCheckStatus": "ok"
+      }
+    ],
+    "assetKinds": [
+      "data-asset"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

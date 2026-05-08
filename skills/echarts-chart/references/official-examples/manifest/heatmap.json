@@ -1,0 +1,208 @@
+[
+  {
+    "category": [
+      "heatmap"
+    ],
+    "id": "heatmap-cartesian",
+    "ts": true,
+    "tags": [],
+    "title": "Heatmap on Cartesian",
+    "titleCN": "笛卡尔坐标系上的热力图",
+    "difficulty": 0,
+    "sourcePath": "source/heatmap-cartesian.ts",
+    "runtimePath": "runtime/heatmap-cartesian.js",
+    "manifestPath": "manifest/heatmap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=heatmap-cartesian",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "calendar",
+      "heatmap"
+    ],
+    "id": "calendar-heatmap",
+    "ts": true,
+    "tags": [],
+    "title": "Calendar Heatmap",
+    "titleCN": "日历热力图",
+    "difficulty": 1,
+    "sourcePath": "source/calendar-heatmap.ts",
+    "runtimePath": "runtime/calendar-heatmap.js",
+    "manifestPath": "manifest/heatmap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=calendar-heatmap",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "calendar",
+      "heatmap"
+    ],
+    "id": "calendar-vertical",
+    "ts": true,
+    "tags": [],
+    "title": "Calendar Heatmap Vertical",
+    "titleCN": "纵向日历图",
+    "difficulty": 1,
+    "sourcePath": "source/calendar-vertical.ts",
+    "runtimePath": "runtime/calendar-vertical.js",
+    "manifestPath": "manifest/heatmap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=calendar-vertical",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "heatmap"
+    ],
+    "id": "heatmap-large",
+    "ts": true,
+    "tags": [],
+    "title": "Heatmap - 20K data",
+    "titleCN": "热力图 - 2w 数据",
+    "difficulty": 2,
+    "sourcePath": "source/heatmap-large.ts",
+    "runtimePath": "runtime/heatmap-large.js",
+    "manifestPath": "manifest/heatmap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=heatmap-large",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "heatmap"
+    ],
+    "id": "heatmap-large-piecewise",
+    "ts": true,
+    "tags": [],
+    "title": "Heatmap - Discrete Mapping of Color",
+    "titleCN": "热力图 - 颜色的离散映射",
+    "difficulty": 2,
+    "sourcePath": "source/heatmap-large-piecewise.ts",
+    "runtimePath": "runtime/heatmap-large-piecewise.js",
+    "manifestPath": "manifest/heatmap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=heatmap-large-piecewise",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "heatmap"
+    ],
+    "id": "heatmap-bmap",
+    "ts": false,
+    "tags": [
+      "bmap"
+    ],
+    "noExplore": true,
+    "title": "Heatmap on Baidu Map Extension",
+    "titleCN": "热力图与百度地图扩展",
+    "difficulty": 3,
+    "sourcePath": "source/heatmap-bmap.js",
+    "runtimePath": "runtime/heatmap-bmap.js",
+    "manifestPath": "manifest/heatmap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=heatmap-bmap",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "https://echarts.apache.org/examples/data/asset/data/hangzhou-tracks.json",
+        "detail": "/data/asset/data/hangzhou-tracks.json",
+        "corsCheckStatus": "ok"
+      },
+      {
+        "assetKind": "runtime-dependency",
+        "url": "",
+        "detail": "BMap / bmap runtime",
+        "corsCheckStatus": "not-applicable"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "runtime-dependency"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "ok",
+    "rootPathInjected": true,
+    "transpileStatus": "success",
+    "transpileError": ""
+  },
+  {
+    "category": [
+      "heatmap"
+    ],
+    "id": "heatmap-map",
+    "ts": false,
+    "tags": [],
+    "noExplore": true,
+    "title": "Air Qulity",
+    "titleCN": "全国主要城市空气质量",
+    "difficulty": 3,
+    "sourcePath": "source/heatmap-map.js",
+    "runtimePath": "runtime/heatmap-map.js",
+    "manifestPath": "manifest/heatmap.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=heatmap-map",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [
+      {
+        "assetKind": "data-asset",
+        "url": "",
+        "detail": "map registration required: china",
+        "corsCheckStatus": "not-checked"
+      },
+      {
+        "assetKind": "remote-data",
+        "url": "http://www.pm25.in",
+        "detail": "http://www.pm25.in",
+        "corsCheckStatus": "failed"
+      }
+    ],
+    "assetKinds": [
+      "data-asset",
+      "remote-data"
+    ],
+    "requiresExternalAsset": true,
+    "offlineRunnable": false,
+    "corsCheckStatus": "failed",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]

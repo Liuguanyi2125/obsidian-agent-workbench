@@ -1,0 +1,26 @@
+[
+  {
+    "category": [
+      "line3D"
+    ],
+    "id": "line3d-orthographic",
+    "ts": false,
+    "tags": [],
+    "title": "Line3D - Orthographic Projection",
+    "titleCN": "三维折线图 - 正交投影",
+    "difficulty": 10,
+    "sourcePath": "source/line3d-orthographic.js",
+    "runtimePath": "runtime/line3d-orthographic.js",
+    "manifestPath": "manifest/line3D.json",
+    "officialUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line3d-orthographic&gl=1",
+    "sourceCommit": "3b419dd6bb0497044f857b332d97be7e71a9bd20",
+    "externalAssets": [],
+    "assetKinds": [],
+    "requiresExternalAsset": false,
+    "offlineRunnable": true,
+    "corsCheckStatus": "not-applicable",
+    "rootPathInjected": false,
+    "transpileStatus": "success",
+    "transpileError": ""
+  }
+]
