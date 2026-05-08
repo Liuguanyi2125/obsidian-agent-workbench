@@ -26,7 +26,7 @@ function loadModule(name) {
 const PptxGenJS = loadModule("pptxgenjs");
 const sharp = loadModule("sharp");
 
-const slideSize = { w: 13.333, h: 7.5 };
+let slideSize = { w: 13.333, h: 7.5 };
 
 function parseArgs(argv) {
   const args = { input: null, output: null, noPreview: false };
@@ -76,9 +76,21 @@ function withDefaults(spec) {
     subtitle: spec.subtitle || "",
     audience: spec.audience || "",
     ratio: spec.ratio || "16:9",
+    slideSizeIn: spec.slideSizeIn || spec.slideSize || spec.slideSize_in,
     theme: mergeDeep(defaultTheme, spec.theme || {}),
     slides: Array.isArray(spec.slides) && spec.slides.length > 0 ? spec.slides : [],
   };
+}
+
+function resolveSlideSize(spec) {
+  const raw = spec.slideSizeIn || spec.slideSize || spec.slideSize_in;
+  if (Array.isArray(raw) && raw.length >= 2) {
+    return { w: Number(raw[0]) || slideSize.w, h: Number(raw[1]) || slideSize.h };
+  }
+  if (raw && typeof raw === "object") {
+    return { w: Number(raw.w || raw.width) || slideSize.w, h: Number(raw.h || raw.height) || slideSize.h };
+  }
+  return slideSize;
 }
 
 function mergeDeep(base, override) {
@@ -365,6 +377,10 @@ function boxToSourcePixels(component, sourceWidth, sourceHeight, analysisWidth, 
   };
 }
 
+function sourcePixelBbox(box) {
+  return [box.left, box.top, box.width, box.height];
+}
+
 function isLikelyFlatShape(component) {
   return component.fillRatio > 0.72 && component.variance < 38 && component.widthPx > 8 && component.heightPx > 8;
 }
@@ -397,12 +413,17 @@ async function analyzePngRebuildSlide(slide, slideIndex, spec, outputDir) {
   const components = findComponents(raw, analysisWidth, analysisHeight, background, slide.reconstruction || {});
   const autoElements = [];
   const assets = [];
+  const sourceStem = slugify(path.basename(sourcePath, path.extname(sourcePath)));
+  const reconstructionDirRel = `assets/png-rebuild-s${slideIndex + 1}-${sourceStem}`;
+  const cropDirRel = `${reconstructionDirRel}/crops`;
+  await ensureDir(assetPath(outputDir, cropDirRel));
   let visualIndex = 1;
 
   for (const component of components.slice(0, 20)) {
     const pos = boxToSlide(component, analysisWidth, analysisHeight, 1);
     if (pos.w < 0.12 || pos.h < 0.08) continue;
     if (isLikelyFlatShape(component)) {
+      const sourceBox = boxToSourcePixels(component, sourceWidth, sourceHeight, analysisWidth, analysisHeight, 0);
       autoElements.push({
         id: `png-auto-shape-${slideIndex + 1}-${autoElements.length + 1}`,
         type: "shape",
@@ -410,6 +431,7 @@ async function analyzePngRebuildSlide(slide, slideIndex, spec, outputDir) {
         shape: component.fillRatio > 0.86 ? "rect" : "roundRect",
         ...pos,
         zIndex: 12 + autoElements.length,
+        sourceBboxPx: sourcePixelBbox(sourceBox),
         style: {
           fill: rgbToHex(component.avg),
           line: rgbToHex(component.avg),
@@ -419,13 +441,14 @@ async function analyzePngRebuildSlide(slide, slideIndex, spec, outputDir) {
       });
     } else if (isLikelyComplexVisual(component, analysisWidth, analysisHeight)) {
       const crop = boxToSourcePixels(component, sourceWidth, sourceHeight, analysisWidth, analysisHeight);
-      const rel = `assets/png-rebuild-s${slideIndex + 1}-visual-${visualIndex}.png`;
+      const rel = `${cropDirRel}/visual-${visualIndex}.png`;
       await sharp(sourcePath).extract(crop).png().toFile(assetPath(outputDir, rel));
       const asset = {
         id: `png-rebuild-s${slideIndex + 1}-visual-${visualIndex}`,
         type: "png",
         role: "cropped complex visual from source PNG",
         file: rel,
+        sourceBboxPx: sourcePixelBbox(crop),
         width: crop.width,
         height: crop.height,
         prompt: "Source PNG crop; retained as independent image object because it is not reliably reconstructable as native shapes.",
@@ -440,6 +463,7 @@ async function analyzePngRebuildSlide(slide, slideIndex, spec, outputDir) {
         path: rel,
         ...pos,
         zIndex: 28 + visualIndex,
+        sourceBboxPx: sourcePixelBbox(crop),
         source: "auto-cropped-complex-region",
       });
       visualIndex += 1;
@@ -447,7 +471,7 @@ async function analyzePngRebuildSlide(slide, slideIndex, spec, outputDir) {
   }
 
   if (slide.reconstruction?.keepSourceImage) {
-    const rel = `assets/png-rebuild-s${slideIndex + 1}-source.png`;
+    const rel = `${reconstructionDirRel}/source.png`;
     await sharp(sourcePath).png().toFile(assetPath(outputDir, rel));
     assets.push({
       id: `png-rebuild-s${slideIndex + 1}-source`,
@@ -470,6 +494,7 @@ async function analyzePngRebuildSlide(slide, slideIndex, spec, outputDir) {
       w: slideSize.w,
       h: slideSize.h,
       zIndex: 4,
+      sourceBboxPx: [0, 0, sourceWidth, sourceHeight],
       source: "full-source-reference",
     });
   }
@@ -480,6 +505,8 @@ async function analyzePngRebuildSlide(slide, slideIndex, spec, outputDir) {
     sourceHeight,
     analysisWidth,
     analysisHeight,
+    reconstructionDirRel,
+    cropDirRel,
     backgroundColor: rgbToHex(background),
     componentCount: components.length,
     autoElementCount: autoElements.length,
@@ -533,29 +560,45 @@ function buildLayouts(spec, assets) {
 function normalizePosition(source, imageMeta) {
   const unit = source.unit || source.position?.unit || "in";
   const raw = source.position || source;
+  const bbox = Array.isArray(raw.bbox)
+    ? { x: raw.bbox[0], y: raw.bbox[1], w: raw.bbox[2], h: raw.bbox[3] }
+    : Array.isArray(raw.bbox_xyxy)
+      ? {
+          x: raw.bbox_xyxy[0],
+          y: raw.bbox_xyxy[1],
+          w: raw.bbox_xyxy[2] - raw.bbox_xyxy[0],
+          h: raw.bbox_xyxy[3] - raw.bbox_xyxy[1],
+        }
+      : null;
+  const defaultW = unit === "px" ? 160 : unit === "in" ? 1 : 10;
+  const defaultH = unit === "px" ? 90 : unit === "in" ? 1 : 10;
+  const x = bbox?.x ?? raw.x ?? raw.xPct ?? 0;
+  const y = bbox?.y ?? raw.y ?? raw.yPct ?? 0;
+  const w = bbox?.w ?? raw.w ?? raw.wPct ?? defaultW;
+  const h = bbox?.h ?? raw.h ?? raw.hPct ?? defaultH;
   if (unit === "percent") {
     return {
-      x: ((raw.x ?? raw.xPct ?? 0) / 100) * slideSize.w,
-      y: ((raw.y ?? raw.yPct ?? 0) / 100) * slideSize.h,
-      w: ((raw.w ?? raw.wPct ?? 10) / 100) * slideSize.w,
-      h: ((raw.h ?? raw.hPct ?? 10) / 100) * slideSize.h,
+      x: (x / 100) * slideSize.w,
+      y: (y / 100) * slideSize.h,
+      w: (w / 100) * slideSize.w,
+      h: (h / 100) * slideSize.h,
     };
   }
   if (unit === "px") {
     const sourceWidth = imageMeta?.sourceWidth || 1600;
     const sourceHeight = imageMeta?.sourceHeight || 900;
     return {
-      x: ((raw.x ?? 0) / sourceWidth) * slideSize.w,
-      y: ((raw.y ?? 0) / sourceHeight) * slideSize.h,
-      w: ((raw.w ?? 160) / sourceWidth) * slideSize.w,
-      h: ((raw.h ?? 90) / sourceHeight) * slideSize.h,
+      x: (x / sourceWidth) * slideSize.w,
+      y: (y / sourceHeight) * slideSize.h,
+      w: (w / sourceWidth) * slideSize.w,
+      h: (h / sourceHeight) * slideSize.h,
     };
   }
   return {
-    x: raw.x ?? 0,
-    y: raw.y ?? 0,
-    w: raw.w ?? 1,
-    h: raw.h ?? 1,
+    x,
+    y,
+    w,
+    h,
   };
 }
 
@@ -650,6 +693,8 @@ function buildPngRebuildSlide(spec, slide, index) {
           sourcePath: analysis.sourcePath,
           sourceWidth: analysis.sourceWidth,
           sourceHeight: analysis.sourceHeight,
+          reconstructionDirRel: analysis.reconstructionDirRel,
+          cropDirRel: analysis.cropDirRel,
           backgroundColor: analysis.backgroundColor,
           componentCount: analysis.componentCount,
           autoElementCount: analysis.autoElementCount,
@@ -1086,6 +1131,7 @@ function shapeType(pptx, name) {
     roundRect: pptx.ShapeType.roundRect,
     parallelogram: pptx.ShapeType.parallelogram,
     ellipse: pptx.ShapeType.ellipse,
+    line: pptx.ShapeType.line,
   };
   return map[name] || pptx.ShapeType.rect;
 }
@@ -1098,6 +1144,17 @@ function renderElement(pptx, slide, element, outputDir) {
     h: element.h,
   };
   if (element.type === "shape") {
+    if (element.shape === "line") {
+      slide.addShape(shapeType(pptx, element.shape), {
+        ...base,
+        line: {
+          color: stripHash(element.style?.line || element.style?.fill || "8A8A8A"),
+          transparency: element.style?.lineTransparency || 0,
+          width: element.style?.strokeWidth || 0.75,
+        },
+      });
+      return;
+    }
     const fillColor = stripHash(element.style?.fill);
     slide.addShape(shapeType(pptx, element.shape), {
       ...base,
@@ -1184,7 +1241,8 @@ function renderElement(pptx, slide, element, outputDir) {
 
 async function renderPptx(spec, layout, outputDir) {
   const pptx = new PptxGenJS();
-  pptx.layout = "LAYOUT_WIDE";
+  pptx.defineLayout({ name: "CUSTOM_LAYOUT", width: layout.slideSize.w, height: layout.slideSize.h });
+  pptx.layout = "CUSTOM_LAYOUT";
   pptx.author = "Codex";
   pptx.company = "Local";
   pptx.subject = "Editable layered PPTX generated from native objects";
@@ -1223,9 +1281,90 @@ function summarizeElement(element) {
   };
   if (element.content) summary.content = element.content;
   if (element.assetId) summary.assetId = element.assetId;
+  if (element.path) summary.path = element.path;
   if (element.chartType) summary.chartType = element.chartType;
   if (element.source) summary.source = element.source;
+  if (element.sourceBboxPx) summary.sourceBboxPx = element.sourceBboxPx;
   return summary;
+}
+
+function slideBoxToSourceBbox(element, sourceWidth, sourceHeight) {
+  const left = Math.max(0, Math.round((element.x / slideSize.w) * sourceWidth));
+  const top = Math.max(0, Math.round((element.y / slideSize.h) * sourceHeight));
+  const right = Math.min(sourceWidth, Math.round(((element.x + element.w) / slideSize.w) * sourceWidth));
+  const bottom = Math.min(sourceHeight, Math.round(((element.y + element.h) / slideSize.h) * sourceHeight));
+  return [left, top, Math.max(1, right - left), Math.max(1, bottom - top)];
+}
+
+function elementToReconstructionEntry(element, sourceWidth, sourceHeight) {
+  const bbox = element.sourceBboxPx || slideBoxToSourceBbox(element, sourceWidth, sourceHeight);
+  const base = {
+    id: element.id,
+    type: element.type,
+    role: element.role,
+    bbox,
+    zIndex: element.zIndex,
+  };
+
+  if (element.type === "text") {
+    return {
+      ...base,
+      text: element.content || "",
+      font: element.style?.fontFace,
+      font_size: element.style?.fontSize,
+      bold: Boolean(element.style?.bold),
+      italic: Boolean(element.style?.italic),
+      color: element.style?.color,
+      align: element.style?.align || "left",
+      valign: element.style?.valign || "mid",
+    };
+  }
+
+  if (element.type === "shape") {
+    return {
+      ...base,
+      shape: element.shape,
+      fill: element.style?.fill,
+      stroke: element.style?.line,
+      opacity: element.style?.transparency != null ? 1 - element.style.transparency / 100 : 1,
+      source: element.source,
+    };
+  }
+
+  if (element.type === "image") {
+    return {
+      ...base,
+      crop: element.source !== "full-source-reference",
+      crop_name: element.path ? path.basename(element.path) : undefined,
+      path: element.path,
+      source: element.source,
+    };
+  }
+
+  return base;
+}
+
+async function writePngRebuildSourceManifests(layout, outputDir) {
+  for (const slide of layout.slides) {
+    if (slide.kind !== "png-rebuild" || !slide.rebuildAnalysis?.reconstructionDirRel) continue;
+
+    const analysis = slide.rebuildAnalysis;
+    const manifestRel = `${analysis.reconstructionDirRel}/reconstruction-manifest.json`;
+    const manifest = {
+      source_image: analysis.sourcePath,
+      output_pptx: path.posix.relative(analysis.reconstructionDirRel, "deck.pptx"),
+      slide_size_px: [analysis.sourceWidth, analysis.sourceHeight],
+      slide_size_in: [slideSize.w, slideSize.h],
+      crop_dir: path.posix.relative(analysis.reconstructionDirRel, analysis.cropDirRel),
+      background: analysis.backgroundColor,
+      elements: slide.elements.map((element) =>
+        elementToReconstructionEntry(element, analysis.sourceWidth, analysis.sourceHeight),
+      ),
+    };
+
+    await writeTextFile(assetPath(outputDir, manifestRel), `${JSON.stringify(manifest, null, 2)}\n`);
+    slide.reconstructionManifest = manifestRel;
+  }
 }
 
 async function writeManifest(spec, layout, assets, outputDir, pptxPath, previewFiles) {
@@ -1253,6 +1392,7 @@ async function writeManifest(spec, layout, assets, outputDir, pptxPath, previewF
       title: slide.title,
       notes: slide.notes,
       sourcePng: slide.sourcePng,
+      reconstructionManifest: slide.reconstructionManifest,
       rebuildAnalysis: slide.rebuildAnalysis,
       minObjects: slide.minObjects,
       objectCount: slide.elements.length,
@@ -1314,6 +1454,11 @@ function renderPreviewSvg(slide, spec, outputDir, index) {
   ];
   for (const element of [...slide.elements].sort((a, b) => a.zIndex - b.zIndex)) {
     if (element.type === "shape") {
+      if (element.shape === "line") {
+        const strokeWidth = Math.max(0.004, (element.style?.strokeWidth || 0.75) / 72);
+        parts.push(`<line x1="${element.x}" y1="${element.y}" x2="${element.x + element.w}" y2="${element.y + element.h}" stroke="${element.style.line || element.style.fill || spec.theme.colors.line}" stroke-width="${strokeWidth}"/>`);
+        continue;
+      }
       const rx = element.shape === "roundRect" ? 0.12 : 0;
       const opacity = 1 - (element.style.transparency || 0) / 100;
       const stroke = element.style.lineTransparency >= 100 ? "none" : (element.style.line || element.style.fill);
@@ -1415,11 +1560,13 @@ async function main() {
   const raw = JSON.parse(await fs.readFile(inputPath, "utf8"));
   const spec = withDefaults(raw);
   spec.inputDir = path.dirname(inputPath);
+  slideSize = resolveSlideSize(spec);
   const outputDir = path.resolve(repoRoot, args.output || raw.outputDir || `outputs/pptx/${spec.projectName}`);
   await ensureDir(outputDir);
 
   const assets = await createAssets(spec, outputDir);
   const layout = buildLayouts(spec, assets);
+  await writePngRebuildSourceManifests(layout, outputDir);
   const previewFiles = await writePreviews(layout, spec, outputDir, args.noPreview);
   const pptxPath = await renderPptx(spec, layout, outputDir);
   const manifestPath = await writeManifest(spec, layout, assets, outputDir, pptxPath, previewFiles);

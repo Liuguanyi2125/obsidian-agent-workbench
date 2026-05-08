@@ -56,6 +56,7 @@
 | 可编辑 PPTX 生成器 | `tools/editable-pptx/` | 使用 `pptxgenjs` 将结构化页面规格写成 PPT 原生对象分层的 `.pptx` |
 | 生成脚本 | `tools/editable-pptx/generate-editable-pptx.mjs` | 输入主题 / 大纲 / 风格 JSON，输出 `deck.pptx`、`assets/`、`manifest.json` 和预览图 |
 | PNG 重建包装命令 | `tools/editable-pptx/reconstruct-png-slide.mjs` | 输入一张 PNG，生成 `png-rebuild` 输入 JSON 并输出粗重建可编辑 slide |
+| 图片重建 manifest 规则 | `skills/可编辑PPTX生成/references/image-reconstruction-manifest.md` | 规定 PNG / 截图转可编辑 PPT 时使用像素坐标、单图工作目录、独立 crops 和单图 `reconstruction-manifest.json` |
 | 验证脚本 | `tools/editable-pptx/validate-editable-pptx.mjs` | 解析 `.pptx` 内部 XML，检查是否为多对象、含原生文本、非单图 PPT |
 | 样例输入 | `tools/editable-pptx/examples/editable-demo.json` | 3 页 demo：封面、观点页、工作流 / 数据页 |
 | 样例输出 | `outputs/pptx/editable-pptx-demo/` | 生成的 demo deck、素材、manifest 和预览图 |

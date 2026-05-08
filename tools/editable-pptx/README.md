@@ -40,6 +40,9 @@ outputs/pptx/<project-name>/
   preview-slide-01.svg
   preview-slide-01.png
   assets/
+    png-rebuild-s01-<source-stem>/
+      reconstruction-manifest.json
+      crops/
 ```
 
 `manifest.json` 会记录：
@@ -63,7 +66,7 @@ tools/editable-pptx/reconstruct-png-slide.mjs /absolute/path/to/source.png \
   --title "PNG 重建页"
 ```
 
-更高质量的方式是让 skill 先看图，把文字、标题、卡片、图表等对象写进 `reconstruction.objects`，再运行 `generate-editable-pptx.mjs`。坐标支持 `unit: "percent"`、`unit: "px"` 或默认英寸。
+更高质量的方式是让 skill 先看图，把文字、标题、卡片、图表等对象写进 `reconstruction.objects`，再运行 `generate-editable-pptx.mjs`。坐标支持 `unit: "percent"`、`unit: "px"` 或默认英寸；图片重建优先用源图像素坐标，支持 `bbox: [x, y, width, height]` 和 `bbox_xyxy: [left, top, right, bottom]`。
 
 示例：
 
@@ -76,21 +79,15 @@ tools/editable-pptx/reconstruct-png-slide.mjs /absolute/path/to/source.png \
     "objects": [
       {
         "type": "text",
-        "unit": "percent",
-        "x": 8,
-        "y": 10,
-        "w": 44,
-        "h": 12,
+        "unit": "px",
+        "bbox": [115, 81, 634, 97],
         "content": "原图标题",
         "style": { "fontSize": 30, "bold": true, "color": "#17211B" }
       },
       {
         "type": "shape",
-        "unit": "percent",
-        "x": 8,
-        "y": 32,
-        "w": 30,
-        "h": 22,
+        "unit": "px",
+        "bbox": [115, 259, 432, 178],
         "shape": "roundRect",
         "style": { "fill": "#FFFFFF", "line": "#D7DED8" }
       }
@@ -99,7 +96,7 @@ tools/editable-pptx/reconstruct-png-slide.mjs /absolute/path/to/source.png \
 }
 ```
 
-注意：PNG 本身没有图层信息。工具会自动提取背景色、识别部分大色块，并把复杂视觉块切成独立图片；文字 OCR / 语义判断需要由 Codex 看图后写成原生文本框。
+注意：PNG 本身没有图层信息。工具会自动提取背景色、识别部分大色块，并把复杂视觉块切成独立图片；文字 OCR / 语义判断需要由 Codex 看图后写成原生文本框。每张 PNG 会生成一个单图 `reconstruction-manifest.json`，里面记录源图像素尺寸、裁剪目录和重建对象清单。
 
 ## 验证
 

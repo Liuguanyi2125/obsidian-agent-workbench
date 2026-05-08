@@ -30,6 +30,7 @@ description: >
 
 生成新 deck 或大幅重建页面前，必须先读取 `references/aesthetic-control.md`，完成一份简短的风格规范，再写输入 JSON。不要直接套默认模板。
 如果 deck 里包含 chart page / figure plate，再先读 `references/chart-asset-routing.md`。
+如果任务是 PNG / 截图 / 海报转可编辑 PPT，再读 `references/image-reconstruction-manifest.md`，按单图工作目录、像素级坐标和独立裁剪素材重建。
 
 风格规范必须先定下：
 
@@ -57,7 +58,8 @@ description: >
   - 不要把 chart body 拆成很多 shape / text。
   - 先用 `chart-picker` 选图，再用 `echarts-chart` 产出 HTML。
   - 用 headless 浏览器把 HTML 渲染成 PNG。
-  - 在 PPTX 里，chart body 用 `type: "image"`，标题 / 结论 / 注释 / 来源继续用 PPT native text / shape。
+  - 在 PPTX 里，chart body 用 `type: "image"`；如果是多面板 figure plate / dashboard，每个逻辑图表面板必须是一个独立 `chart-body` image，而不是整页合成一个大图层。
+  - 标题 / 结论 / 注释 / 来源继续用 PPT native text / shape。
 - `custom` 和 `png-rebuild` 中仍可以手写 `type: "chart"` / `type: "table"`，但只适合简单 native 对象，不要拿它们硬转复杂 figure plate。
 
 不要承诺当前工具已经支持多系列、堆叠、双轴、瀑布、treemap、sankey、network、复杂统计图、复杂透视表或条件格式表的 native 重建。
@@ -77,9 +79,12 @@ description: >
 1. 先判断它是不是 chart page，而不是普通海报截图。
 2. 如果图表类型不明确，先用 `chart-picker` 选出唯一推荐图形；如果需要代码，再用 `echarts-chart` 生成 ECharts / HTML。
 3. 把图表逻辑写成独立 HTML 文件，再用 headless Chromium 渲染成 PNG。
-4. 在 PPTX 中，把 chart body 作为单个 `image` 资产插入；标题、结论、来源、脚注和页码继续用 native text / shape。
-5. 保留 `html`、`png`、`data` 和 `chart-manifest`，让 chart body 可追溯、可复渲染、可替换。
-6. 不要把这个 chart body 再交给 `png-rebuild` 做细碎拆层。
+4. 在 PPTX 中，按逻辑面板插入 chart body：
+   - 单图表页：1 个 `image`。
+   - 多面板 figure plate / dashboard：每个面板 1 个独立 `image`，例如 12 城市小图必须是 12 个 `chart-body-*`。
+5. 标题、结论、来源、脚注和页码继续用 native text / shape。
+6. 保留 `html`、`png`、`data`、`chart-manifest` 和必要的 `panelManifests`，让每个 chart body 可追溯、可复渲染、可替换。
+7. 不要把这些 chart body 再交给 `png-rebuild` 做细碎拆层。
 
 ## 使用流程
 
@@ -102,17 +107,21 @@ description: >
 当用户给一张 AI 生成的 PNG / 截图，并要求“变成可编辑 PPT”时：
 
 1. 明确告诉自己：PNG 不能恢复原始图层，只能重建为近似可编辑版。
-2. 读取 / 查看 PNG，识别：背景色、标题、正文、卡片、色块、图标、表格 / 图表、复杂插画。
-3. 如果这页明显是 chart page / figure plate，停止进入这个流程，改走上面的图表页工作流。
-4. 创建 `png-rebuild` 输入 JSON：
+2. 读取 `references/image-reconstruction-manifest.md`，把这张源图当作一个独立重建单元处理。
+3. 读取 / 查看 PNG，识别：背景色、标题、正文、卡片、色块、图标、表格 / 图表、复杂插画。
+4. 记录源图原始像素尺寸；手工重建对象优先使用 `unit: "px"` 和 `bbox` / `bbox_xyxy`，不要优先凭百分比粗估。
+5. 每张源图输出一个子目录：`assets/png-rebuild-sNN-<source-stem>/`，其中保存 `reconstruction-manifest.json` 和 `crops/`。
+6. 照片、logo、复杂 icon、人物、纹理和难以稳定重画的区域裁成独立图片对象；标题、正文、数字、色块、卡片和线条必须写成 PPT 原生对象。
+7. 如果这页明显是 chart page / figure plate，停止进入这个流程，改走上面的图表页工作流。
+8. 创建 `png-rebuild` 输入 JSON：
    - `sourcePng` 使用图片绝对路径
    - 能看清的文字写进 `reconstruction.objects` 的 `text` 对象
    - 明确色块 / 卡片写成 `shape` 对象
    - 复杂插画、人物、照片和难以拆解的区域交给工具自动裁成独立图片对象
-   - 坐标优先用 `unit: "percent"`，便于按截图比例估算
+   - 坐标优先用 `unit: "px"` + `bbox`，只有原图尺寸不明确或快速初稿时才用 `unit: "percent"`
    - 如果同时有 `SVG` 和 `PNG`，优先把 `SVG` 当结构来源，把 `PNG` 当视觉校准；不要把 `PNG` 当结构真源
-5. 运行 `generate-editable-pptx.mjs`，不要只运行粗重建包装命令，除非用户只要快速初版。
-6. 运行验证脚本；如果对象太少、文字未重建、布局明显偏差，修改 JSON 后重跑。
+9. 运行 `generate-editable-pptx.mjs`，不要只运行粗重建包装命令，除非用户只要快速初版。
+10. 运行验证脚本；检查总 `manifest.json`、单图 `reconstruction-manifest.json`、`crops/` 和预览图。如果对象太少、文字未重建、布局明显偏差，修改 JSON 后重跑。
 
 快速粗重建可用：
 
@@ -200,21 +209,15 @@ outputs/pptx/<project-name>/manifest.json
         "objects": [
           {
             "type": "text",
-            "unit": "percent",
-            "x": 8,
-            "y": 10,
-            "w": 45,
-            "h": 12,
+            "unit": "px",
+            "bbox": [115, 81, 648, 97],
             "content": "从 PNG 看出的标题",
             "style": { "fontSize": 30, "bold": true, "color": "#17211B" }
           },
           {
             "type": "shape",
-            "unit": "percent",
-            "x": 8,
-            "y": 32,
-            "w": 30,
-            "h": 22,
+            "unit": "px",
+            "bbox": [115, 259, 432, 178],
             "shape": "roundRect",
             "style": { "fill": "#FFFFFF", "line": "#D7DED8" }
           }
