@@ -6,6 +6,7 @@ const path = require("path");
 
 const WORKSPACE_ROOT = path.resolve(__dirname, "..");
 const SOURCE_ROOT = path.join(WORKSPACE_ROOT, "skills");
+const PORTABLE_SKILLS = new Set(["可编辑PPTX生成"]);
 
 const TARGETS = {
   claude: {
@@ -106,6 +107,17 @@ node ${path.join(WORKSPACE_ROOT, "tools", "sync-codex-skills.js")}
 `;
 }
 
+function shouldCopySkillEntry(name) {
+  return !name.startsWith(".") && name !== "node_modules";
+}
+
+function copyPortableSkill(skill, outDir) {
+  fs.cpSync(skill.dir, outDir, {
+    recursive: true,
+    filter: (source) => shouldCopySkillEntry(path.basename(source)),
+  });
+}
+
 function backupTarget(target, dryRun) {
   fs.mkdirSync(target.backupRoot, { recursive: true });
   const backupDir = path.join(target.backupRoot, `skills-pre-bridge-${timestamp()}`);
@@ -161,8 +173,12 @@ function sync(targetName, options = {}) {
       continue;
     }
     fs.rmSync(outDir, { recursive: true, force: true });
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(outFile, bridgeText(skill, targetName), "utf8");
+    if (PORTABLE_SKILLS.has(skill.name)) {
+      copyPortableSkill(skill, outDir);
+    } else {
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(outFile, bridgeText(skill, targetName), "utf8");
+    }
   }
 
   const preserved = Array.from(target.preserve).filter((name) =>
@@ -185,7 +201,7 @@ function printResult(result) {
   const mode = result.dryRun ? "dry run" : "synced";
   console.log(`${result.targetName}: ${mode}`);
   console.log(`source skills: ${result.sourceCount}`);
-  console.log(`bridges written: ${result.writtenCount}`);
+  console.log(`runtime skills written: ${result.writtenCount}`);
   console.log(`runtime root: ${result.skillRoot}`);
   console.log(`backup root: ${result.backupDir}`);
   if (result.preserved.length) {

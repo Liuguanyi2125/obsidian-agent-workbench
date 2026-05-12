@@ -11,7 +11,7 @@ description: >
 
 # 可编辑 PPTX 生成
 
-使用项目工具 `tools/editable-pptx/` 生成高可编辑 `.pptx`。目标是 PPT 原生对象分层，不是整页图片。
+使用 skill 内嵌工具 `scripts/editable-pptx/` 生成高可编辑 `.pptx`。目标是 PPT 原生对象分层，不是整页图片。
 
 ## 核心原则
 
@@ -91,7 +91,7 @@ description: >
 1. 读用户需求，提取：主题、受众、页数、核心内容、风格偏好。
 2. 读取 `references/aesthetic-control.md`，先写 5-8 行风格规范；如果用户给了参考图 / 截图 / 小红书笔记，先把参考拆成可复用的版式规则，而不是照抄图片。若页面里有图表页 / figure plate，再读 `references/chart-asset-routing.md`。
 3. 如果用户没给页数，默认生成 3 页：封面、观点页、流程 / 数据页。
-4. 基于 `tools/editable-pptx/examples/editable-demo.json` 或 `tools/editable-pptx/examples/aesthetic-demo.json` 的结构，创建一个输入 JSON：
+4. 基于 `scripts/editable-pptx/examples/editable-demo.json` 或 `scripts/editable-pptx/examples/aesthetic-demo.json` 的结构，创建一个输入 JSON：
    - 默认放在 `outputs/pptx/<project-name>/input.json`
    - `projectName` 使用英文或拼音短名，避免空格和特殊符号
    - `slides[].kind` 优先使用当前工具支持的 `cover`、`principle`、`workflow`、`custom`、`png-rebuild`
@@ -125,10 +125,13 @@ description: >
 
 快速粗重建可用：
 
+以下命令中的 `SKILL_DIR` 是当前 `SKILL.md` 所在目录。
+
 ```bash
+SKILL_DIR="/absolute/path/to/可编辑PPTX生成"
 NODE_PATH=/Users/fangyuan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules \
 /Users/fangyuan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node \
-tools/editable-pptx/reconstruct-png-slide.mjs /absolute/path/to/source.png \
+"$SKILL_DIR"/scripts/editable-pptx/reconstruct-png-slide.mjs /absolute/path/to/source.png \
   --project <project-name> \
   --title "PNG 重建页"
 ```
@@ -137,20 +140,22 @@ tools/editable-pptx/reconstruct-png-slide.mjs /absolute/path/to/source.png \
 
 ## 命令模板
 
-优先先调用 `load_workspace_dependencies` 获取本机 Node 路径和 Node modules 路径。若不可用，使用下面的默认 Codex bundled runtime：
+优先先调用 `load_workspace_dependencies` 获取本机 Node 路径和 Node modules 路径。运行命令前，把 `SKILL_DIR` 设为当前 `SKILL.md` 所在目录；如果是通过 bridge 触发，则使用 bridge 指向的 true source 目录。若不可用，使用下面的默认 Codex bundled runtime：
 
 ```bash
+SKILL_DIR="/absolute/path/to/可编辑PPTX生成"
 NODE_PATH=/Users/fangyuan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules \
 /Users/fangyuan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node \
-tools/editable-pptx/generate-editable-pptx.mjs outputs/pptx/<project-name>/input.json
+"$SKILL_DIR"/scripts/editable-pptx/generate-editable-pptx.mjs outputs/pptx/<project-name>/input.json
 ```
 
 验证：
 
 ```bash
+SKILL_DIR="/absolute/path/to/可编辑PPTX生成"
 NODE_PATH=/Users/fangyuan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules \
 /Users/fangyuan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node \
-tools/editable-pptx/validate-editable-pptx.mjs \
+"$SKILL_DIR"/scripts/editable-pptx/validate-editable-pptx.mjs \
 outputs/pptx/<project-name>/deck.pptx \
 outputs/pptx/<project-name>/manifest.json
 ```
@@ -255,5 +260,5 @@ outputs/pptx/<project-name>/manifest.json
 - 当前工具是 v1，本地支持 `cover`、`principle`、`workflow`、`custom`、`png-rebuild` 页面。
 - 图表和表格能力只覆盖基础 PPT 原生对象；复杂 chart page / figure plate 默认走 HTML→PNG 再入 PPTX，不再强行拆成很多小对象。
 - PNG 重建不是“恢复原始图层”；它是视觉临摹。文本和语义对象需要 Codex 视觉判断后写入 JSON。
-- AI 生图还没有接真实 API，复杂图片先用本地占位素材；如果用户要求真实主视觉，需要先扩展 `tools/editable-pptx/generate-editable-pptx.mjs` 的 `createAssets()`。
+- AI 生图还没有接真实 API，复杂图片先用本地占位素材；如果用户要求真实主视觉，需要先扩展 `scripts/editable-pptx/generate-editable-pptx.mjs` 的 `createAssets()`。
 - 预览图是工具生成的 layout 预览，不等同于 PowerPoint / Keynote 的真实渲染；最终仍以 `.pptx` XML 验证和人工预览为准。

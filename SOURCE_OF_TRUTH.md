@@ -8,7 +8,7 @@
 
 项目 `skills/` 是长期 skill 源码真源。
 
-运行时目录是生成出来的桥接目录：
+运行时目录是同步脚本生成出来的运行目录：默认是薄桥接，少数需要导出后自包含的 skill 可以完整复制源目录。
 
 - Claude Code: `~/.claude/skills/`
 - Codex: `~/.codex/skills/`
@@ -49,16 +49,17 @@
 
 ## 可编辑 PPTX 生成工具
 
-更新时间：2026-04-27
+更新时间：2026-05-12
 
 | 要找什么 | 权威位置 | 说明 |
 |---|---|---|
-| 可编辑 PPTX 生成器 | `tools/editable-pptx/` | 使用 `pptxgenjs` 将结构化页面规格写成 PPT 原生对象分层的 `.pptx` |
-| 生成脚本 | `tools/editable-pptx/generate-editable-pptx.mjs` | 输入主题 / 大纲 / 风格 JSON，输出 `deck.pptx`、`assets/`、`manifest.json` 和预览图 |
-| PNG 重建包装命令 | `tools/editable-pptx/reconstruct-png-slide.mjs` | 输入一张 PNG，生成 `png-rebuild` 输入 JSON 并输出粗重建可编辑 slide |
+| 可编辑 PPTX 生成器 | `skills/可编辑PPTX生成/scripts/editable-pptx/` | 可随 skill 导出的内嵌生成器，使用 `pptxgenjs` 将结构化页面规格写成 PPT 原生对象分层的 `.pptx` |
+| 工作台旧入口 | `tools/editable-pptx/` | 旧的工作台工具位置；新任务优先使用 skill 内嵌脚本，避免导出 skill 时漏掉生成器 |
+| 生成脚本 | `skills/可编辑PPTX生成/scripts/editable-pptx/generate-editable-pptx.mjs` | 输入主题 / 大纲 / 风格 JSON，输出 `deck.pptx`、`assets/`、`manifest.json` 和预览图 |
+| PNG 重建包装命令 | `skills/可编辑PPTX生成/scripts/editable-pptx/reconstruct-png-slide.mjs` | 输入一张 PNG，生成 `png-rebuild` 输入 JSON 并输出粗重建可编辑 slide |
 | 图片重建 manifest 规则 | `skills/可编辑PPTX生成/references/image-reconstruction-manifest.md` | 规定 PNG / 截图转可编辑 PPT 时使用像素坐标、单图工作目录、独立 crops 和单图 `reconstruction-manifest.json` |
-| 验证脚本 | `tools/editable-pptx/validate-editable-pptx.mjs` | 解析 `.pptx` 内部 XML，检查是否为多对象、含原生文本、非单图 PPT |
-| 样例输入 | `tools/editable-pptx/examples/editable-demo.json` | 3 页 demo：封面、观点页、工作流 / 数据页 |
+| 验证脚本 | `skills/可编辑PPTX生成/scripts/editable-pptx/validate-editable-pptx.mjs` | 解析 `.pptx` 内部 XML，检查是否为多对象、含原生文本、非单图 PPT |
+| 样例输入 | `skills/可编辑PPTX生成/scripts/editable-pptx/examples/editable-demo.json` | 3 页 demo：封面、观点页、工作流 / 数据页 |
 | 样例输出 | `outputs/pptx/editable-pptx-demo/` | 生成的 demo deck、素材、manifest 和预览图 |
 
 ## 飞书到 Obsidian 入库真源
@@ -133,6 +134,7 @@
 - 在 `tools/skill-bridge-map.md` 中保持稳定命名。
 - 用 `node tools/sync-claude-skills.js` 重新生成 Claude 桥接目录。
 - 用 `node tools/sync-codex-skills.js` 重新生成 Codex 桥接目录。
+- `可编辑PPTX生成` 是可导出自包含 skill，同步时完整复制源目录而不是只写薄 bridge。
 - 不要把长期逻辑只放在宿主桥接目录里。
 
 ## 迁移状态

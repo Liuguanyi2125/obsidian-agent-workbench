@@ -1,0 +1,70 @@
+{
+  "projectName": "editable-pptx-demo",
+  "title": "可编辑 PPTX 生成方案",
+  "subtitle": "原生对象分层 + AI 只生成复杂素材",
+  "audience": "需要用 Codex 批量生成高可编辑演示文稿的人",
+  "ratio": "16:9",
+  "theme": {
+    "fonts": {
+      "heading": "PingFang SC",
+      "body": "PingFang SC",
+      "mono": "Menlo"
+    },
+    "colors": {
+      "background": "#F7F6F1",
+      "surface": "#FFFFFF",
+      "ink": "#17211B",
+      "muted": "#5F6B63",
+      "primary": "#0F6B57",
+      "accent": "#E2A326",
+      "soft": "#E7EFE9",
+      "line": "#C8D3CC"
+    },
+    "radius": 0.12,
+    "margin": 0.56,
+    "iconStyle": "thin-line-svg"
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "不要做图片 PPT",
+      "subtitle": "让 PPTX 自己承载图层、文本和版式",
+      "visualPrompt": "abstract layered presentation system, editable objects, clean warm workspace, no text"
+    },
+    {
+      "kind": "principle",
+      "title": "三层分工，决定可编辑性",
+      "claim": "Codex 负责结构和对象，生图工具只负责难以原生表达的视觉素材。",
+      "items": [
+        {
+          "label": "PPTX 原生层",
+          "body": "标题、正文、形状、图表和表格都保持可选中、可修改。"
+        },
+        {
+          "label": "素材层",
+          "body": "复杂插画、主视觉和透明装饰图作为独立图片插入。"
+        },
+        {
+          "label": "记录层",
+          "body": "manifest 记录 prompt、对象层级、素材来源和验证结果。"
+        }
+      ]
+    },
+    {
+      "kind": "workflow",
+      "title": "从需求到可编辑 deck",
+      "claim": "先生成结构化 layout spec，再按 zIndex 写入 PPTX。",
+      "steps": [
+        "需求转页面规格",
+        "页面规格转对象布局",
+        "生成或复用独立素材",
+        "写入 PPTX 原生对象",
+        "解析 XML 验证对象层级"
+      ],
+      "chart": {
+        "labels": ["整页图片", "半分层", "原生对象分层"],
+        "values": [12, 66, 94]
+      }
+    }
+  ]
+}

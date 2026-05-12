@@ -84,7 +84,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | screenshot | `skills/screenshot` | `~/.claude/skills/screenshot` | `~/.codex/skills/screenshot` | active |
 | ui-ux-pro-max | `skills/ui-ux-pro-max` | `~/.claude/skills/ui-ux-pro-max` | `~/.codex/skills/ui-ux-pro-max` | active |
 | video-to-pdf | `skills/video-to-pdf` | `~/.claude/skills/video-to-pdf` | `~/.codex/skills/video-to-pdf` | active |
-| 可编辑PPTX生成 | `skills/可编辑PPTX生成` | `~/.claude/skills/可编辑PPTX生成` | `~/.codex/skills/可编辑PPTX生成` | active |
+| 可编辑PPTX生成 | `skills/可编辑PPTX生成` | `~/.claude/skills/可编辑PPTX生成` | `~/.codex/skills/可编辑PPTX生成` | active, portable copy |
 | 数据权威索引 | `skills/数据权威索引` | `~/.claude/skills/数据权威索引` | `~/.codex/skills/数据权威索引` | active |
 | 少授权模式 | `skills/少授权模式` | `~/.claude/skills/少授权模式` | `~/.codex/skills/少授权模式` | active |
 | 进度更新模式 | `skills/进度更新模式` | `~/.claude/skills/进度更新模式` | `~/.codex/skills/进度更新模式` | active |

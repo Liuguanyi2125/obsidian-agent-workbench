@@ -7,7 +7,7 @@ const result = sync("codex", { dryRun });
 
 console.log(`codex: ${dryRun ? "dry run" : "synced"}`);
 console.log(`source skills: ${result.sourceCount}`);
-console.log(`bridges written: ${result.writtenCount}`);
+console.log(`runtime skills written: ${result.writtenCount}`);
 console.log(`runtime root: ${result.skillRoot}`);
 console.log(`backup root: ${result.backupDir}`);
 if (result.preserved.length) {
