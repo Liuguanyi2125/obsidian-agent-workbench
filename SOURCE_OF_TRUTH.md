@@ -55,6 +55,7 @@
 |---|---|---|
 | 可编辑 PPTX 生成器 | `skills/可编辑PPTX生成/scripts/editable-pptx/` | 可随 skill 导出的内嵌生成器，使用 `pptxgenjs` 将结构化页面规格写成 PPT 原生对象分层的 `.pptx` |
 | 工作台旧入口 | `tools/editable-pptx/` | 旧的工作台工具位置；新任务优先使用 skill 内嵌脚本，避免导出 skill 时漏掉生成器 |
+| 开源仓库 | `https://github.com/Liuguanyi2125/editable-pptx-skill` | 可公开安装和二次开发的独立版本，MIT License |
 | 生成脚本 | `skills/可编辑PPTX生成/scripts/editable-pptx/generate-editable-pptx.mjs` | 输入主题 / 大纲 / 风格 JSON，输出 `deck.pptx`、`assets/`、`manifest.json` 和预览图 |
 | PNG 重建包装命令 | `skills/可编辑PPTX生成/scripts/editable-pptx/reconstruct-png-slide.mjs` | 输入一张 PNG，生成 `png-rebuild` 输入 JSON 并输出粗重建可编辑 slide |
 | 图片重建 manifest 规则 | `skills/可编辑PPTX生成/references/image-reconstruction-manifest.md` | 规定 PNG / 截图转可编辑 PPT 时使用像素坐标、单图工作目录、独立 crops 和单图 `reconstruction-manifest.json` |
