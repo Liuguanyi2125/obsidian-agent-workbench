@@ -14,6 +14,33 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | antv-g2-chart | `skills/antv-g2-chart` | `~/.claude/skills/antv-g2-chart` | `~/.codex/skills/antv-g2-chart` | active |
 | antv-g6-graph | `skills/antv-g6-graph` | `~/.claude/skills/antv-g6-graph` | `~/.codex/skills/antv-g6-graph` | active |
 | antv-s2-expert | `skills/antv-s2-expert` | `~/.claude/skills/antv-s2-expert` | `~/.codex/skills/antv-s2-expert` | active |
+| baoyu | `skills/baoyu` | `~/.claude/skills/baoyu` | `~/.codex/skills/baoyu` | active |
+| baoyu-article-illustrator | `skills/baoyu-article-illustrator` | `~/.claude/skills/baoyu-article-illustrator` | `~/.codex/skills/baoyu-article-illustrator` | active |
+| baoyu-comic | `skills/baoyu-comic` | `~/.claude/skills/baoyu-comic` | `~/.codex/skills/baoyu-comic` | active |
+| baoyu-compress-image | `skills/baoyu-compress-image` | `~/.claude/skills/baoyu-compress-image` | `~/.codex/skills/baoyu-compress-image` | active |
+| baoyu-cover-image | `skills/baoyu-cover-image` | `~/.claude/skills/baoyu-cover-image` | `~/.codex/skills/baoyu-cover-image` | active |
+| baoyu-danger-gemini-web | `skills/baoyu-danger-gemini-web` | `~/.claude/skills/baoyu-danger-gemini-web` | `~/.codex/skills/baoyu-danger-gemini-web` | active |
+| baoyu-danger-x-to-markdown | `skills/baoyu-danger-x-to-markdown` | `~/.claude/skills/baoyu-danger-x-to-markdown` | `~/.codex/skills/baoyu-danger-x-to-markdown` | active |
+| baoyu-diagram | `skills/baoyu-diagram` | `~/.claude/skills/baoyu-diagram` | `~/.codex/skills/baoyu-diagram` | active |
+| baoyu-format-markdown | `skills/baoyu-format-markdown` | `~/.claude/skills/baoyu-format-markdown` | `~/.codex/skills/baoyu-format-markdown` | active |
+| baoyu-image-cards | `skills/baoyu-image-cards` | `~/.claude/skills/baoyu-image-cards` | `~/.codex/skills/baoyu-image-cards` | active |
+| baoyu-image-gen | `skills/baoyu-image-gen` | `~/.claude/skills/baoyu-image-gen` | `~/.codex/skills/baoyu-image-gen` | active, deprecated upstream |
+| baoyu-imagine | `skills/baoyu-imagine` | `~/.claude/skills/baoyu-imagine` | `~/.codex/skills/baoyu-imagine` | active |
+| baoyu-infographic | `skills/baoyu-infographic` | `~/.claude/skills/baoyu-infographic` | `~/.codex/skills/baoyu-infographic` | active |
+| baoyu-markdown-to-html | `skills/baoyu-markdown-to-html` | `~/.claude/skills/baoyu-markdown-to-html` | `~/.codex/skills/baoyu-markdown-to-html` | active |
+| baoyu-post-to-wechat | `skills/baoyu-post-to-wechat` | `~/.claude/skills/baoyu-post-to-wechat` | `~/.codex/skills/baoyu-post-to-wechat` | active |
+| baoyu-post-to-weibo | `skills/baoyu-post-to-weibo` | `~/.claude/skills/baoyu-post-to-weibo` | `~/.codex/skills/baoyu-post-to-weibo` | active |
+| baoyu-post-to-x | `skills/baoyu-post-to-x` | `~/.claude/skills/baoyu-post-to-x` | `~/.codex/skills/baoyu-post-to-x` | active |
+| baoyu-slide-deck | `skills/baoyu-slide-deck` | `~/.claude/skills/baoyu-slide-deck` | `~/.codex/skills/baoyu-slide-deck` | active |
+| baoyu-translate | `skills/baoyu-translate` | `~/.claude/skills/baoyu-translate` | `~/.codex/skills/baoyu-translate` | active |
+| baoyu-url-to-markdown | `skills/baoyu-url-to-markdown` | `~/.claude/skills/baoyu-url-to-markdown` | `~/.codex/skills/baoyu-url-to-markdown` | active |
+| baoyu-wechat-summary | `skills/baoyu-wechat-summary` | `~/.claude/skills/baoyu-wechat-summary` | `~/.codex/skills/baoyu-wechat-summary` | active |
+| baoyu-xhs-images | `skills/baoyu-xhs-images` | `~/.claude/skills/baoyu-xhs-images` | `~/.codex/skills/baoyu-xhs-images` | active, deprecated upstream |
+| baoyu-youtube-transcript | `skills/baoyu-youtube-transcript` | `~/.claude/skills/baoyu-youtube-transcript` | `~/.codex/skills/baoyu-youtube-transcript` | active |
+| bggg-creator-image2ppt | `skills/bggg-creator-image2ppt` | `~/.claude/skills/bggg-creator-image2ppt` | `~/.codex/skills/bggg-creator-image2ppt` | active |
+| bggg-creator-image2psd | `skills/bggg-creator-image2psd` | `~/.claude/skills/bggg-creator-image2psd` | `~/.codex/skills/bggg-creator-image2psd` | active |
+| bggg-skill-taotie | `skills/bggg-skill-taotie` | `~/.claude/skills/bggg-skill-taotie` | `~/.codex/skills/bggg-skill-taotie` | active |
+| 建筑施工图审查 | `skills/建筑施工图审查` | `~/.claude/skills/建筑施工图审查` | `~/.codex/skills/建筑施工图审查` | active |
 | bb-browser | `skills/bb-browser` | `~/.claude/skills/bb-browser` | `~/.codex/skills/bb-browser` | active |
 | book-to-skill | `skills/book-to-skill` | `~/.claude/skills/book-to-skill` | `~/.codex/skills/book-to-skill` | active |
 | chart-picker | `skills/chart-picker` | `~/.claude/skills/chart-picker` | `~/.codex/skills/chart-picker` | active |
@@ -38,6 +65,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | dbs-slowisfast | `skills/dbs-slowisfast` | `~/.claude/skills/dbs-slowisfast` | `~/.codex/skills/dbs-slowisfast` | active |
 | dbs-xhs-title | `skills/dbs-xhs-title` | `~/.claude/skills/dbs-xhs-title` | `~/.codex/skills/dbs-xhs-title` | active |
 | develop-web-game | `skills/develop-web-game` | `~/.claude/skills/develop-web-game` | `~/.codex/skills/develop-web-game` | active |
+| deng-single-soldier-handbook | `skills/deng-single-soldier-handbook` | `~/.claude/skills/deng-single-soldier-handbook` | `~/.codex/skills/deng-single-soldier-handbook` | active |
 | drawio-skill | `skills/drawio-skill` | `~/.claude/skills/drawio-skill` | `~/.codex/skills/drawio-skill` | active |
 | echarts-chart | `skills/echarts-chart` | `~/.claude/skills/echarts-chart` | `~/.codex/skills/echarts-chart` | active |
 | echarts-gl-chart | `skills/echarts-gl-chart` | `~/.claude/skills/echarts-gl-chart` | `~/.codex/skills/echarts-gl-chart` | active |
@@ -55,8 +83,15 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | gpt-image | `skills/gpt-image` | `~/.claude/skills/gpt-image` | `~/.codex/skills/gpt-image` | active |
 | icon-retrieval | `skills/icon-retrieval` | `~/.claude/skills/icon-retrieval` | `~/.codex/skills/icon-retrieval` | active |
 | infographic-creator | `skills/infographic-creator` | `~/.claude/skills/infographic-creator` | `~/.codex/skills/infographic-creator` | active |
+| kami | `skills/kami` | `~/.claude/skills/kami` | `~/.codex/skills/kami` | active |
 | dbs-interactive-learning | `skills/dbs-interactive-learning` | `~/.claude/skills/dbs-interactive-learning` | `~/.codex/skills/dbs-interactive-learning` | active |
 | narrative-text-visualization | `skills/narrative-text-visualization` | `~/.claude/skills/narrative-text-visualization` | `~/.codex/skills/narrative-text-visualization` | active |
+| nature-citation | `skills/nature-citation` | `~/.claude/skills/nature-citation` | `~/.codex/skills/nature-citation` | active |
+| nature-data | `skills/nature-data` | `~/.claude/skills/nature-data` | `~/.codex/skills/nature-data` | active |
+| nature-figure | `skills/nature-figure` | `~/.claude/skills/nature-figure` | `~/.codex/skills/nature-figure` | active |
+| nature-paper2ppt | `skills/nature-paper2ppt` | `~/.claude/skills/nature-paper2ppt` | `~/.codex/skills/nature-paper2ppt` | active |
+| nature-polishing | `skills/nature-polishing` | `~/.claude/skills/nature-polishing` | `~/.codex/skills/nature-polishing` | active |
+| nature-response | `skills/nature-response` | `~/.claude/skills/nature-response` | `~/.codex/skills/nature-response` | active |
 | open-design | `skills/open-design` | `~/.claude/skills/open-design` | `~/.codex/skills/open-design` | active |
 | open-design-总览 | `skills/open-design-总览` | `~/.claude/skills/open-design-总览` | `~/.codex/skills/open-design-总览` | active |
 | open-design-技能体系 | `skills/open-design-技能体系` | `~/.claude/skills/open-design-技能体系` | `~/.codex/skills/open-design-技能体系` | active |
@@ -94,6 +129,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | 杂志封面生图 | `skills/杂志封面生图` | `~/.claude/skills/杂志封面生图` | `~/.codex/skills/杂志封面生图` | active |
 | 维特根斯坦文风 | `skills/维特根斯坦文风` | `~/.claude/skills/维特根斯坦文风` | `~/.codex/skills/维特根斯坦文风` | active |
 | 文风分析 | `skills/文风分析` | `~/.claude/skills/文风分析` | `~/.codex/skills/文风分析` | active |
+| 逻辑延续 | `skills/逻辑延续` | `~/.claude/skills/逻辑延续` | `~/.codex/skills/逻辑延续` | active |
 | 商业本体论分析 | `skills/商业本体论分析` | `~/.claude/skills/商业本体论分析` | `~/.codex/skills/商业本体论分析` | active |
 | 思考架构师 | `skills/思考架构师` | `~/.claude/skills/思考架构师` | `~/.codex/skills/思考架构师` | active |
 | 第一性原理 | `skills/第一性原理` | `~/.claude/skills/第一性原理` | `~/.codex/skills/第一性原理` | active |

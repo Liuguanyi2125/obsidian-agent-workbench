@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幻灯片审美导演 · Workflow</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #FAF8F3;
+    --paper: #FFFFFF;
+    --ink: #1A1A1A;
+    --ink-soft: #555555;
+    --line: #E5E2D9;
+    --accent: #8B2C2C;
+    --accent-soft: #C7A3A3;
+    --highlight: #F5EFE0;
+    --code-bg: #F2EFE6;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 48px 120px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: "Source Serif Pro", "Songti SC", "STSong", Georgia, serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 720px;
+    line-height: 1.65;
+  }
+
+  nav.toc {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 20px 28px;
+    margin-bottom: 56px;
+    border-radius: 4px;
+  }
+
+  nav.toc h3 {
+    margin: 0 0 12px;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  nav.toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  nav.toc li {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+
+  nav.toc a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+    transition: border-color 0.15s;
+  }
+
+  nav.toc a:hover {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+  }
+
+  section {
+    margin-bottom: 72px;
+  }
+
+  h2 {
+    font-family: "Source Serif Pro", "Songti SC", "STSong", Georgia, serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+
+  .section-meta {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .diagram-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 32px 24px;
+    overflow-x: auto;
+    margin-bottom: 16px;
+  }
+
+  .mermaid {
+    text-align: center;
+    min-width: 600px;
+  }
+
+  .caption {
+    color: var(--ink-soft);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+
+  th {
+    background: var(--highlight);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  td:first-child {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    width: 36px;
+  }
+
+  td code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  .summary-card {
+    background: linear-gradient(135deg, #FFF9EE 0%, #FAF3E2 100%);
+    border: 1px solid var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 28px 32px;
+    border-radius: 4px;
+    margin-top: 24px;
+  }
+
+  .summary-card .label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .summary-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  footer {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  footer code {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  @media (max-width: 720px) {
+    .container { padding: 40px 24px 80px; }
+    h1 { font-size: 30px; }
+    nav.toc ol { columns: 1; }
+    .diagram-wrap { padding: 20px 12px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .diagram-wrap { break-inside: avoid; border: none; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="eyebrow">Skill Workflow · 调度协议</div>
+  <h1>幻灯片审美导演</h1>
+  <p class="subtitle">
+    以 Claude Design 审美工作流为审美总纲、imagegen 为画笔的 PPT 制作调度总控。
+    本文档把 SKILL.md 中的调度逻辑、路线判定与产物闸门可视化为五张互锁的图。
+  </p>
+</header>
+
+<nav class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#flow">主流程：10 步调度</a></li>
+    <li><a href="#layers">调度层级：5 层堆叠</a></li>
+    <li><a href="#route">路线判定决策树</a></li>
+    <li><a href="#gates">产物闸门：8 份必落盘</a></li>
+    <li><a href="#rules">核心硬约束</a></li>
+  </ol>
+</nav>
+
+<section id="flow">
+  <h2>1 · 主流程：10 步调度</h2>
+  <p class="section-meta">含闸门触发与失败返工回路。每一步未完成不得跳到下一步。</p>
+  <div class="diagram-wrap">
+    <div class="mermaid">
+flowchart TD
+    Start([用户请求<br/>PPT / 幻灯片 / 美化 / 重做]) --> S1[1.Intake<br/>对象·受众·页数·素材·禁区·截止]
+    S1 --> S2[2.强制读取子 skill<br/>按门禁打开 SKILL.md，不只引用名字]
+    S2 --> S3[3.Claude Design 审美 brief<br/>体验+强约束+多变体+可调参]
+    S3 --> Route{路线判定}
+
+    Route -->|专业·商务·数据·汇报| A[A.理性专业线<br/>自由的晶体 主导]
+    Route -->|审美·封面·品牌·视觉| B[B.感性视觉线<br/>罗耀 主导]
+    Route -->|两者都要| C[C.混合线<br/>一主一辅]
+
+    A --> S4
+    B --> S4
+    C --> S4
+    S4[4.主导 skill 出骨架<br/>+ 1~3 个必要叶子 skill] --> S5[5.视觉方向矩阵<br/>≥3 个可比较方向，只改少数变量]
+    S5 --> S6[6.imagegen 资产计划<br/>逐页机会扫描，不用也要写理由]
+    S6 --> S7[7.单页设计稿<br/>标题→证据→标注→结论<br/>高密度页加 panelMap]
+    S7 --> S8[8.辅助 skill 审稿<br/>主导的对面那条线只做复核]
+    S8 --> Gate{产物闸门<br/>3 页以上必须落盘}
+    Gate -->|未达成| S3
+    Gate -->|达成| S9[9.可编辑 PPTX 装配<br/>可编辑PPTX生成 → Presentations]
+    S9 --> S10[10.Claude Design 最终复核<br/>写入 final-audit.md]
+    S10 --> Pass{是否通过<br/>3 秒判断 / 模板味 / 可编辑性}
+    Pass -->|失败页| Rework[返工：重写/重生成/重截图]
+    Rework --> S10
+    Pass -->|全部通过| Done([交付 .pptx])
+
+    classDef start fill:#FAF3E2,stroke:#8B2C2C,stroke-width:2px,color:#1A1A1A;
+    classDef step fill:#FFFFFF,stroke:#555555,color:#1A1A1A;
+    classDef route fill:#F5EFE0,stroke:#8B2C2C,color:#1A1A1A;
+    classDef gate fill:#FFF9EE,stroke:#C7A3A3,stroke-width:2px,color:#8B2C2C;
+    classDef done fill:#E8DDC7,stroke:#8B2C2C,stroke-width:2px,color:#1A1A1A;
+    class Start,Done start;
+    class S1,S2,S3,S4,S5,S6,S7,S8,S9,S10 step;
+    class Route,A,B,C route;
+    class Gate,Pass,Rework gate;
+    </div>
+  </div>
+  <p class="caption">主流程 · 失败页必须返工，不得只在汇报里解释问题</p>
+</section>
+
+<section id="layers">
+  <h2>2 · 调度层级：5 层堆叠</h2>
+  <p class="section-meta">总控不直接生成产物；产物执行不反向决定审美。每一层只调用上下相邻的层。</p>
+  <div class="diagram-wrap">
+    <div class="mermaid">
+flowchart TB
+    subgraph L1["① 总控层"]
+        D[幻灯片审美导演<br/>调度·分级·路线·闸门·验收]
+    end
+    subgraph L2["② 审美总纲"]
+        CD[Claude Design审美工作流<br/>体验目标·强约束·质量门禁]
+    end
+    subgraph L3["③ 一级路由（只选一条主导）"]
+        CR[自由的晶体<br/>理性专业线]
+        LY[罗耀<br/>感性视觉线]
+    end
+    subgraph L4["④ 叶子诊断（每条主导只点 1~3 个）"]
+        CRL["晶体-顾问思维 / 结构化表达<br/>单页版式 / 图表表达<br/>图示模型 / 文字配色"]
+        LYL["罗耀-信息传达 / 空间平衡<br/>对比强调 / 形式构成<br/>故事色彩"]
+    end
+    subgraph L5["⑤ 产物执行"]
+        IG[imagegen<br/>位图资产 / 主视觉]
+        PE[可编辑PPTX生成<br/>本地分层初稿]
+        PR[Presentations<br/>最终渲染·导出·修补]
+    end
+
+    D --> CD
+    CD --> CR
+    CD --> LY
+    CR --> CRL
+    LY --> LYL
+    CRL --> IG
+    CRL --> PE
+    LYL --> IG
+    LYL --> PE
+    IG --> PE
+    PE --> PR
+    PR -.最终复核回环.-> CD
+
+    classDef ctrl fill:#FAF3E2,stroke:#8B2C2C,stroke-width:2px,color:#1A1A1A;
+    classDef norm fill:#FFF9EE,stroke:#C7A3A3,color:#1A1A1A;
+    classDef rt fill:#FFFFFF,stroke:#555555,color:#1A1A1A;
+    classDef leaf fill:#F5EFE0,stroke:#999,color:#555;
+    classDef out fill:#E8DDC7,stroke:#8B2C2C,color:#1A1A1A;
+    class D ctrl;
+    class CD norm;
+    class CR,LY rt;
+    class CRL,LYL leaf;
+    class IG,PE,PR out;
+    </div>
+  </div>
+  <p class="caption">调度层级 · 虚线为最终复核回环，从产物层回到审美总纲</p>
+</section>
+
+<section id="route">
+  <h2>3 · 路线判定决策树</h2>
+  <p class="section-meta">关键词触发 + 最终目的，决定哪条线主导、哪条做复核。</p>
+  <div class="diagram-wrap">
+    <div class="mermaid">
+flowchart LR
+    Brief[Claude Design<br/>brief 完成] --> Q1{材料关键词?}
+    Q1 -->|StoryLine·投资人<br/>数据·结论| A[理性专业线<br/>主：自由的晶体<br/>辅：罗耀做版式复核]
+    Q1 -->|封面·品牌<br/>氛围·形式| B[感性视觉线<br/>主：罗耀<br/>辅：自由的晶体做内容复核]
+    Q1 -->|要专业又要高级| C{最终目的?}
+    C -->|说服决策| A2[混合-自由的晶体主导<br/>罗耀审视觉机制]
+    C -->|建立形象/记忆| B2[混合-罗耀主导<br/>自由的晶体审内容]
+
+    A --> Out[落盘<br/>route-decision.md]
+    B --> Out
+    A2 --> Out
+    B2 --> Out
+
+    classDef start fill:#FAF3E2,stroke:#8B2C2C,stroke-width:2px;
+    classDef q fill:#FFF9EE,stroke:#C7A3A3,stroke-width:2px,color:#8B2C2C;
+    classDef line fill:#FFFFFF,stroke:#555555,color:#1A1A1A;
+    classDef out fill:#E8DDC7,stroke:#8B2C2C,stroke-width:2px;
+    class Brief start;
+    class Q1,C q;
+    class A,B,A2,B2 line;
+    class Out out;
+    </div>
+  </div>
+  <p class="caption">路线判定 · 不得让两套体系同时争夺决策权</p>
+</section>
+
+<section id="gates">
+  <h2>4 · 产物闸门：8 份必须落盘的中间产物</h2>
+  <p class="section-meta">3 页以上正式制作必须全部落盘；单页诊断可省略后 4 项，但前 2 项不能省。</p>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>文件</th>
+        <th>用途</th>
+        <th>何时必需</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><code>claude-design-brief.md</code></td>
+        <td>体验目标 / 强约束 / 风格禁区</td>
+        <td>进任何生成工具前</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><code>route-decision.md</code></td>
+        <td>主导 + 辅助 skill 与理由</td>
+        <td>进任何生成工具前</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><code>storyline.md</code></td>
+        <td>页面清单 / 一页一观点</td>
+        <td>≥3 页正式制作</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><code>visual-direction-matrix.md</code></td>
+        <td>≥3 个可比较方向</td>
+        <td>进 imagegen 前</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><code>imagegen-prompts.md</code></td>
+        <td>逐页扫描 + 不用的理由</td>
+        <td>进 imagegen 前</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><code>page-design-contract.md</code></td>
+        <td>densityTarget / panelMap / chartToolRole</td>
+        <td>进装配前</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><code>layout-audit.md</code></td>
+        <td>装配前后版式审稿</td>
+        <td>装配过程中</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><code>claude-design-final-audit.md</code></td>
+        <td>最终复核 + 返工动作</td>
+        <td>宣布完成前</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="rules">
+  <h2>5 · 核心硬约束</h2>
+  <p class="section-meta">违反任何一条都不得进入下一阶段。</p>
+  <div class="diagram-wrap">
+    <div class="mermaid">
+flowchart LR
+    X1[imagegen 产物] -->|❌ 不允许| Y1[当成最终 PPT]
+    X2[ECharts/G2/Vega 输出] -->|❌ 不允许| Y2[宣称为 PPT 原生可编辑图表]
+    X3[文字/数字/图表] -->|✅ 必须| Y3[保留为 PPT 可编辑对象]
+    X4[未读 Claude Design] -->|❌ 不允许| Y4[进入 PPTX 装配]
+    X5[未做路线判定] -->|❌ 不允许| Y5[进入 StoryLine/视觉/装配]
+    X6[未做最终复核] -->|❌ 不允许| Y6[向用户宣布完成]
+
+    classDef src fill:#FFFFFF,stroke:#555555,color:#1A1A1A;
+    classDef bad fill:#F5EFE0,stroke:#8B2C2C,color:#8B2C2C;
+    classDef good fill:#E8DDC7,stroke:#5C7A4A,color:#3A5028;
+    class X1,X2,X3,X4,X5,X6 src;
+    class Y1,Y2,Y4,Y5,Y6 bad;
+    class Y3 good;
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="label">一句话总览</div>
+    <p>
+      先用 Claude Design 把"高级好看"翻译成可验收的体验合同 →
+      在自由的晶体（理性）和罗耀（感性）里二选一主导 →
+      用 imagegen 生位图资产、用「可编辑PPTX生成」出可改的初稿、用 Presentations 渲染验收 →
+      最后再回到 Claude Design 做闭环复核，不通过就返工。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>
+    Source: <code>/Users/fangyuan/Documents/New project/skills/幻灯片审美导演/SKILL.md</code><br>
+    生成于 2026-05-10 · 修改 SKILL.md 后请重新生成本视图
+  </p>
+</footer>
+
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      fontFamily: '-apple-system, "PingFang SC", "Helvetica Neue", sans-serif',
+      fontSize: '13px',
+      primaryColor: '#FFFFFF',
+      primaryTextColor: '#1A1A1A',
+      primaryBorderColor: '#555555',
+      lineColor: '#8B2C2C',
+      secondaryColor: '#F5EFE0',
+      tertiaryColor: '#FAF3E2',
+      background: '#FFFFFF',
+      mainBkg: '#FFFFFF',
+      clusterBkg: '#FAF8F3',
+      clusterBorder: '#C7A3A3',
+      titleColor: '#8B2C2C',
+      edgeLabelBackground: '#FAF8F3'
+    },
+    flowchart: {
+      curve: 'basis',
+      padding: 20,
+      nodeSpacing: 50,
+      rankSpacing: 60,
+      htmlLabels: true
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "建筑施工图审查"
+  short_description: "按本地建筑施工图审查要点核对CAD图纸并提取条款依据"
+  default_prompt: "Use $建筑施工图审查 to review this architectural CAD drawing against the local construction drawing review checklist."

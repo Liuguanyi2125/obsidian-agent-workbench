@@ -8,6 +8,7 @@
 - 遵循《中文文案排版指北》的基本习惯：中文与英文之间加空格，中文与数字之间加空格。
 - 中文正文使用全角标点；数字、命令、代码和配置值使用半角字符。
 - 不重复使用标点，不用堆叠感叹号、问号或省略号。
+- 在 `/Users/fangyuan/Documents/New project*` 任意工作区和任意 session 中，每轮面向用户的回复开头都用 chronicle 格式标注具体时间：`Chronicle｜YYYY-MM-DD HH:mm:ss TZ ±HHMM`。时间优先取当前运行环境的本地时间；若上下文给出时区，以该时区为准。
 
 ## 执行风格
 
@@ -48,4 +49,3 @@ node tools/validate-workbench.js
 - 查找文件位置、数据来源、版本冲突或产物入口时，先读 `SOURCE_OF_TRUTH.md`。
 - `SOURCE_OF_TRUTH.md` 只记录长期有效的真源、路径和冲突规则；不要写入临时观察。
 - 当新增长期产物、规则入口或权威目录时，同步更新 `SOURCE_OF_TRUTH.md`、`入口.md` 或相关项目页。
-

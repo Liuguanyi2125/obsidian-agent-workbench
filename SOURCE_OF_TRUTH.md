@@ -110,6 +110,58 @@
 
 初始项目源集合来自 `~/.codex/skills/` 中非系统管理的 Codex skills。
 
+## 建筑施工图审查 skill
+
+更新时间：2026-05-11
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 建筑施工图审查 skill 源码 | `skills/建筑施工图审查/` | 用本地《2020版建筑专业施工图审查要点0111.xls》审查建筑 CAD / DWG / DXF / PDF 图纸 |
+| 原始审查要点表 | `skills/建筑施工图审查/assets/source/2020版建筑专业施工图审查要点0111.xls` | 用户提供的 Excel 原件，本 skill 的条款来源 |
+| 结构化审查条款 | `skills/建筑施工图审查/references/review-items.csv`、`skills/建筑施工图审查/references/review-items.json` | 合并单元格展开后的 388 条审查项，保留 Excel 原始行号 |
+| 条款检索脚本 | `skills/建筑施工图审查/scripts/search_review_items.py` | 按关键词、分类、分项检索审查项，例如 `卫生间 门洞` |
+
+## nature-skills GitHub 更新源
+
+更新时间：2026-05-11
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 上游仓库 | `https://github.com/Yuan1z0825/nature-skills` | Nature / CNS 科研写作、图表、引用、数据声明、审稿回复和论文转 PPT 的 skill 集合 |
+| 本地 nature-skills 真源 | `skills/nature-citation`、`skills/nature-data`、`skills/nature-figure`、`skills/nature-paper2ppt`、`skills/nature-polishing`、`skills/nature-response` | 从上游 `skills/` 收编，按本工作台 bridge 规范同步到 Claude / Codex |
+| 收编版本 | 上游 `main` 提交 `f9b2c8a17eea00ad524933a47bb5b0d33a20a870` | 2026-05-11 通过 GitHub ZIP 下载收编 |
+
+## Kami GitHub 更新源
+
+更新时间：2026-05-14
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 上游仓库 | `https://github.com/tw93/Kami` | 文档排版 skill，覆盖简历、一页纸、白皮书、信件、作品集、幻灯片、个股研报和更新日志 |
+| 本地 Kami 真源 | `skills/kami/` | 从上游根目录收编，按本工作台 bridge 规范同步到 Claude / Codex |
+| 收编版本 | 上游 `main` 提交 `3da9e303b7041500f383d942b9eab65805727b0f` | 2026-05-14 通过 GitHub 克隆收编；按上游 `scripts/package-skill.sh` 规则排除 `dist/`、商用中文字体 TTF 和示例插画 |
+
+## baoyu-skills GitHub 更新源
+
+更新时间：2026-05-15
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 上游仓库 | `https://github.com/JimLiu/baoyu-skills` | Baoyu 日常内容生产、图片生成、资料抓取、翻译和社媒发布 skill 集合 |
+| 本地 baoyu 总入口 | `skills/baoyu/` | 新增的工具箱路由入口，按用户意图转交给具体 `baoyu-*` 子 skill |
+| 本地 baoyu 子 skill 真源 | `skills/baoyu-*` | 从上游 `skills/baoyu-*` 收编，按本工作台 bridge 规范同步到 Claude / Codex |
+| 收编版本 | 上游 `main` 提交 `bd5745f837e246c5ae55a64aa63fa7376f322bfb` | 2026-05-15 通过 GitHub 克隆收编；`baoyu-image-gen` 和 `baoyu-xhs-images` 保留为上游兼容入口，但总入口默认路由到推荐替代项 |
+
+## bggg-skills GitHub 更新源
+
+更新时间：2026-05-15
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 上游仓库 | `https://github.com/binggandata/bggg-skills` | BGGG 图片转可编辑 PPTX、图片转分层 PSD 和 skill 进化器集合 |
+| 本地 bggg skill 真源 | `skills/bggg-creator-image2ppt`、`skills/bggg-creator-image2psd`、`skills/bggg-skill-taotie` | 从上游根目录 3 个 skill 收编，按本工作台 bridge 规范同步到 Claude / Codex |
+| 收编版本 | 上游 `main` 提交 `ec844819e0a434150118b3dcd8baa293a579c147` | 2026-05-15 通过 GitHub 克隆收编 |
+
 ## dbskill GitHub 更新源
 
 更新时间：2026-05-08
@@ -419,4 +471,3 @@
 | 官方示例审计与同步脚本 | `tools/echarts-examples/` | 从 `apache/echarts-examples` 锁定 commit 生成 official examples 引用库、索引和冒烟测试 |
 | 普通图表示例库 | `skills/echarts-chart/references/official-examples/` | 普通 ECharts 官方示例 source、runtime、manifest、index 和 NOTICE |
 | GL 图表示例库 | `skills/echarts-gl-chart/references/official-examples/` | ECharts GL 官方示例 source、runtime、manifest、index 和 NOTICE |
-

@@ -1156,6 +1156,7 @@ function shapeType(pptx, name) {
     roundRect: pptx.ShapeType.roundRect,
     parallelogram: pptx.ShapeType.parallelogram,
     ellipse: pptx.ShapeType.ellipse,
+    triangle: pptx.ShapeType.triangle,
     line: pptx.ShapeType.line,
   };
   return map[name] || pptx.ShapeType.rect;
@@ -1184,7 +1185,7 @@ function renderElement(pptx, slide, element, outputDir) {
     slide.addShape(shapeType(pptx, element.shape), {
       ...base,
       fill: { color: fillColor, transparency: element.style?.transparency || 0 },
-      line: { color: stripHash(element.style?.line || element.style?.fill || "FFFFFF"), transparency: element.style?.lineTransparency || 0 },
+      line: { color: stripHash(element.style?.line || element.style?.fill || "FFFFFF"), transparency: element.style?.lineTransparency || 0, width: element.style?.strokeWidth || 0.75 },
       radius: element.style?.radius,
     });
   } else if (element.type === "text") {
@@ -1485,20 +1486,28 @@ function renderPreviewSvg(slide, spec, outputDir, index) {
         continue;
       }
       const rx = element.shape === "roundRect" ? 0.12 : 0;
-      const opacity = 1 - (element.style.transparency || 0) / 100;
+      const fillOpacity = Math.max(0, 1 - (element.style.transparency || 0) / 100);
       const stroke = element.style.lineTransparency >= 100 ? "none" : (element.style.line || element.style.fill);
       const strokeOpacity = Math.max(0, 1 - (element.style.lineTransparency || 0) / 100);
-      const strokeWidth = stroke === "none" ? 0 : 0.006;
+      const strokeWidth = stroke === "none" ? 0 : Math.max(0.004, (element.style?.strokeWidth || 0.75) / 72);
       if (element.shape === "ellipse") {
-        parts.push(`<ellipse cx="${element.x + element.w / 2}" cy="${element.y + element.h / 2}" rx="${element.w / 2}" ry="${element.h / 2}" fill="${element.style.fill}" opacity="${opacity}" stroke="${stroke}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}"/>`);
+        parts.push(`<ellipse cx="${element.x + element.w / 2}" cy="${element.y + element.h / 2}" rx="${element.w / 2}" ry="${element.h / 2}" fill="${element.style.fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}"/>`);
+      } else if (element.shape === "triangle") {
+        const x1 = element.x + element.w / 2;
+        const y1 = element.y;
+        const x2 = element.x + element.w;
+        const y2 = element.y + element.h;
+        const x3 = element.x;
+        const y3 = element.y + element.h;
+        parts.push(`<polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" fill="${element.style.fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}"/>`);
       } else {
-        parts.push(`<rect x="${element.x}" y="${element.y}" width="${element.w}" height="${element.h}" rx="${rx}" fill="${element.style.fill}" opacity="${opacity}" stroke="${stroke}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}"/>`);
+        parts.push(`<rect x="${element.x}" y="${element.y}" width="${element.w}" height="${element.h}" rx="${rx}" fill="${element.style.fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeWidth}"/>`);
       }
     } else if (element.type === "image") {
       const imgPath = path.join(outputDir, element.path);
       if (fsSync.existsSync(imgPath)) {
         const ext = path.extname(imgPath).toLowerCase();
-        const mime = ext === ".jpg" || ext === ".jpeg" ? "image/jpeg" : ext === ".webp" ? "image/webp" : "image/png";
+        const mime = ext === ".jpg" || ext === ".jpeg" ? "image/jpeg" : ext === ".webp" ? "image/webp" : ext === ".svg" ? "image/svg+xml" : "image/png";
         const data = fsSync.readFileSync(imgPath).toString("base64");
         parts.push(`<image x="${element.x}" y="${element.y}" width="${element.w}" height="${element.h}" preserveAspectRatio="xMidYMid slice" href="data:${mime};base64,${data}"/>`);
       } else {
@@ -1524,9 +1533,14 @@ function renderPreviewSvg(slide, spec, outputDir, index) {
             ? [content]
             : wrapText(content, Math.max(8, Math.floor(element.w * 4.4)));
       const fontSize = (element.style.fontSize || 12) / 72;
+      const lineStep = element.style?.lineSpacing
+        ? element.style.lineSpacing / 72
+        : element.style?.lineSpacingMultiple
+          ? fontSize * element.style.lineSpacingMultiple
+          : fontSize;
       lines.forEach((line, lineIndex) => {
         const textLength = fitMode === "shrink" ? Math.max(0.01, element.w - 0.02) : null;
-        parts.push(`<text x="${xPos}" y="${element.y + fontSize * (lineIndex + 1)}" font-size="${fontSize}" font-family="${escapeXml(element.style.fontFace || spec.theme.fonts.body)}" font-weight="${element.style.bold ? 700 : 400}" fill="${element.style.color || spec.theme.colors.ink}" text-anchor="${textAnchor}"${textLength ? ` textLength="${textLength}" lengthAdjust="spacingAndGlyphs"` : ""}>${escapeXml(line)}</text>`);
+        parts.push(`<text x="${xPos}" y="${element.y + fontSize + lineStep * lineIndex}" font-size="${fontSize}" font-family="${escapeXml(element.style.fontFace || spec.theme.fonts.body)}" font-weight="${element.style.bold ? 700 : 400}" fill="${element.style.color || spec.theme.colors.ink}" text-anchor="${textAnchor}"${textLength ? ` textLength="${textLength}" lengthAdjust="spacingAndGlyphs"` : ""}>${escapeXml(line)}</text>`);
       });
     } else if (element.type === "chart") {
       parts.push(`<rect x="${element.x}" y="${element.y}" width="${element.w}" height="${element.h}" fill="${spec.theme.colors.surface}" stroke="${spec.theme.colors.line}"/>`);
