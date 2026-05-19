@@ -57,8 +57,10 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | dbs-content | `skills/dbs-content` | `~/.claude/skills/dbs-content` | `~/.codex/skills/dbs-content` | active |
 | dbs-deconstruct | `skills/dbs-deconstruct` | `~/.claude/skills/dbs-deconstruct` | `~/.codex/skills/dbs-deconstruct` | active |
 | dbs-diagnosis | `skills/dbs-diagnosis` | `~/.claude/skills/dbs-diagnosis` | `~/.codex/skills/dbs-diagnosis` | active |
+| dbs-good-question | `skills/dbs-good-question` | `~/.claude/skills/dbs-good-question` | `~/.codex/skills/dbs-good-question` | active |
 | dbs-goal | `skills/dbs-goal` | `~/.claude/skills/dbs-goal` | `~/.codex/skills/dbs-goal` | active |
 | dbs-hook | `skills/dbs-hook` | `~/.claude/skills/dbs-hook` | `~/.codex/skills/dbs-hook` | active |
+| dbs-learning | `skills/dbs-learning` | `~/.claude/skills/dbs-learning` | `~/.codex/skills/dbs-learning` | active |
 | dbs-report | `skills/dbs-report` | `~/.claude/skills/dbs-report` | `~/.codex/skills/dbs-report` | active |
 | dbs-restore | `skills/dbs-restore` | `~/.claude/skills/dbs-restore` | `~/.codex/skills/dbs-restore` | active |
 | dbs-save | `skills/dbs-save` | `~/.claude/skills/dbs-save` | `~/.codex/skills/dbs-save` | active |
@@ -98,6 +100,8 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | open-design-排障 | `skills/open-design-排障` | `~/.claude/skills/open-design-排障` | `~/.codex/skills/open-design-排障` | active |
 | open-design-生产落地 | `skills/open-design-生产落地` | `~/.claude/skills/open-design-生产落地` | `~/.codex/skills/open-design-生产落地` | active |
 | pencil-ui-design-system-echarts | `skills/pencil-ui-design-system-echarts` | `~/.claude/skills/pencil-ui-design-system-echarts` | `~/.codex/skills/pencil-ui-design-system-echarts` | active |
+| ppt-page-contract | `skills/ppt-page-contract` | `~/.claude/skills/ppt-page-contract` | `~/.codex/skills/ppt-page-contract` | active |
+| ppt-master | `skills/ppt-master` | `~/.claude/skills/ppt-master` | `~/.codex/skills/ppt-master` | active |
 | remotion-animation | `skills/remotion-animation` | `~/.claude/skills/remotion-animation` | `~/.codex/skills/remotion-animation` | active |
 | 自由的晶体 | `skills/自由的晶体` | `~/.claude/skills/自由的晶体` | `~/.codex/skills/自由的晶体` | active |
 | 幻灯片审美导演 | `skills/幻灯片审美导演` | `~/.claude/skills/幻灯片审美导演` | `~/.codex/skills/幻灯片审美导演` | active |

@@ -49,11 +49,17 @@
 
 ## 可编辑 PPTX 生成工具
 
-更新时间：2026-05-12
+更新时间：2026-05-19
 
 | 要找什么 | 权威位置 | 说明 |
 |---|---|---|
-| 可编辑 PPTX 生成器 | `skills/可编辑PPTX生成/scripts/editable-pptx/` | 可随 skill 导出的内嵌生成器，使用 `pptxgenjs` 将结构化页面规格写成 PPT 原生对象分层的 `.pptx` |
+| PPT 页面设计契约 skill | `skills/ppt-page-contract/` | 审美诊断和 PPTX / SVG / imagegen / chart 生成之间的闸门层，输出 `page-design-contract.md`、`page-design-contract.json` 和 resolved contract |
+| Beauty-first hybrid 工作流 | `skills/幻灯片审美导演/references/beauty-first-hybrid-ppt-workflow.md` | 视觉优先且要求可编辑的 PPT 标准路线：ImageGen 只做氛围，native 层做语义和组件级审美 |
+| 页面契约转 PPTX 输入脚本 | `skills/ppt-page-contract/scripts/contract_to_editable_pptx_input.mjs` | 将 `page-design-contract.json` 编译为 `可编辑PPTX生成` 可直接读取的 `input.json` |
+| 页面契约转 PPT Master 锁文件脚本 | `skills/ppt-page-contract/scripts/contract_to_ppt_master_spec_lock.mjs` | 将 `resolved-page-design-contract.json` 编译为 `ppt-master` / SVG Executor 读取的 `spec_lock.md` |
+| 可编辑 PPTX 生成器 | `skills/可编辑PPTX生成/scripts/editable-pptx/` | 可随 skill 导出的内嵌生成器，使用 `pptxgenjs` 将结构化页面规格写成 PPT 原生对象分层的 `.pptx`；视觉重要页必须把 native shape/text 做成有阴影、描边、光晕、徽章和连接器节奏的组件，而不是低保真线框 |
+| ppt-master 装配路线 | `skills/ppt-master/` | SVG 真源、长 deck 视觉一致性、模板 / mirror、live preview 和复杂矢量页路线；必须由 contract 编译 `spec_lock.md` 后进入，不直接解释整页 PNG |
+| Native 组件审美 recipe | `skills/可编辑PPTX生成/references/native-component-recipes.md` | 纸卡节点、深色重点节点、连接器、结论卡和标题区的 PPT 原生多层组件拆法 |
 | 工作台旧入口 | `tools/editable-pptx/` | 旧的工作台工具位置；新任务优先使用 skill 内嵌脚本，避免导出 skill 时漏掉生成器 |
 | 开源仓库 | `https://github.com/Liuguanyi2125/editable-pptx-skill` | 可公开安装和二次开发的独立版本，MIT License |
 | 生成脚本 | `skills/可编辑PPTX生成/scripts/editable-pptx/generate-editable-pptx.mjs` | 输入主题 / 大纲 / 风格 JSON，输出 `deck.pptx`、`assets/`、`manifest.json` 和预览图 |
@@ -162,15 +168,27 @@
 | 本地 bggg skill 真源 | `skills/bggg-creator-image2ppt`、`skills/bggg-creator-image2psd`、`skills/bggg-skill-taotie` | 从上游根目录 3 个 skill 收编，按本工作台 bridge 规范同步到 Claude / Codex |
 | 收编版本 | 上游 `main` 提交 `ec844819e0a434150118b3dcd8baa293a579c147` | 2026-05-15 通过 GitHub 克隆收编 |
 
-## dbskill GitHub 更新源
+## ppt-master GitHub 更新源
 
-更新时间：2026-05-08
+更新时间：2026-05-17
 
 | 要找什么 | 权威位置 | 说明 |
 |---|---|---|
-| 上游仓库 | `https://github.com/dontbesilent2025/dbskill` | dontbesilent 商业诊断 Agent Skills，当前收编版本为 `VERSION` 2.8.0，上游提交 `82ad0b4` |
+| 上游仓库 | `https://github.com/hugohe3/ppt-master` | AI 驱动的多格式 SVG 内容生成和 PPTX 导出 skill |
+| 本地 ppt-master 真源 | `skills/ppt-master/` | 从上游 `skills/ppt-master` 收编，包含 `SKILL.md`、`scripts/`、`references/`、`templates/` 和 `workflows/` |
+| 收编版本 | 上游 `main` 提交 `2bb651c8dcd4e721377924ae38a524551651890c` | 2026-05-17 通过 Git sparse checkout 收编子目录；运行时按本工作台 bridge 规范同步到 Claude / Codex |
+
+## dbskill GitHub 更新源
+
+更新时间：2026-05-19
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 上游仓库 | `https://github.com/dontbesilent2025/dbskill` | dontbesilent 商业诊断 Agent Skills，当前收编版本为 `VERSION` 2.9.1，上游提交 `c1116c6` |
 | 本地 dbskill 真源 | `skills/dbs*` | 从上游 `skills/` 收编并按本工作台 bridge 规范同步到 Claude / Codex |
 | 新增目标清晰化 skill | `skills/dbs-goal/` | v2.8.0 新增，用于把模糊目标审计成可检查交付物 |
+| 新增好问题生成器 skill | `skills/dbs-good-question/` | v2.9.1 新增，用于把模糊问题改写成 Agent 可推理、可验证的问题说明书 |
+| 新增交互式学习 skill | `skills/dbs-learning/` | v2.9.0 新增，用于根据上一篇学习反馈生成下一篇连续学习文章 |
 | dbskill 方法论知识包 | `知识库/Skill知识包/` | 上游 skill 引用的深度方法论材料 |
 | dbskill 原子库 | `知识库/原子库/` | 上游 4,176 条结构化知识原子，供 RAG 或人工检索 |
 | dbskill 高频概念词典 | `知识库/高频概念词典.md` | `dbs-deconstruct` 等 skill 的术语校准资料 |
@@ -200,11 +218,12 @@
 
 ## Claude Design Gallery 审美方法 skill
 
-更新时间：2026-04-27
+更新时间：2026-05-18
 
 | 要找什么 | 权威位置 | 说明 |
 |---|---|---|
 | Claude Design 审美方法 skill 源码 | `skills/Claude Design审美工作流/` | 设计诊断、prompt 重写、变体矩阵、媒介建议和产物 skill 路由的长期入口 |
+| Claude Design 审美方法开源仓库 | `https://github.com/Liuguanyi2125/claude-design-aesthetic-workflow-skill` | 2026-05-18 导出的独立公开仓库，包含 `SKILL.md`、`references/`、`README.md` 和 MIT License |
 | Claude Design 审美研究手册 | `outputs/claude-design-gallery-aesthetic-manual-2026-04-27.md` | 从 9 个 Gallery 案例、7 个审美模块、prompt 框架和检查清单抽出的来源真源 |
 | Claude Design 审美 reference | `skills/Claude Design审美工作流/references/` | 精简后的方法核心、案例卡和媒介 playbook；供 skill 按需读取 |
 

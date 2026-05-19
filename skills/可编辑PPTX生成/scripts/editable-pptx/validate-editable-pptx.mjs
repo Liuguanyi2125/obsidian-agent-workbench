@@ -54,6 +54,22 @@ function countMatches(text, pattern) {
   return [...text.matchAll(pattern)].length;
 }
 
+function officeUnsafeShapeExtents(xml) {
+  const shapes = [...xml.matchAll(/<p:sp\b[\s\S]*?<\/p:sp>/g)].map((match) => match[0]);
+  return shapes
+    .map((shape, index) => {
+      const id = shape.match(/<p:cNvPr id="([^"]+)"/)?.[1] || String(index + 1);
+      const name = shape.match(/<p:cNvPr id="[^"]+" name="([^"]*)"/)?.[1] || "";
+      const ext = shape.match(/<a:ext cx="(-?\d+)" cy="(-?\d+)"\/>/);
+      if (!ext) return null;
+      const cx = Number(ext[1]);
+      const cy = Number(ext[2]);
+      if (cx > 0 && cy > 0) return null;
+      return { id, name, cx, cy };
+    })
+    .filter(Boolean);
+}
+
 function slideNumber(fileName) {
   return Number(path.basename(fileName).match(/slide(\d+)\.xml/)?.[1] || 0);
 }
@@ -96,6 +112,7 @@ async function main() {
     const textRunCount = countMatches(xml, /<a:t>/g);
     const nativeObjectCount = shapeCount + graphicFrameCount;
     const objectCount = shapeCount + pictureCount + graphicFrameCount;
+    const unsafeExtents = officeUnsafeShapeExtents(xml);
     const expected = manifest?.slides?.[i];
     const minObjects = expected?.minObjects || (i === 0 ? 5 : 8);
 
@@ -104,6 +121,7 @@ async function main() {
       hasNativeText: textRunCount > 0,
       hasNativeObjects: nativeObjectCount > 0,
       notSingleRasterSlide: !(pictureCount === objectCount && textRunCount === 0),
+      hasOfficeSafeExtents: unsafeExtents.length === 0,
     };
 
     const result = {
@@ -114,6 +132,7 @@ async function main() {
       pictureCount,
       graphicFrameCount,
       textRunCount,
+      unsafeExtents,
       minObjects,
       expectedLayoutObjects: expected?.objectCount,
       checks,

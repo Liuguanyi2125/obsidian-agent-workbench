@@ -302,7 +302,7 @@ flowchart TD
     S7 --> S8[8.辅助 skill 审稿<br/>主导的对面那条线只做复核]
     S8 --> Gate{产物闸门<br/>3 页以上必须落盘}
     Gate -->|未达成| S3
-    Gate -->|达成| S9[9.可编辑 PPTX 装配<br/>可编辑PPTX生成 → Presentations]
+    Gate -->|达成| S9[9.PPTX 装配路由<br/>可编辑PPTX生成 / ppt-master → Presentations]
     S9 --> S10[10.Claude Design 最终复核<br/>写入 final-audit.md]
     S10 --> Pass{是否通过<br/>3 秒判断 / 模板味 / 可编辑性}
     Pass -->|失败页| Rework[返工：重写/重生成/重截图]
@@ -346,6 +346,7 @@ flowchart TB
     subgraph L5["⑤ 产物执行"]
         IG[imagegen<br/>位图资产 / 主视觉]
         PE[可编辑PPTX生成<br/>本地分层初稿]
+        PM[ppt-master<br/>SVG 真源 / spec_lock / 长 deck]
         PR[Presentations<br/>最终渲染·导出·修补]
     end
 
@@ -356,9 +357,13 @@ flowchart TB
     LY --> LYL
     CRL --> IG
     CRL --> PE
+    CRL --> PM
     LYL --> IG
     LYL --> PE
+    LYL --> PM
     IG --> PE
+    IG --> PM
+    PM --> PR
     PE --> PR
     PR -.最终复核回环.-> CD
 
@@ -453,18 +458,24 @@ flowchart LR
       </tr>
       <tr>
         <td>6</td>
-        <td><code>page-design-contract.md</code></td>
-        <td>densityTarget / panelMap / chartToolRole</td>
+        <td><code>page-design-contract.md</code><br><code>page-design-contract.json</code></td>
+        <td>对象可编辑性 / downstream / densityTarget / panelMap / chartToolRole</td>
         <td>进装配前</td>
       </tr>
       <tr>
         <td>7</td>
+        <td><code>resolved-page-design-contract.json</code><br><code>editable-pptx-input.json</code><br><code>spec_lock.md</code></td>
+        <td>资产路径回填 + 编译为 PPTX 生成输入 / PPT Master 锁文件</td>
+        <td>进 PPTX 生成前</td>
+      </tr>
+      <tr>
+        <td>8</td>
         <td><code>layout-audit.md</code></td>
         <td>装配前后版式审稿</td>
         <td>装配过程中</td>
       </tr>
       <tr>
-        <td>8</td>
+        <td>9</td>
         <td><code>claude-design-final-audit.md</code></td>
         <td>最终复核 + 返工动作</td>
         <td>宣布完成前</td>
@@ -500,7 +511,7 @@ flowchart LR
     <p>
       先用 Claude Design 把"高级好看"翻译成可验收的体验合同 →
       在自由的晶体（理性）和罗耀（感性）里二选一主导 →
-      用 imagegen 生位图资产、用「可编辑PPTX生成」出可改的初稿、用 Presentations 渲染验收 →
+      用 imagegen 生位图资产、按页面契约选择「可编辑PPTX生成」或「ppt-master」装配、用 Presentations 渲染验收 →
       最后再回到 Claude Design 做闭环复核，不通过就返工。
     </p>
   </div>

@@ -21,6 +21,17 @@
 5. 写 `objectPolicy`：文字、卡片、线条、图表和表格优先使用原生对象；复杂照片、插画、地图和氛围背景才允许是图片。图表页 / figure plate 的 chart body 可以作为单张位图资产保留，但标题、注释、来源和页脚仍要原生可编辑。
 6. 再写 `slides`。如果默认 `cover`、`principle`、`workflow` 不够表达审美，就改用 `custom`，并在 `elements` 中逐个声明文本、shape、chart、table 或 image。
 
+### Native 组件审美
+
+“可编辑”不等于“粗糙”。如果页面希望接近 ImageGen 的视觉完成度，必须把 native 对象写成组件，而不是单个矩形：
+
+- 具体组件拆法见 `references/native-component-recipes.md`。
+- 卡片：`shadow-soft` + `shadow-tight` + `outer-card` + `inner-stroke` + `shine/highlight` + `label`。
+- 节点：`halo/ring` + `badge` + `stem/connector` + `primary label` + `secondary caption`。
+- 连接器：细线、间隔、方向符号、圆形中继点或强调色，不要只用一枚孤立箭头。
+- 结论块：深色背板、强调边、内描边、明确文本层级，不要只放一个深色圆角矩形。
+- 氛围底图可以提供纸张、光影、材质和装饰；业务结构必须由 native 组件复刻其节奏、边缘和层次。
+
 ### 对象策略补充
 
 - `SVG` 优先承载图标、流程图、结构图、简单插画和需要继续拆层的结构元素。

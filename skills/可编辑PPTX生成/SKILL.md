@@ -24,11 +24,16 @@ description: >
 - 图表页 / figure plate 不要默认拆成很多 shape/text；优先走 chart HTML → headless PNG → 单个 image 资产，再让标题、注释、来源保持原生可编辑。
 - 图片只做复杂主视觉、插画、背景氛围图或局部素材。
 - 不把标题、正文和关键版式烘焙进图片。
+- PPT 原生对象不能停留在低保真线框。视觉重要页必须把 native 结构做成组件：用多层 shape 模拟投影、内描边、半透明光晕、纸卡/玻璃/金属质感、编号徽章、连接器和强调条。
+- `beauty-first-hybrid` 页的目标是“位图负责氛围，native 负责语义且同样有审美处理”，不是“漂亮底图 + 粗糙 overlay”。
 - 生成后必须运行验证脚本，确认不是单图 PPT。
 
 ## 审美控制层
 
 生成新 deck 或大幅重建页面前，必须先读取 `references/aesthetic-control.md`，完成一份简短的风格规范，再写输入 JSON。不要直接套默认模板。
+如果页面或 deck 标记为 `beauty-first-hybrid`，还必须读取 `references/native-component-recipes.md`，把核心 native 结构拆成多层组件后再写输入 JSON。
+如果上游已经存在 `page-design-contract.json`，它是页面对象和可编辑性策略的真源；先使用 `ppt-page-contract` 的转换脚本把它编译成本工具需要的 `outputs/pptx/<project>/input.json`，不要重新解释审美诊断。
+如果任务会进入生成工具但还没有 `page-design-contract.json`，先读取并执行 `/Users/fangyuan/Documents/New project/skills/ppt-page-contract/SKILL.md`，补出页面契约。
 如果 deck 里包含 chart page / figure plate，再先读 `references/chart-asset-routing.md`。
 如果任务是 PNG / 截图 / 海报转可编辑 PPT，再读 `references/image-reconstruction-manifest.md`，按单图工作目录、像素级坐标和独立裁剪素材重建。
 
@@ -45,6 +50,7 @@ description: >
 - 通用页可用 `cover`、`principle`、`workflow`，但必须覆盖默认 `theme`。
 - 需要明显审美差异的页面优先用 `custom`，显式写 `elements`，不要只依赖默认布局。
 - 图片只承载氛围、照片、插画或复杂背景；标题、正文、数据和关键结构必须保留为可编辑对象。
+- 如果页面使用 ImageGen 氛围底图，native overlay 必须有 `native visual treatment`：卡片至少有背板/描边/阴影/文本层；重要节点至少有强调徽章或连接器节奏；结论区至少有主次文本和强调边。
 - 每页都要能说明“为什么这页长这样”，不能只说“更美观”。
 
 ## Chart / Table 支持边界
@@ -90,6 +96,8 @@ description: >
 
 1. 读用户需求，提取：主题、受众、页数、核心内容、风格偏好。
 2. 读取 `references/aesthetic-control.md`，先写 5-8 行风格规范；如果用户给了参考图 / 截图 / 小红书笔记，先把参考拆成可复用的版式规则，而不是照抄图片。若页面里有图表页 / figure plate，再读 `references/chart-asset-routing.md`。
+   - 如果已有 `page-design-contract.json`，先确认其中的 image / chart-bitmap 对象已经回填项目相对 `path`，再用 `ppt-page-contract/scripts/contract_to_editable_pptx_input.mjs` 转成 `input.json`。
+   - 如果还没有 `page-design-contract.json`，先用 `ppt-page-contract` 输出契约，再继续。
 3. 如果用户没给页数，默认生成 3 页：封面、观点页、流程 / 数据页。
 4. 基于 `scripts/editable-pptx/examples/editable-demo.json` 或 `scripts/editable-pptx/examples/aesthetic-demo.json` 的结构，创建一个输入 JSON：
    - 默认放在 `outputs/pptx/<project-name>/input.json`

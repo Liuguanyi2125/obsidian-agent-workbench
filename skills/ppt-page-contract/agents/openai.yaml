@@ -1,0 +1,4 @@
+interface:
+  display_name: "PPT Page Contract"
+  short_description: "Compile slide design into editable PPT contracts"
+  default_prompt: "Use $ppt-page-contract to turn this slide design brief into a native-editable page contract."

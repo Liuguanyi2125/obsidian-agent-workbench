@@ -1162,6 +1162,34 @@ function shapeType(pptx, name) {
   return map[name] || pptx.ShapeType.rect;
 }
 
+function lineAsOfficeSafeRect(element) {
+  const strokeWidthPt = Number(element.style?.strokeWidth || 0.75);
+  const thickness = Math.max(0.012, strokeWidthPt / 72);
+  const x1 = Number(element.x || 0);
+  const y1 = Number(element.y || 0);
+  const x2 = x1 + Number(element.w || 0);
+  const y2 = y1 + Number(element.h || 0);
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const isVertical = Math.abs(dy) > Math.abs(dx);
+
+  if (isVertical) {
+    return {
+      x: Math.min(x1, x2) - thickness / 2,
+      y: Math.min(y1, y2),
+      w: thickness,
+      h: Math.max(thickness, Math.abs(dy)),
+    };
+  }
+
+  return {
+    x: Math.min(x1, x2),
+    y: Math.min(y1, y2) - thickness / 2,
+    w: Math.max(thickness, Math.abs(dx)),
+    h: thickness,
+  };
+}
+
 function renderElement(pptx, slide, element, outputDir) {
   const base = {
     x: element.x,
@@ -1171,13 +1199,11 @@ function renderElement(pptx, slide, element, outputDir) {
   };
   if (element.type === "shape") {
     if (element.shape === "line") {
-      slide.addShape(shapeType(pptx, element.shape), {
-        ...base,
-        line: {
-          color: stripHash(element.style?.line || element.style?.fill || "8A8A8A"),
-          transparency: element.style?.lineTransparency || 0,
-          width: element.style?.strokeWidth || 0.75,
-        },
+      const color = stripHash(element.style?.line || element.style?.fill || "8A8A8A");
+      slide.addShape(pptx.ShapeType.rect, {
+        ...lineAsOfficeSafeRect(element),
+        fill: { color, transparency: element.style?.lineTransparency || 0 },
+        line: { color, transparency: 100, width: 0 },
       });
       return;
     }
