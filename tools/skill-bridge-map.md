@@ -11,6 +11,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 
 | Skill | Project source | Claude bridge | Codex bridge | Status |
 | --- | --- | --- | --- | --- |
+| VBA 还原ppt尝试 | `skills/VBA 还原ppt尝试` | `~/.claude/skills/VBA 还原ppt尝试` | `~/.codex/skills/VBA 还原ppt尝试` | active |
 | antv-g2-chart | `skills/antv-g2-chart` | `~/.claude/skills/antv-g2-chart` | `~/.codex/skills/antv-g2-chart` | active |
 | antv-g6-graph | `skills/antv-g6-graph` | `~/.claude/skills/antv-g6-graph` | `~/.codex/skills/antv-g6-graph` | active |
 | antv-s2-expert | `skills/antv-s2-expert` | `~/.claude/skills/antv-s2-expert` | `~/.codex/skills/antv-s2-expert` | active |
@@ -83,6 +84,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | figma-use | `skills/figma-use` | `~/.claude/skills/figma-use` | `~/.codex/skills/figma-use` | active |
 | frontend-skill | `skills/frontend-skill` | `~/.claude/skills/frontend-skill` | `~/.codex/skills/frontend-skill` | active |
 | gpt-image | `skills/gpt-image` | `~/.claude/skills/gpt-image` | `~/.codex/skills/gpt-image` | active |
+| huashu-nuwa | `skills/huashu-nuwa` | `~/.claude/skills/huashu-nuwa` | `~/.codex/skills/huashu-nuwa` | active |
 | icon-retrieval | `skills/icon-retrieval` | `~/.claude/skills/icon-retrieval` | `~/.codex/skills/icon-retrieval` | active |
 | infographic-creator | `skills/infographic-creator` | `~/.claude/skills/infographic-creator` | `~/.codex/skills/infographic-creator` | active |
 | kami | `skills/kami` | `~/.claude/skills/kami` | `~/.codex/skills/kami` | active |

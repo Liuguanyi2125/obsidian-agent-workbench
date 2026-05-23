@@ -49,10 +49,12 @@
 
 ## 可编辑 PPTX 生成工具
 
-更新时间：2026-05-19
+更新时间：2026-05-21
 
 | 要找什么 | 权威位置 | 说明 |
 |---|---|---|
+| VBA 还原ppt尝试 skill | `skills/VBA 还原ppt尝试/` | 把学术 PPT 截图、论文图版截图或静态页面图转成 PowerPoint VBA `.bas` 重建宏，输出 `layout.json`、`crops/`、`rebuild.bas` 和复原报告；对应视频里的 Academic Image to VBA 工作流尝试版 |
+| VBA 还原ppt尝试生成脚本 | `skills/VBA 还原ppt尝试/scripts/run_pipeline.py` | 使用 `qwen3.6-plus` 解析图片布局，裁剪复杂图像区域，并生成 PowerPoint VBA 宏 |
 | PPT 页面设计契约 skill | `skills/ppt-page-contract/` | 审美诊断和 PPTX / SVG / imagegen / chart 生成之间的闸门层，输出 `page-design-contract.md`、`page-design-contract.json` 和 resolved contract |
 | Beauty-first hybrid 工作流 | `skills/幻灯片审美导演/references/beauty-first-hybrid-ppt-workflow.md` | 视觉优先且要求可编辑的 PPT 标准路线：ImageGen 只做氛围，native 层做语义和组件级审美 |
 | 页面契约转 PPTX 输入脚本 | `skills/ppt-page-contract/scripts/contract_to_editable_pptx_input.mjs` | 将 `page-design-contract.json` 编译为 `可编辑PPTX生成` 可直接读取的 `input.json` |
@@ -111,6 +113,7 @@
 | 抖音本地 MCP wrapper | `tools/social-mcp/douyin-server.mjs` | 登录检查、账号统计、受控发布、公开分享链接解析、视频下载、转写和总结流水线 |
 | 抖音视频流水线输出 | `outputs/douyin-video-pipeline/` | `douyin_transcribe_and_summarize` 生成的视频、音频、转写 JSON/TXT、summary 和 manifest |
 | 抖音 Cookie | `~/.douyin/cookies.json` | 私有登录态文件，不写入笔记，不打印内容 |
+| 个人微信 MCP 试验环境 | `tools/personal-wechat-mcp/` | 本机个人微信聊天 MCP PoC，注册为 `wechat_personal` 和 `wechat_personal_db`；当前未执行微信重签名或密钥提取 |
 
 ## 导入的源集合
 
@@ -167,6 +170,16 @@
 | 上游仓库 | `https://github.com/binggandata/bggg-skills` | BGGG 图片转可编辑 PPTX、图片转分层 PSD 和 skill 进化器集合 |
 | 本地 bggg skill 真源 | `skills/bggg-creator-image2ppt`、`skills/bggg-creator-image2psd`、`skills/bggg-skill-taotie` | 从上游根目录 3 个 skill 收编，按本工作台 bridge 规范同步到 Claude / Codex |
 | 收编版本 | 上游 `main` 提交 `ec844819e0a434150118b3dcd8baa293a579c147` | 2026-05-15 通过 GitHub 克隆收编 |
+
+## nuwa-skill GitHub 更新源
+
+更新时间：2026-05-22
+
+| 要找什么 | 权威位置 | 说明 |
+|---|---|---|
+| 上游仓库 | `https://github.com/alchaincyf/nuwa-skill` | 女娲 skill，用于调研并蒸馏人物 / 主题的思维方式，生成可运行的人物 perspective skill |
+| 本地 nuwa skill 真源 | `skills/huashu-nuwa/` | 从上游根目录收编；上游 `SKILL.md` 的 `name` 为 `huashu-nuwa`，所以本地目录按 frontmatter 命名 |
+| 收编版本 | 上游 `main` 提交 `ea4b9abfe0e60e5051ed946c70e51434402d3545` | 2026-05-22 通过 GitHub 克隆收编；上游 `examples/` 内的人物示例 skill 作为源码示例保留，不作为本次独立运行入口 |
 
 ## ppt-master GitHub 更新源
 

@@ -1,0 +1,50 @@
+[
+  {
+    "index": 1,
+    "sourceIndex": 0,
+    "sourceUrl": "http://wechatapppro-1252524126.cdn.xiaoeknow.com/appf7dltino5958/image/b_u_cbbqfb61l0cs9o3fo8rg/rz8ymrlyyk4spq.png?imageView2/2/w/800/q/80|imageMogr2/ignore-error/1",
+    "width": 800,
+    "height": 447,
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 199311,
+    "sha256": "650983ba665809f2a7a9174f26bb87cc26c0e252ef8c0693d59a06aabfc3f9ba",
+    "localPath": "assets/image-01.png"
+  },
+  {
+    "index": 2,
+    "sourceIndex": 1,
+    "sourceUrl": "http://wechatapppro-1252524126.file.myqcloud.com/appf7dltino5958/image/compress/414320662lyitu15n0h6g.jpeg",
+    "width": 414,
+    "height": 320,
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 24825,
+    "sha256": "9d631cefbf87e5b598b414ec83b630bc817b33c4988f5545d63b4cb10475e1e7",
+    "localPath": "assets/image-02.jpg"
+  },
+  {
+    "index": 3,
+    "sourceIndex": 3,
+    "sourceUrl": "https://wechatapppro-1252524126.cdn.xiaoeknow.com/appf7dltino5958/image/b_u_cbbqfb61l0cs9o3fo8rg/5gnhi6mkpgveg0.png?imageMogr2/thumbnail/480x/quality/100%7CimageMogr2/ignore-error/1",
+    "width": 480,
+    "height": 480,
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 61986,
+    "sha256": "fac39de22f9903576bef017c9b00a6888097c556eeb3e15f9573539fe6d482f6",
+    "localPath": "assets/image-03.png"
+  },
+  {
+    "index": 4,
+    "sourceIndex": 13,
+    "sourceUrl": "http://wechatapppro-1252524126.file.myqcloud.com/appf7dltino5958/image/b_u_cbbqfb61l0cs9o3fo8rg/rz8ymrlyyk4spq.png",
+    "width": 1628,
+    "height": 910,
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 619717,
+    "sha256": "a06590554204409c0ea3fae4c4ff92cd8b24ec0af6022973d83c11d9496c1f08",
+    "localPath": "assets/image-04.png"
+  }
+]
