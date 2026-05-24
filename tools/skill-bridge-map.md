@@ -138,6 +138,7 @@ The bridge name must match both the project directory and the `name` in `SKILL.m
 | 逻辑延续 | `skills/逻辑延续` | `~/.claude/skills/逻辑延续` | `~/.codex/skills/逻辑延续` | active |
 | 商业本体论分析 | `skills/商业本体论分析` | `~/.claude/skills/商业本体论分析` | `~/.codex/skills/商业本体论分析` | active |
 | 思考架构师 | `skills/思考架构师` | `~/.claude/skills/思考架构师` | `~/.codex/skills/思考架构师` | active |
+| 小木梳理 PPT 文案 | `skills/小木梳理 PPT 文案` | `~/.claude/skills/小木梳理 PPT 文案` | `~/.codex/skills/小木梳理 PPT 文案` | active |
 | 第一性原理 | `skills/第一性原理` | `~/.claude/skills/第一性原理` | `~/.codex/skills/第一性原理` | active |
 | 爆款标题 | `skills/爆款标题` | `~/.claude/skills/爆款标题` | `~/.codex/skills/爆款标题` | active |
 | 爆款开头 | `skills/爆款开头` | `~/.claude/skills/爆款开头` | `~/.codex/skills/爆款开头` | active |
