@@ -481,6 +481,8 @@ assert.equal(stats.passes,
 
 Also assert that 262,144-point inputs are not duplicated, Morton ties preserve stable seed order, and jitter never leaves the source bounds.
 
+`measureTransition` defines a long path as `distance > unionBoundsDiagonal / 1.25` (80% of the joint AABB diagonal). The earlier `1.25 * unionBoundsDiagonal` wording was mathematically unreachable because any paired points inside that AABB are at most one diagonal apart.
+
 - [ ] **Step 2: Write procedural-shape tests for all five missing chapters**
 
 ```js
