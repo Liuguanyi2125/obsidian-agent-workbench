@@ -488,7 +488,7 @@ export type ArtifactKind =
   | "outline" | "chapter_argument_card" | "chapter_budget" | "title_graph" | "draft_section" | "draft_markdown" | "internal_draft" | "clean_copy"
   | "client_clean_markdown" | "client_clean_draft" | "finance_trace" | "finance_input_dictionary" | "finance_formula_graph" | "finance_scenario" | "workbook" | "history_closure"
   | "gate_application" | "gate_evidence" | "gate_run_evidence" | "review_evidence" | "delivery_file" | "wps_receipt"
-  | "qa_report" | "qa_page" | "page_preview";
+  | "qa_report" | "qa_page" | "page_preview" | "rule_bundle" | "rule_sync_request" | "rule_sync_report";
 export const artifactStatuses = ["staged", "active", "superseded", "quarantined"] as const;
 export type ArtifactStatus = (typeof artifactStatuses)[number];
 export interface ArtifactRecord { id: string; projectId: string; ownerUserId: string; kind: ArtifactKind; visibility: ArtifactVisibility; status: ArtifactStatus; r2Key: string; contentType: string; byteSize: number; sha256: string; feedbackRevision: number; parentArtifactId: string | null; supersededAt: string | null; supersededReason: string | null; createdAt: string; }

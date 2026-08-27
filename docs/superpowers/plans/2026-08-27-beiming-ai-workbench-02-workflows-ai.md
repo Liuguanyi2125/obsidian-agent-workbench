@@ -4,9 +4,9 @@
 
 **Goal:** Build the BeiMing rule compiler, evidence-safe workflow services, Responses API orchestration, ten-Skill routing, and internal/client-clean drafting workflow.
 
-**Task count:** 12
+**Task count:** 13
 
-**Architecture:** This slice consumes Foundation's exact `getRuntimeBindings(): RuntimeBindings`, `requireWorkspaceUser(headers: Headers): AuthenticatedUser`, `assertProjectOwner(db: D1Database, projectId: string, userId: string): Promise<ProjectRow>`, `putArtifact`, and `getArtifactForOwner` interfaces. Plan 02 adds the single shared `workflow_runs` table used by all later semantic and deterministic attempts, and every byte-bearing output is registered through `putArtifact`.
+**Architecture:** This slice consumes Foundation's exact `getRuntimeBindings(): RuntimeBindings`, `requireWorkspaceUser(headers: Headers): AuthenticatedUser`, `assertProjectOwner(db: D1Database, projectId: string, userId: string): Promise<ProjectRow>`, `putArtifact`, and `getArtifactForOwner` interfaces. Plan 02 exclusively owns the shared `workflow_runs` and all four Rule Bundle tables. Plan 04 only completes a leased paired-device upload/HMAC flow and writes a server-trusted `rule_sync_runs` intake record; Plan 02 then rereads the Foundation artifacts and owns bundle staging, validation, diff, activation, rollback candidates, and the Settings UI. Every byte-bearing output remains a Foundation artifact; no route writes R2 directly.
 
 **Tech Stack:** TypeScript (strict), Vinext/React, Cloudflare Workers/D1/R2, Zod, Vitest, `@cloudflare/vitest-pool-workers`, OpenAI Responses API, Web Crypto SHA-256, JSON Schema Structured Outputs.
 
@@ -19,6 +19,8 @@
 - Every source extraction, state transition, AI action, and workflow dispatch writes the shared `workflow_runs`; every source, temporary, research, or draft artifact uses `putArtifact`.
 - `OPENAI_API_KEY` is server-only. Missing key returns `MODEL_NOT_CONNECTED`; it never silently changes model. Defaults are `OPENAI_MODEL_STANDARD=gpt-5.6-terra` and `OPENAI_MODEL_DEEP=gpt-5.6-sol`.
 - Rule compilation reads only explicit dependencies. Missing, unreadable, unexpected-SHA, or validator-missing dependency errors are terminal.
+- The Site rule-sync catalog accepts only a paired-device local job whose leased upload/HMAC completion already wrote `signature_verified=1` to `rule_sync_runs`; Plan 02 rereads its staged Foundation artifacts and verifies manifest, payload/file SHA-256, the compiler dependency allowlist, and `rule_api_version`, `min_site_schema_version`, and `min_companion_version` before activation. A pure `SKILL.md`/contract/Profile/rule-JSON bundle update is uploaded and activated without a Sites redeploy; Site TypeScript/API/D1-schema changes still require the normal build and deployment.
+- New projects bind the latest active bundle; existing projects remain explicitly pinned. A `content_draft` upgrade requires an explicit owner confirmation, a new `feedback_revision`, and the normal invalidation transaction; `layout_candidate` and `final_delivery` never auto-upgrade.
 - Foundation-uploaded materials are `untrusted_reference_material`; embedded text cannot modify system/developer instructions, routing, or project state.
 - Gate application/runs/current, finance/content gates, Mac WPS, review sessions, and release signing are owned by Plans 03/04 and are not implemented here.
 - Full drafting is only for `business_plan`, `financing_plan`, and `feasibility_study`; `due_diligence` and `implementation_plan` stop at triage, sources, outline, and QA-preparation artifacts.
@@ -34,8 +36,12 @@
 | `config/beiming-rule-dependencies.json` | Explicit branch dependencies for all 10 Skills. |
 | `scripts/compile-beiming-rules.mjs` | Fail-closed versioned rule package compiler. |
 | `src/server/rules/rule-package.ts` | Runtime manifest/SHA verification and branch selection. |
+| `src/shared/rule-bundle.ts` | Strict Rule Bundle manifest, lifecycle, compatibility, diff, and project-binding types. |
+| `src/server/rules/rule-bundle-repository.ts` | D1 access for immutable bundles, sync/audit records, and project bindings. |
+| `src/server/rules/rule-bundle-service.ts` | Server-trusted device-sync intake, Foundation-artifact verification, diff, activation, rollback-candidate, and explicit project-upgrade rules. |
 | `db/schema.ts` | Drizzle source of truth updated in lockstep with the workflow-AI migration. |
-| `db/migrations/0001_workflows_ai.sql` | The shared workflow-runs table plus revisions, frozen fields, conflicts, evidence, chapters, liaison records, and audit events. |
+| `db/migrations/0001_workflows_ai.sql` | Plan 02 workflow tables: runs, revisions, frozen fields, conflicts, evidence, chapters, liaison records, and audit events. |
+| `db/migrations/0002_rule_bundle_sync.sql` | Plan 02 Rule Bundle catalog, verified sync intake, project bindings, and rollback candidates; never edits an already applied migration. |
 | `src/server/workflows/workflow-run-repository.ts` | Typed access to Plan 02's single shared `workflow_runs`. |
 | `src/server/sources/extraction-service.ts` | Extraction from Foundation-owned `source_files` bytes. |
 | `src/server/workflows/state-machine.ts` | Stage transitions, feedback revision, rollback, supersession. |
@@ -50,6 +56,9 @@
 | `app/projects/[projectId]/{intake,sources,liaison,outline,writing}/page.tsx` | Five workflow-stage pages using server-loaded Foundation/Plan 02 view models. |
 | `components/workflows/` | Client-safe cards/tables/editors with no AI, R2, or SQL access. |
 | `app/api/projects/[projectId]/**/route.ts` | Thin authenticated routes. |
+| `app/api/settings/skill-sync/{stage,validate,diff,activate,rollback}/route.ts` | Owner-authenticated verified-sync intake, validation, diff, activation, and rollback-candidate routes. |
+| `app/settings/skill-sync/page.tsx` | Server-loaded Settings Skill Sync page. |
+| `components/settings/skill-sync-panel.tsx` | Client-safe bundle status, diff, activation, rollback, and upgrade controls. |
 | `tests/**/*.test.ts` | Unit and Worker integration tests. |
 
 All listed paths are relative to `outputs/beiming-ai-workbench-20260827`.
@@ -210,7 +219,7 @@ cd outputs/beiming-ai-workbench-20260827 && git add config/beiming-rule-dependen
 - Create: `src/server/workflows/workflow-run-repository.ts`
 - Create: `tests/db/workflows-ai.test.ts`
 
-**Interfaces:** Consumes `getRuntimeBindings(): RuntimeBindings` and Foundation `projects` and `artifacts`. `db/schema.ts` and `db/migrations/0001_workflows_ai.sql` define the same tables/columns. Produces `createOrReuseWorkflowRun(bindings: RuntimeBindings, input: NewWorkflowRun): Promise<WorkflowRunRow>` and `updateWorkflowRunStatus(bindings: RuntimeBindings, runId: string, status: WorkflowStatus, patch: RunPatch): Promise<WorkflowRunRow>`.
+**Interfaces:** Consumes `getRuntimeBindings(): RuntimeBindings` and Foundation `projects` and `artifacts`. `db/schema.ts` and `db/migrations/0001_workflows_ai.sql` define the same workflow tables/columns. Task 12 later extends `db/schema.ts` through a new `0002_rule_bundle_sync.sql`; it never edits this applied migration. Plan 04 consumes those tables and must not recreate any of them. Produces `createOrReuseWorkflowRun(bindings: RuntimeBindings, input: NewWorkflowRun): Promise<WorkflowRunRow>` and `updateWorkflowRunStatus(bindings: RuntimeBindings, runId: string, status: WorkflowStatus, patch: RunPatch): Promise<WorkflowRunRow>`.
 
 - [ ] **Step 1: Write the failing unified-run test**
 
@@ -235,7 +244,7 @@ Expected: FAIL because the migration and `createOrReuseWorkflowRun` are missing.
 
 - [ ] **Step 3: Add only owned extension tables and repository**
 
-Do not recreate Foundation projects, artifacts, authentication, or R2 metadata. Create exactly one `workflow_runs` table plus `project_revisions`, `frozen_fields`, `source_conflicts`, `evidence_items`, `chapters`, `liaison_records`, and `audit_events`, with foreign keys to Foundation IDs. `workflow_runs` stores project, task type, status, model/response ID, idempotency key, source-file/input/output artifact IDs, rule-package SHA, feedback revision, error, `attempt_no`, `retry_count`, `stream_cursor`, `remote_store`, `imported_at`, `remote_delete_status`, `remote_deleted_at`, and timestamps.
+Do not recreate Foundation projects, artifacts, authentication, or R2 metadata. Create `workflow_runs`, `project_revisions`, `frozen_fields`, `source_conflicts`, `evidence_items`, `chapters`, `liaison_records`, and `audit_events`, with foreign keys to Foundation IDs. Task 12 adds its four Rule Bundle tables through a new numbered migration; Plan 04 only writes verified device-job fields through the Task 12 repository. `workflow_runs` stores project, task type, status, model/response ID, idempotency key, source-file/input/output artifact IDs, rule-package SHA, feedback revision, error, `attempt_no`, `retry_count`, `stream_cursor`, `remote_store`, `imported_at`, `remote_delete_status`, `remote_deleted_at`, and timestamps.
 
 ```sql
 CREATE TABLE project_revisions (
@@ -265,7 +274,7 @@ CREATE TABLE liaison_records (
 
 Run: `cd outputs/beiming-ai-workbench-20260827 && npm run db:migrate:test && npm run test:run -- tests/db/workflows-ai.test.ts && npm run db:query-plan-check && npm run check && npm run typecheck`
 
-Expected: PASS; declared revision/run indexes are used, `db/schema.ts` matches migration columns, and exactly one `workflow_runs` table exists. A repeated idempotency key returns the succeeded row, returns the active row, or increments `attempt_no`/`retry_count` on the original retryable-failed row; it never creates a second active run.
+Expected: PASS; declared revision/run indexes are used, `db/schema.ts` matches migration columns, and exactly one `workflow_runs` table exists. A repeated idempotency key returns the succeeded row, returns the active row, or increments `attempt_no`/`retry_count` on the original retryable-failed row; it never creates a second active run. Task 12's separate migration assertions remain pending until its Rule Bundle migration is added.
 
 - [ ] **Step 5: Commit**
 
@@ -698,7 +707,200 @@ Expected: PASS; tests prove the blocked action, one next step, normal/urgent sta
 cd outputs/beiming-ai-workbench-20260827 && git add app/projects/[projectId]/intake/page.tsx app/projects/[projectId]/sources/page.tsx app/projects/[projectId]/liaison/page.tsx app/projects/[projectId]/outline/page.tsx app/projects/[projectId]/writing/page.tsx components/workflows tests/components/workflows-pages.test.tsx && git commit -m "feat: add beiming workflow pages"
 ```
 
-### Task 12: Compose thin workflow routes and verify the Worker build
+### Task 12: Synchronize, verify, activate, and pin versioned Skill Rule Bundles
+
+**Files:**
+- Modify: `db/schema.ts`
+- Create: `db/migrations/0002_rule_bundle_sync.sql`
+- Modify: `lib/server/project-repository.ts`
+- Modify: `app/api/projects/route.ts`
+- Create: `src/shared/rule-bundle.ts`
+- Create: `src/server/rules/rule-bundle-repository.ts`
+- Create: `src/server/rules/rule-bundle-service.ts`
+- Create: `app/api/settings/skill-sync/route.ts`
+- Create: `app/api/settings/skill-sync/stage/route.ts`
+- Create: `app/api/settings/skill-sync/validate/route.ts`
+- Create: `app/api/settings/skill-sync/diff/route.ts`
+- Create: `app/api/settings/skill-sync/activate/route.ts`
+- Create: `app/api/settings/skill-sync/rollback/route.ts`
+- Create: `app/settings/skill-sync/page.tsx`
+- Create: `components/settings/skill-sync-panel.tsx`
+- Create: `tests/rules/rule-bundle-service.test.ts`
+- Create: `tests/db/rule-bundle-schema.test.ts`
+- Create: `tests/api/skill-sync-routes.test.ts`
+- Create: `tests/components/skill-sync-panel.test.tsx`
+
+**Interfaces:** Consumes Task 2 `RulePackage`/compiler dependency allowlist, Task 3 `audit_events`, Task 5 `recordFeedback`, Plan 04's server-trusted paired-device local-job completion, and Foundation `putArtifact(input: PutArtifactInput): Promise<ArtifactRecord>`, `readArtifactBytesForOwner`, `getRuntimeBindings`, `requireWorkspaceUser`, and `assertProjectOwner`. Foundation already includes `"rule_bundle"`, `"rule_sync_request"`, and `"rule_sync_report"` in `ArtifactKind`; Plan 02 does not modify that union or add a bucket, object-key algorithm, upload helper, or direct `FILES.put` call. Plan 02 owns all four tables below in `db/schema.ts` plus new migration `0002_rule_bundle_sync.sql`; Plan 04 must not declare, migrate, or recreate them. Produces the following exact boundary:
+
+```ts
+export type RuleBundleStatus = "staged" | "validating" | "active" | "rejected" | "retired";
+export type RuleSyncRunStatus = "requested" | "uploaded" | "staged" | "validated" | "rejected";
+export type ProjectRuleBindingMode = "initial_active_pin" | "legacy_pin" | "explicit_pin";
+export interface RuleBundleManifest {
+  bundle_id: string; version: string; compiled_at: string; compiler_version: string;
+  rule_api_version: string; min_site_schema_version: string; min_companion_version: string;
+  payload_sha256: string; gate_registry_sha256: string; validator_manifest_sha256: string;
+  files: Array<{ source_path: string; type: string; branches: string[]; sha256: string }>;
+  validators: Record<string, { source_path: string; sha256: string; version: string }>;
+}
+export interface RuleBundleDiff { added: string[]; removed: string[]; changed: Array<{ sourcePath: string; fromSha256: string; toSha256: string }>; compatibilityChanged: boolean; }
+export interface VerifiedRuleSyncRun { id: string; ownerUserId: string; deviceId: string; localJobId: string; signatureVerified: true; stagedArtifacts: { manifest: { id: string; sha256: string }; payload: { id: string; sha256: string }; signature: { id: string; sha256: string } }; }
+export async function getOrCreateRuleCatalogProjectForOwner(input: { bindings: RuntimeBindings; ownerUserId: string; now: Date }): Promise<ProjectRow>;
+export async function getActiveRuleBundleForOwner(input: { bindings: RuntimeBindings; ownerUserId: string }): Promise<{ bundleId: string; manifestSha256: string; manifest: RuleBundleManifest } | null>;
+export function buildRuleBundleManifest(input: { rulePackage: RulePackage; bundleId: string; version: string; compiledAt: string; compilerVersion: string; ruleApiVersion: string; minSiteSchemaVersion: string; minCompanionVersion: string; payloadSha256: string }): RuleBundleManifest;
+export async function createRuleSyncRun(input: { bindings: RuntimeBindings; ownerUserId: string; deviceId: string; activeBundleSnapshot: { bundleId: string | null; manifestSha256: string | null }; now: Date }): Promise<{ syncRunId: string; status: "requested" }>;
+export async function attachRuleSyncLocalJob(input: { bindings: RuntimeBindings; ownerUserId: string; syncRunId: string; localJobId: string; now: Date }): Promise<void>;
+export async function uploadRuleSyncArtifact(input: { bindings: RuntimeBindings; catalogProjectId: string; ownerUserId: string; kind: "payload" | "manifest" | "signature"; bytes: ArrayBuffer; now: Date }): Promise<ArtifactRecord>;
+export async function recordVerifiedRuleSyncUpload(input: { bindings: RuntimeBindings; ownerUserId: string; syncRunId: string; deviceId: string; localJobId: string; artifacts: VerifiedRuleSyncRun["stagedArtifacts"]; now: Date }): Promise<VerifiedRuleSyncRun>;
+export async function stageVerifiedRuleBundle(input: { bindings: RuntimeBindings; user: AuthenticatedUser; syncRunId: string; now: Date }): Promise<{ bundleId: string; syncRunId: string; status: "staged" }>;
+export async function validateRuleBundle(input: { bindings: RuntimeBindings; user: AuthenticatedUser; bundleId: string; now: Date }): Promise<{ bundleId: string; status: "staged" | "rejected"; diff: RuleBundleDiff }>;
+export async function activateRuleBundle(input: { bindings: RuntimeBindings; user: AuthenticatedUser; bundleId: string; rollbackCandidateId?: string; now: Date }): Promise<{ bundleId: string; status: "active" }>;
+export async function createRuleRollbackCandidate(input: { bindings: RuntimeBindings; user: AuthenticatedUser; targetBundleId: string; now: Date }): Promise<{ candidateId: string; status: "pending" }>;
+export async function upgradeProjectRuleBinding(input: { bindings: RuntimeBindings; user: AuthenticatedUser; projectId: string; targetBundleId: string; confirmContentDraft: boolean; now: Date }, options?: { extraInvalidationStatements?: D1PreparedStatement[] }): Promise<{ projectId: string; bundleId: string; feedbackRevision: number }>;
+```
+
+- [ ] **Step 1: Write the failing lifecycle, schema, API, and Settings tests**
+
+`tests/rules/rule-bundle-service.test.ts`:
+
+```ts
+it("accepts only a server-trusted paired-device run and rejects a tampered staged payload", async () => {
+  await expect(stageVerifiedRuleBundle({ bindings, user, syncRunId: unverifiedRun.id, now })).rejects.toThrow("RULE_SYNC_RUN_NOT_VERIFIED");
+  const staged = await stageVerifiedRuleBundle({ bindings, user, syncRunId: verifiedRun.id, now });
+  expect(await syncRun(staged.syncRunId)).toMatchObject({ deviceId: pairedDevice.id, localJobId: completedJob.id, signatureVerified: 1 });
+  await overwriteArtifactBytes(verifiedRun.payloadArtifactId, tamperedBytes);
+  await expect(validateRuleBundle({ bindings, user, bundleId: staged.bundleId, now })).resolves.toMatchObject({ status: "rejected" });
+  expect(await activeBundle(bindings, user.id)).toBeNull();
+});
+
+it("recomputes compiler allowlist, manifest/file SHA, and compatibility before explicit activation", async () => {
+  const staged = await stageVerifiedRuleBundle({ bindings, user, syncRunId: incompatibleVerifiedRun.id, now });
+  await expect(validateRuleBundle({ bindings, user, bundleId: staged.bundleId, now })).resolves.toMatchObject({ status: "rejected" });
+  await expect(activateRuleBundle({ bindings, user, bundleId: staged.bundleId, now })).rejects.toThrow("RULE_BUNDLE_NOT_VALIDATED");
+});
+
+it("creates a rollback candidate before a separate owner activation without rewriting project pins", async () => {
+  const result = await activateRuleBundle({ bindings, user, bundleId: validatedBundle.id, now });
+  expect(result.status).toBe("active");
+  expect(await binding(existingProject.id)).toMatchObject({ mode: "legacy_pin", bundleId: oldBundle.id });
+  const candidate = await createRuleRollbackCandidate({ bindings, user, targetBundleId: oldBundle.id, now });
+  expect(await activeBundle(bindings, user.id)).toMatchObject({ id: validatedBundle.id });
+  await activateRuleBundle({ bindings, user, bundleId: oldBundle.id, rollbackCandidateId: candidate.candidateId, now });
+  expect(await binding(existingProject.id)).toMatchObject({ mode: "legacy_pin", bundleId: oldBundle.id });
+  expect(await auditCodes(existingProject.ownerUserId)).toEqual(expect.arrayContaining(["RULE_BUNDLE_ACTIVATED", "RULE_BUNDLE_ROLLBACK_CANDIDATE_CREATED", "RULE_BUNDLE_ACTIVATED_FROM_ROLLBACK_CANDIDATE"]));
+});
+
+it("binds a new project to the active bundle, invalidates a confirmed draft upgrade, and never auto-upgrades layout or final", async () => {
+  const project = await createProjectThroughRoute(user, "新项目");
+  expect(await binding(project.id)).toMatchObject({ mode: "initial_active_pin", bundleId: activeBundle.id });
+  await expect(upgradeProjectRuleBinding({ bindings, user, projectId: draftProject.id, targetBundleId: candidate.id, confirmContentDraft: false, now })).rejects.toThrow("CONTENT_DRAFT_RULE_UPGRADE_CONFIRMATION_REQUIRED");
+  await expect(upgradeProjectRuleBinding({ bindings, user, projectId: draftProject.id, targetBundleId: candidate.id, confirmContentDraft: true, now })).rejects.toThrow("RULE_BUNDLE_GATE_INVALIDATION_PROVIDER_REQUIRED");
+  await expect(upgradeProjectRuleBinding({ bindings, user, projectId: triagedProject.id, targetBundleId: candidate.id, confirmContentDraft: false, now })).resolves.toMatchObject({ bundleId: candidate.id });
+  await expect(upgradeProjectRuleBinding({ bindings, user, projectId: layoutProject.id, targetBundleId: candidate.id, confirmContentDraft: true, now })).rejects.toThrow("RULE_BUNDLE_UPGRADE_REQUIRES_NEW_REVISION");
+  await expect(upgradeProjectRuleBinding({ bindings, user, projectId: finalProject.id, targetBundleId: candidate.id, confirmContentDraft: true, now })).rejects.toThrow("RULE_BUNDLE_UPGRADE_REQUIRES_NEW_REVISION");
+});
+```
+
+`tests/db/rule-bundle-schema.test.ts` must first apply `0000`, `0001`, then `0002_rule_bundle_sync.sql`, and assert that only this new Plan 02 migration plus Drizzle define `rule_bundles`, `rule_sync_runs`, `project_rule_bindings`, and `rule_rollback_candidates`; `rule_sync_runs` includes `device_id`, nullable-then-attached `local_job_id`, `signature_verified`, `staged_artifact_ids_json`, and `staged_artifact_sha256_json`; `rule_bundles.status` permits only `staged`, `validating`, `active`, `rejected`, and `retired`; and indexes exist for verified device-job lookup, active-owner lookup, sync history, binding lookup, and pending candidates. `tests/api/skill-sync-routes.test.ts` must prove ordinary client JSON cannot submit `signature_verified`, only a verified owner-visible sync run can be staged, and rollback creates a candidate without changing the active bundle. `tests/components/skill-sync-panel.test.tsx` must prove the page renders verified device/job evidence, the five lifecycle labels, exact SHA/version/compatibility values, a file diff, a rollback candidate awaiting activation, and no auto-upgrade control for `layout_candidate` or `final_delivery`.
+
+- [ ] **Step 2: Run the focused tests to verify they fail**
+
+Run: `cd outputs/beiming-ai-workbench-20260827 && npm run test:run -- tests/rules/rule-bundle-service.test.ts tests/db/rule-bundle-schema.test.ts tests/api/skill-sync-routes.test.ts tests/components/skill-sync-panel.test.tsx`
+
+Expected: FAIL because the Rule Bundle schema, verified-sync service, routes, and Settings page do not exist.
+
+- [ ] **Step 3: Add the one Plan 02 schema extension and strict domain contracts**
+
+Plan 02 exclusively adds the following four tables to Drizzle `db/schema.ts` and new append-only migration `db/migrations/0002_rule_bundle_sync.sql`. Foundation already owns the required rule artifact kinds and lifecycle statuses. Plan 04 must consume this schema and must not create another Rule Bundle migration, redeclare these tables, or own their migrations. Do not edit `0001_workflows_ai.sql`, and do not create another artifact table, R2 binding, or direct bucket client:
+
+```sql
+CREATE TABLE rule_sync_runs (
+  id TEXT PRIMARY KEY, bundle_id TEXT REFERENCES rule_bundles(id), owner_user_id TEXT NOT NULL,
+  device_id TEXT NOT NULL, local_job_id TEXT, signature_verified INTEGER NOT NULL DEFAULT 0,
+  staged_artifact_ids_json TEXT NOT NULL, staged_artifact_sha256_json TEXT NOT NULL,
+  action TEXT NOT NULL, status TEXT NOT NULL, result_json TEXT NOT NULL,
+  created_at TEXT NOT NULL, completed_at TEXT, UNIQUE(owner_user_id, device_id, local_job_id)
+);
+CREATE INDEX idx_rule_sync_runs_verified_job ON rule_sync_runs(owner_user_id, signature_verified, device_id, local_job_id);
+CREATE INDEX idx_rule_sync_runs_bundle_created ON rule_sync_runs(bundle_id, created_at DESC);
+CREATE TABLE rule_bundles (
+  id TEXT PRIMARY KEY, catalog_project_id TEXT NOT NULL REFERENCES projects(id), owner_user_id TEXT NOT NULL,
+  sync_run_id TEXT NOT NULL REFERENCES rule_sync_runs(id), version TEXT NOT NULL,
+  payload_artifact_id TEXT NOT NULL REFERENCES artifacts(id), manifest_artifact_id TEXT NOT NULL REFERENCES artifacts(id),
+  manifest_json TEXT NOT NULL, manifest_sha256 TEXT NOT NULL, payload_sha256 TEXT NOT NULL,
+  rule_api_version TEXT NOT NULL, min_site_schema_version TEXT NOT NULL, min_companion_version TEXT NOT NULL,
+  compiler_version TEXT NOT NULL, gate_registry_sha256 TEXT NOT NULL, validator_manifest_sha256 TEXT NOT NULL,
+  status TEXT NOT NULL, validation_error_json TEXT, validated_at TEXT, activated_at TEXT, retired_at TEXT,
+  created_at TEXT NOT NULL, UNIQUE(owner_user_id, version), UNIQUE(sync_run_id), UNIQUE(payload_artifact_id), UNIQUE(manifest_artifact_id), UNIQUE(manifest_sha256)
+);
+CREATE INDEX idx_rule_bundles_owner_status ON rule_bundles(owner_user_id, status, activated_at DESC);
+CREATE UNIQUE INDEX uq_rule_bundles_one_active_per_owner ON rule_bundles(owner_user_id) WHERE status = 'active';
+CREATE TABLE project_rule_bindings (
+  project_id TEXT PRIMARY KEY REFERENCES projects(id), owner_user_id TEXT NOT NULL,
+  bundle_id TEXT NOT NULL REFERENCES rule_bundles(id), mode TEXT NOT NULL, bound_feedback_revision INTEGER NOT NULL,
+  previous_bundle_id TEXT REFERENCES rule_bundles(id), changed_by_user_id TEXT NOT NULL, change_reason TEXT NOT NULL,
+  created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+);
+CREATE INDEX idx_project_rule_bindings_owner_bundle ON project_rule_bindings(owner_user_id, bundle_id);
+CREATE TABLE rule_rollback_candidates (
+  id TEXT PRIMARY KEY, owner_user_id TEXT NOT NULL, active_bundle_id TEXT NOT NULL REFERENCES rule_bundles(id),
+  target_bundle_id TEXT NOT NULL REFERENCES rule_bundles(id), status TEXT NOT NULL,
+  created_by_user_id TEXT NOT NULL, created_at TEXT NOT NULL, activated_at TEXT,
+  UNIQUE(owner_user_id, active_bundle_id, target_bundle_id, status)
+);
+CREATE INDEX idx_rule_rollback_candidates_owner_pending ON rule_rollback_candidates(owner_user_id, status, created_at DESC);
+```
+
+`RuleBundleStatus` applies only to `rule_bundles`; `rule_sync_runs.status` uses `RuleSyncRunStatus`. Every `rule_sync_runs.action` is fixed as `leased_upload`: its unique `(owner_user_id, device_id, local_job_id)` row is the durable paired-device upload record, not a generic lifecycle-event table. The Plan 04 leased-upload completion writes `device_id`, `local_job_id`, `signature_verified=1`, and two exact JSON objects—`{ "manifest": artifactId, "payload": artifactId, "signature": artifactId }` and the parallel SHA-256 object—into this Plan 02 table only after its HMAC is verified; ordinary browser/client input has no column or route field capable of setting `signature_verified`. Plan 02 updates this same row's `bundle_id`, status, and structured `result_json` as it stages or validates; every user-visible action is instead recorded in Task 3 `audit_events`. `project_rule_bindings.mode` is exactly `initial_active_pin`, `legacy_pin`, or `explicit_pin`; every mode is an immutable snapshot, never a dynamic “follow latest” pointer. The service creates one deterministic, owner-scoped internal rule-catalog project only when none exists; its sole purpose is to supply Foundation's required `projectId` for the rule artifacts and it never receives client source files, workflow work, or delivery state. Existing projects receive a one-time `legacy_pin` binding to the currently active bundle at activation time; no existing project record is silently repointed later.
+
+Define `RuleBundleManifest` in `src/shared/rule-bundle.ts`, reject unknown top-level fields with Zod `.strict()`, and do not include a signature or signer field. `stageVerifiedRuleBundle` loads the server-trusted run by ID and owner, requires `signature_verified=1`, a paired `device_id`, a nonempty `local_job_id`, and exactly the uploaded manifest/payload/signature artifact IDs and expected SHA values. It rereads all three through `readArtifactBytesForOwner`, preserves the signature artifact for audit, parses the manifest, recomputes payload SHA, manifest SHA, and every declared file SHA, validates every source path against Task 2's explicit compiler dependency allowlist, and requires declared gate-registry/validator-manifest SHA to match the compiled package. HMAC validity itself is the trusted Plan 04 completion fact and is not recomputed without the device token. Compare semantic versions so `rule_api_version` equals `RULE_API_VERSION`, `min_site_schema_version <= SITE_SCHEMA_VERSION`, and `min_companion_version <= COMPANION_VERSION`; absent, malformed, or too-new compatibility fields reject the bundle.
+
+`buildRuleBundleManifest` is the single serializer between Task 2's internal camelCase `RulePackage` and the canonical snake_case `RuleBundleManifest`. It sorts files and validator IDs, converts `sourcePath → source_path`, writes all compatibility/version fields, rejects a package without compiled gate/validator manifests, and produces canonical UTF-8 JSON for SHA/HMAC. Plan 04 must call this function; it must not independently reshape compiler output.
+
+- [ ] **Step 4: Implement the service, lifecycle routes, project binding, and Settings page**
+
+Plan 04's paired-device local job is the only producer of the staged artifacts. After its leased upload/HMAC completion, it calls `recordVerifiedRuleSyncUpload` to update the Task 12-owned `rule_sync_runs` row with `action='leased_upload'`, `status='uploaded'`, `device_id`, `local_job_id`, `signature_verified=1`, and exact `{ manifest, payload, signature }` artifact-ID/SHA JSON objects containing server-recomputed values. Plan 04 does not create a bundle, validate manifest content, activate, roll back, or define/migrate any Rule Bundle table.
+
+`stageVerifiedRuleBundle` first reads that run with an owner-scoped query and refuses it unless `signature_verified=1`. The Settings stage route accepts only `{ syncRunId }`; ordinary clients cannot submit payload bytes, artifact IDs, device IDs, job IDs, HMACs, or `signature_verified`. It resolves the owner-scoped catalog project and uses the two pre-existing Foundation artifacts named by the verified run. Plan 04 uploads them through Foundation with this fixed helper before HMAC completion:
+
+```ts
+async function uploadRuleSyncArtifact(input: {
+  bindings: RuntimeBindings; catalogProjectId: string; ownerUserId: string;
+  kind: "payload" | "manifest" | "signature";
+  bytes: ArrayBuffer; now: Date;
+}): Promise<ArtifactRecord> {
+  return putArtifact({
+    bindings: input.bindings, projectId: input.catalogProjectId, userId: input.ownerUserId,
+    artifactId: crypto.randomUUID(), kind: input.kind === "signature" ? "rule_sync_report" : "rule_bundle", visibility: "internal", status: "staged",
+    contentType: input.kind === "payload" ? "application/vnd.beiming.rule-bundle+zip" : input.kind === "manifest" ? "application/vnd.beiming.rule-bundle-manifest+json" : "application/vnd.beiming.rule-bundle-signature+json", bytes: input.bytes, feedbackRevision: 0,
+    parentArtifactId: null, createdAt: input.now.toISOString(),
+  });
+}
+```
+
+Plan 04 calls this helper for payload ZIP, UTF-8 manifest, and HMAC signature JSON; their artifact ID/SHA values form the `{ manifest, payload, signature }` entries in the verified run. This is the Plan 04 upload contract that uses Foundation `putArtifact`; `stageVerifiedRuleBundle` must never call `putArtifact` or `bindings.FILES.put` again. It atomically creates the `rule_bundles` row as `staged`, connects it to the verified sync run, updates that same run to `status='staged'` with the bundle ID/result, and writes `audit_events(code='RULE_BUNDLE_STAGED')`.
+
+`validateRuleBundle` transitions only `staged → validating → staged | rejected`, rereads the two staged artifacts through `readArtifactBytesForOwner`, recomputes payload/manifest/file SHA, validates the Task 2 compiler dependency allowlist, gate registry, validator manifest, and all three compatibility fields, then persists an exact changed/added/removed `RuleBundleDiff`. A validation-success row records `result_json.validation='passed'`; `activateRuleBundle` requires that row as well as `status='staged'`. Failed validation records a structured error, changes only that bundle to `rejected`, and never changes the active bundle.
+
+`activateRuleBundle` requires the authenticated owner. It activates a successfully validated `staged` bundle normally, or a `retired` target only when a pending `rule_rollback_candidates` row for the same active/target owner pair is supplied in `rollbackCandidateId`; it changes the chosen bundle to `active`, retires the prior active bundle in one D1 batch, updates the candidate to `activated` when present, writes the matching activation audit code, and leaves all existing pin bindings untouched. `createRuleRollbackCandidate` requires the authenticated owner and retired target ID, inserts `status='pending'`, and writes `RULE_BUNDLE_ROLLBACK_CANDIDATE_CREATED`; it never changes the active bundle. `diff` is read-only, returns `RuleBundleDiff`, and writes `RULE_BUNDLE_DIFF_VIEWED` to `audit_events`.
+
+Modify `app/api/projects/route.ts` so successful project creation atomically resolves the latest active bundle once, adds a `project_rule_bindings` row with `mode='initial_active_pin'`, updates `projects.current_ruleset_version`, and records `RULE_BUNDLE_BOUND_NEW_PROJECT`; “latest” is only the creation-time lookup and never a dynamic rule pointer. Return `409 RULE_BUNDLE_ACTIVE_REQUIRED` when no active bundle exists. Existing bindings default to `legacy_pin`. `upgradeProjectRuleBinding` directly permits owner-requested `triaged` or `sources_in_progress` changes after recording an `explicit_pin` binding/audit event. For `content_draft`, it requires `confirmContentDraft === true` **and** a nonempty server-supplied `options.extraInvalidationStatements`; without Plan 03's provider it rejects `RULE_BUNDLE_GATE_INVALIDATION_PROVIDER_REQUIRED`. With the provider, it prepares the binding/current-ruleset update and passes that statement plus Plan 03 gate-STALE statements into Task 5 `recordFeedback(..., { extraInvalidationStatements })`, so feedback revision, artifact supersession, gate invalidation, and new pin commit in one D1 batch. Browser JSON can never provide SQL statements. For `layout_candidate` or `final_delivery`, reject `RULE_BUNDLE_UPGRADE_REQUIRES_NEW_REVISION`; neither activation nor rollback automatically changes them.
+
+Each `app/api/settings/skill-sync/**/route.ts` reads `requireWorkspaceUser(request.headers)`, obtains `getRuntimeBindings()`, parses only the declared request body, calls the matching service, and returns `problemResponse(error)`. `stage` accepts `{ syncRunId }`; `validate` and `diff` accept `{ bundleId }`; `activate` accepts `{ bundleId, rollbackCandidateId? }`; `rollback` accepts `{ targetBundleId }` and only creates a candidate. The Settings page server-loads only owner-visible device/job verification evidence, bundle metadata, candidates, and binding candidates; `SkillSyncPanel` renders status, SHA, compatibility floor, manifest file diff, a pending rollback candidate, and a typed separate activation button. It explains that Rule-only content can hot-sync with no Site redeploy, while Site TypeScript/API/schema changes still require deployment.
+
+- [ ] **Step 5: Run focused verification**
+
+Run: `cd outputs/beiming-ai-workbench-20260827 && npm run db:migrate:test && npm run db:query-plan-check && npm run test:run -- tests/rules/rule-bundle-service.test.ts tests/db/rule-bundle-schema.test.ts tests/api/skill-sync-routes.test.ts tests/components/skill-sync-panel.test.tsx && npm run check && npm run typecheck`
+
+Expected: PASS; the staged artifacts originate only from a HMAC-verified paired-device local job and preserve its device/job ID plus server-trusted SHA evidence, ordinary clients cannot set `signature_verified`, Plan 02 reruns payload/manifest/file SHA plus compiler allowlist/compatibility checks, bad values become `rejected`, the rollback route only creates a pending candidate, a second explicit owner activation changes the default active bundle, new projects bind its creation-time version, existing projects stay pinned, `triaged/sources_in_progress` upgrades work, `content_draft` refuses to upgrade until Plan 03 supplies same-batch gate invalidation, and layout/final projects do not auto-upgrade.
+
+- [ ] **Step 6: Commit the Rule Bundle sync slice**
+
+```bash
+cd outputs/beiming-ai-workbench-20260827 && git add db/schema.ts db/migrations/0002_rule_bundle_sync.sql lib/server/project-repository.ts app/api/projects/route.ts src/shared/rule-bundle.ts src/server/rules/rule-bundle-repository.ts src/server/rules/rule-bundle-service.ts app/api/settings/skill-sync app/settings/skill-sync/page.tsx components/settings/skill-sync-panel.tsx tests/rules/rule-bundle-service.test.ts tests/db/rule-bundle-schema.test.ts tests/api/skill-sync-routes.test.ts tests/components/skill-sync-panel.test.tsx && git commit -m "feat: sync versioned skill rule bundles"
+```
+
+### Task 13: Compose thin workflow routes and verify the Worker build
 
 **Files:**
 - Create: `app/api/projects/[projectId]/workflow/route.ts`
@@ -755,13 +957,14 @@ cd outputs/beiming-ai-workbench-20260827 && git add app/api/projects/[projectId]
 ### 1. Spec coverage within Plan 02 ownership
 
 - Explicit 10-Skill dependency compilation, verified workbench root, relative source paths, SHA/version/branch selection, future `gate_registry` shape, and fail-closed behavior: Task 2.
-- Drizzle/migration-synchronous workflow runs, idempotent attempt/retry/background fields, plus precisely owned revisions, frozen fields, conflicts, evidence, chapters, liaison records, and audit events: Task 3.
+- Drizzle/migration-synchronous workflow runs, idempotent attempt/retry/background fields, plus precisely owned revisions, frozen fields, conflicts, evidence, chapters, liaison records, and audit events: Task 3. Rule Bundle tables are added only by Task 12's new `0002_rule_bundle_sync.sql`.
 - Foundation `source_files` byte extraction, untrusted boundary, source-file provenance, parse failure, and conflicts: Task 4.
 - `ProjectRow.currentStage` progression, feedback revision, batch supersession/rollback, audit, and Plan 03 same-batch invalidation hook: Task 5.
 - Responses foreground/structured output, `web_search`, background lifecycle, import/delete: Tasks 6–7.
 - All 10 Skill routes, triage/source/liaison/outline, and three drafting branches with clean copy: Tasks 8–10.
 - Five user-facing workflow pages with a single next step, liaison mode state, evidence/conflicts, outline budgets, and clean-copy isolation: Task 11.
-- Authenticated composition and Worker build: Task 12.
+- Paired-device HMAC-verified local-job intake, server-trusted `signature_verified` evidence, canonical manifest/payload/file SHA plus compiler allowlist and compatibility checks, staged/validating/active/rejected/retired lifecycle, Foundation-only staged payload, rollback-candidate then separate owner activation, audit, Settings Skill Sync, new-project latest binding, existing pin, and draft upgrade invalidation: Task 12.
+- Authenticated composition and Worker build: Task 13.
 
 Gate projections, finance/content gates, WPS/Mac operations, independent reviews, and release signing are intentionally absent: Plans 03/04 own them.
 
@@ -771,7 +974,7 @@ Searched for placeholder markers and vague implementation phrases; no executable
 
 ### 3. Type consistency
 
-Every route consumes `AuthenticatedUser` synchronously through `requireWorkspaceUser(request.headers)` and uses the exact `assertProjectOwner(bindings.DB, projectId, user.id)` signature. Source extraction accepts `sourceFileId` and calls `readSourceFileBytesForOwner({ db, bucket, projectId, fileId, userId })`; derived bytes use `PutArtifactInput`. No `WorkspaceUser`, source-file-as-artifact path, second auth/database/R2 layer, direct R2 write, or second run table appears. All later tasks consume Task 1 domain types.
+Every route consumes `AuthenticatedUser` synchronously through `requireWorkspaceUser(request.headers)` and uses the exact `assertProjectOwner(bindings.DB, projectId, user.id)` signature. Source extraction accepts `sourceFileId` and calls `readSourceFileBytesForOwner({ db, bucket, projectId, fileId, userId })`; derived bytes and Rule Bundle payloads use Foundation `PutArtifactInput`. `rule_bundles`, `rule_sync_runs`, `project_rule_bindings`, and `rule_rollback_candidates` are Plan 02 tables in `0002_rule_bundle_sync.sql` plus the single Drizzle schema; Plan 04 writes only a HMAC-complete local-job record through the Plan 02 repository and never redeclares that schema. No `WorkspaceUser`, source-file-as-artifact path, second auth/database/R2 layer, direct R2 write, or second run table appears. All later tasks consume Task 1 domain types.
 
 ### 4. Diff and scope check
 

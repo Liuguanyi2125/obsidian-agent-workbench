@@ -15,21 +15,23 @@
 | Order | Plan | Tasks | Produces | Must not start before |
 | --- | --- | ---: | --- | --- |
 | 1 | `2026-08-27-beiming-ai-workbench-01-foundation-preview.md` | 6 | Nested Site repo, Apple shell, first meaningful preview, owner-scoped D1/R2, artifact APIs, social card | Approved spec |
-| 2 | `2026-08-27-beiming-ai-workbench-02-workflows-ai.md` | 12 | Rule package, shared `workflow_runs`, state/revision/evidence services, Responses/background/web search, ten-Skill routing, five workflow pages, dual drafts | Plan 01 complete |
+| 2 | `2026-08-27-beiming-ai-workbench-02-workflows-ai.md` | 13 | Rule compiler/package, shared `workflow_runs`, state/revision/evidence services, Responses/background/web search, ten-Skill routing, five workflow pages, dual drafts, versioned Rule Bundle catalog/project pins/activation/rollback UI | Plan 01 complete |
 | 3 | `2026-08-27-beiming-ai-workbench-03-finance-gates.md` | 15 | Deterministic finance, XLSX inspection, versioned gate registry, immutable gate history, review lanes, content/release predicates, finance/delivery UI | Plan 02 complete |
-| 4 | `2026-08-27-beiming-ai-workbench-04-wps-deployment.md` | 8 | Device pairing/leases, Mac CLI, editable DOCX/WPS evidence chain, native acceptance, live model connection, private deployment | Plan 03 complete |
+| 4 | `2026-08-27-beiming-ai-workbench-04-wps-deployment.md` | 9 | Device pairing/leases, Mac CLI, editable DOCX/WPS evidence chain, Rule Bundle check/sync/rollback-candidate adapter, native acceptance, live model connection, private deployment | Plan 03 complete |
 
-Total: 41 reviewable TDD tasks.
+Total: 43 reviewable TDD tasks.
 
 ## Cross-Plan Ownership
 
 - Plan 01 exclusively owns runtime binding access, authenticated user parsing, project ownership, project/source/artifact foundation tables, D1/R2 artifact storage, and the stable preview tab.
-- Plan 02 exclusively owns the single shared `workflow_runs` table, rule compilation, revisions/frozen fields/conflicts/evidence/chapters/liaison/audit tables, semantic AI work, routing, and drafting workflows.
+- Plan 02 exclusively owns the single shared `workflow_runs` table, rule compilation, revisions/frozen fields/conflicts/evidence/chapters/liaison/audit tables, semantic AI work, routing, drafting workflows, and the four Rule Bundle catalog/sync/project-binding/rollback-candidate tables plus owner activation UI.
 - Plan 03 exclusively owns finance tables/calculations, gate applications/runs/current projection, review sessions, release records, `assertContentGated`, and `evaluateReleaseEligibility`.
-- Plan 04 exclusively owns local device/pairing/job tables, lease/HMAC protocol, Mac execution, WPS evidence import, live connection readiness, and Sites deployment.
+- Plan 04 exclusively owns local device/pairing/job tables, lease/HMAC protocol, Mac execution, WPS evidence import, the device-side Rule Bundle compiler/upload/HMAC adapter, live connection readiness, and Sites deployment; it never recreates Plan 02 Rule Bundle tables or activation logic.
 - All byte-bearing artifacts use Plan 01 `putArtifact`; no later plan writes directly to R2.
 - All AI and deterministic workflow attempts use Plan 02 `workflow_runs`; no later plan creates another run table.
+- D1 migrations are append-only and ordered: `0000_beiming_foundation`, `0001_workflows_ai`, `0002_rule_bundle_sync`, `0003_finance_gates`, `0004_local_companion`; no task edits an already applied migration.
 - Plan 04 must call Plan 03 `assertContentGated` before creating a formal document job; imported WPS evidence starts an unassessed human review and cannot self-approve.
+- `sync_rules` is the only non-document local job: it targets the owner rule-catalog project, requires paired `rule_sync` capability, uploads through Foundation staged artifacts, and only records a verified Plan 02 sync intake. Stage/validate/activate remain owner actions in Plan 02.
 
 ## Execution Gates
 
@@ -41,6 +43,7 @@ Total: 41 reviewable TDD tasks.
 6. Do not bypass macOS Automation/TCC if WPS control is denied. Ask the user to approve the normal WPS permission and rerun preflight.
 7. `release_eligible=true` never changes the project stage by itself. Only the authenticated owner's explicit release request may create `final_delivery`.
 8. The final Site remains owner-only. Any change to shared/public access requires a separate approval that names the resolved access level.
+9. A Rule Bundle upload or HMAC verification never auto-activates it. The signed-in owner must stage/validate/activate it; current `layout_candidate` and `final_delivery` projects remain pinned.
 
 ## Recommended Execution Method
 

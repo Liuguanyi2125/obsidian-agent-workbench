@@ -39,7 +39,7 @@
 | `src/domain/gates/types.ts` | Gate registry/application/run/review/release DTOs and invariants. |
 | `src/domain/gates/registry.ts` | Versioned registry validation and deterministic applicability expansion. |
 | `src/domain/gates/release.ts` | Content-gated and release-eligibility predicates. |
-| `db/migrations/0002_finance_gates.sql` | Plan 03-only finance, gate, review, projection, and release tables/indexes; it extends Foundation `db/schema.ts` and its migration runner rather than creating a second database layer. |
+| `db/migrations/0003_finance_gates.sql` | Plan 03-only finance, gate, review, projection, and release tables/indexes; it follows Plan 02's Rule Bundle migration and extends Foundation `db/schema.ts` rather than creating a second database layer. |
 | `src/server/repositories/finance-repository.ts` | D1 persistence for model snapshots, calculated results, and workbook imports; artifacts use Foundation `putArtifact`. |
 | `src/server/repositories/gate-repository.ts` | Transactional application expansion, append-only runs, current projection, and review sessions. |
 | `src/server/services/finance-service.ts` | Authorization-safe finance command boundary and artifact-visible calculation records through `putArtifact`. |
@@ -122,7 +122,7 @@ git commit -m "feat: define finance and gate domain contracts"
 ### Task 2: Add the immutable D1 persistence model
 
 **Files:**
-- Create: `outputs/beiming-ai-workbench-20260827/db/migrations/0002_finance_gates.sql`
+- Create: `outputs/beiming-ai-workbench-20260827/db/migrations/0003_finance_gates.sql`
 - Modify: `outputs/beiming-ai-workbench-20260827/db/schema.ts`
 - Test: `outputs/beiming-ai-workbench-20260827/tests/integration/db/finance-gates-migration.test.ts`
 
@@ -146,7 +146,7 @@ it('rejects an overwritten gate attempt and retains one current projection', asy
 
 Run: `npm run test:run -- tests/integration/db/finance-gates-migration.test.ts`
 
-Expected: FAIL because migration `0002_finance_gates.sql` is missing.
+Expected: FAIL because migration `0003_finance_gates.sql` is missing.
 
 - [ ] **Step 3: Create tables, constraints, and query-serving indexes**
 
@@ -175,7 +175,7 @@ In this one migration, create only `finance_models`, `finance_inputs`, `finance_
 
 - [ ] **Step 4: Verify migration shape and query plan**
 
-Run: `npm run test:run -- tests/integration/db/finance-gates-migration.test.ts && npm run db:check -- --migration 0002_finance_gates`
+Run: `npm run test:run -- tests/integration/db/finance-gates-migration.test.ts && npm run db:check -- --migration 0003_finance_gates`
 
 Expected: PASS, including `EXPLAIN QUERY PLAN` assertion that current gate lookup uses `gate_current` primary key.
 
@@ -183,7 +183,7 @@ Expected: PASS, including `EXPLAIN QUERY PLAN` assertion that current gate looku
 
 ```bash
 cd outputs/beiming-ai-workbench-20260827
-git add db/migrations/0002_finance_gates.sql db/schema.ts tests/integration/db/finance-gates-migration.test.ts
+git add db/migrations/0003_finance_gates.sql db/schema.ts tests/integration/db/finance-gates-migration.test.ts
 git commit -m "feat: persist finance models and immutable gate history"
 ```
 
@@ -663,11 +663,13 @@ git commit -m "feat: require current gate evidence for release eligibility"
 **Files:**
 - Modify: `outputs/beiming-ai-workbench-20260827/src/server/services/gate-service.ts`
 - Modify: `outputs/beiming-ai-workbench-20260827/src/server/workflows/state-machine.ts`
+- Modify: `outputs/beiming-ai-workbench-20260827/src/server/rules/rule-bundle-service.ts`
+- Modify: `outputs/beiming-ai-workbench-20260827/app/api/settings/skill-sync/route.ts`
 - Test: `outputs/beiming-ai-workbench-20260827/tests/integration/gates/feedback-invalidation.test.ts`
 
 **Interfaces:**
 - Consumes: Plan 02 `recordFeedback(bindings, projectId, user, input, { extraInvalidationStatements })`, `ProjectRow.currentStage`, and the Task 8 run-append SQL builder.
-- Produces: `buildGateInvalidationStatements(input: GateInvalidationInput): D1PreparedStatement[]` for `recordFeedback` to execute in its single D1 batch.
+- Produces: `buildGateInvalidationStatements(input: GateInvalidationInput): D1PreparedStatement[]` for `recordFeedback` to execute in its single D1 batch, plus `upgradeContentDraftRuleBinding(input: RuleBundleUpgradeInput): Promise<RuleBundleUpgradeResult>` that injects those statements into Plan 02 `upgradeProjectRuleBinding`.
 
 - [ ] **Step 1: Write failing feedback invalidation test**
 
@@ -679,6 +681,14 @@ it('creates STALE attempts, supersedes exports and reopens content draft in one 
   expect(await currentResult('p1', 4, 'FINANCE_REPRODUCIBILITY_FIT')).toBe('STALE');
   expect(await artifactStatus('pdf-current')).toBe('superseded');
   expect(await projectStage('p1')).toBe('content_draft');
+});
+
+it('upgrades a content-draft rule pin only with gate invalidation in the same batch', async () => {
+  const result = await upgradeContentDraftRuleBinding({ bindings, user: owner1, projectId: 'p1', targetBundleId: 'bundle-v2', now });
+  expect(result.feedbackRevision).toBe(4);
+  expect(await currentRuleBundleId('p1')).toBe('bundle-v2');
+  expect(await currentResult('p1', 4, 'CLIENT_CLEAN_LEXICAL_PASS')).toBe('STALE');
+  expect(lastD1Batch()).toEqual(expect.arrayContaining([expect.stringContaining('project_rule_bindings'), expect.stringContaining('gate_runs')]));
 });
 ```
 
@@ -701,6 +711,8 @@ export function buildGateInvalidationStatements(input: GateInvalidationInput): D
 
 Pass Plan 03 statements through Plan 02's options object `{ extraInvalidationStatements }`; `recordFeedback` executes revision insertion, artifact supersession, state-machine rollback from `ProjectRow.currentStage`, audit event, and immutable `STALE` gate-run/current-projection statements in one `bindings.DB.batch([...])` call. Carry old run evidence forward only as history; never copy a PASS to the new revision. The invalidation map must mark formula/finance changes, clean-copy changes, DOCX/PDF/page-image changes, and WPS evidence as stale as appropriate. A changed target SHA in the same revision similarly appends a new attempt and leaves old target's run visible.
 
+Implement `upgradeContentDraftRuleBinding` as the only content-draft upgrade route: load the owner/project/current bundle, build Plan 03 gate invalidation statements for `impactScope: "rule_bundle"`, and call Plan 02 `upgradeProjectRuleBinding(input, { extraInvalidationStatements })`. Modify the owner Skill Sync route to use this function when `currentStage === "content_draft"`; triaged/source-stage upgrades continue to use Plan 02 directly. Do not accept SQL, gate codes, or PASS/STALE values from browser JSON.
+
 - [ ] **Step 4: Run invalidation and release suites**
 
 Run: `npm run test:run -- tests/integration/gates/feedback-invalidation.test.ts tests/integration/gates/release-api.test.ts`
@@ -711,7 +723,7 @@ Expected: PASS.
 
 ```bash
 cd outputs/beiming-ai-workbench-20260827
-git add src/server/services/gate-service.ts src/server/workflows/state-machine.ts tests/integration/gates/feedback-invalidation.test.ts
+git add src/server/services/gate-service.ts src/server/workflows/state-machine.ts src/server/rules/rule-bundle-service.ts app/api/settings/skill-sync/route.ts tests/integration/gates/feedback-invalidation.test.ts
 git commit -m "feat: invalidate release evidence on feedback"
 ```
 

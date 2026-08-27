@@ -30,6 +30,7 @@
 6. 对每个生成结果记录输入版本、Skill 规则版本、模型、输出、引用、状态和反馈版本。
 7. 只有当前 SHA、当前 `feedback_revision` 下的适用门全部通过，才允许进入 `final_delivery`。
 8. 网站默认私密发布，可在以后显式调整访问范围。
+9. 本地 `skills/beiming-*` 更新后，可经 Mac 助手生成、验证并上传版本化 Rule Bundle；网站保持项目锁版、显式激活和可回滚，不形成第二套 Skill 真源。
 
 ## 3. 非目标与边界
 
@@ -124,6 +125,7 @@
 - `/projects/[projectId]/finance`：输入字典、公式、情景和复算；
 - `/projects/[projectId]/delivery`：文件、页图、门控和签发；
 - `/settings`：模型连接、Mac 助手、数据与主题。
+- `/settings/skills`：本地/网站规则版本、差异、兼容性、验证、激活、项目升级与回滚。
 
 ### 6.2 全局交互
 
@@ -266,6 +268,24 @@ Vinext / React UI
 - 公开研究调用显式声明 `web_search`，并请求返回搜索来源；保存研究问题、查询、工具版本、来源 URL、标题、发布日期/更新日、检索日、摘录/定位、地域、口径、可承担/不可承担主张和目标章节；
 - `web_search` 不可用、来源缺失或最低覆盖未达到时，`MARKET_ANALYSIS_FIT` 保持 `NOT_ASSESSED` 或 `FAIL`，不能冻结相应市场章节。首版不实现服务端任意 URL 抓取，因此没有外部 URL SSRF 入口。
 
+### 10.6 Rule Bundle 同步、锁版与回滚
+
+项目 `skills/` 始终是唯一真源；网站只保存不可变、可验证的运行包。Hosted Sites 不能直接读取 Mac 本地目录，因此同步由已配对 Mac 助手发起：
+
+```text
+skills/ 真源 → 本机 compiler → manifest/SHA/diff/regression
+  → device-auth staged upload → server reverify → staged bundle
+  → owner explicit activation → new-project default
+```
+
+- Rule Bundle 至少记录 `bundle_id`、版本、manifest SHA、源文件清单/SHA、规则 API 版本、`min_site_schema_version`、`min_companion_version`、gate registry、validator manifest 和编译器版本。
+- 状态固定为 `staged / validating / active / rejected / retired`；上传或验证不自动激活。
+- 纯 `SKILL.md`、契约、Profile、规则 JSON 更新可热同步，无需重新部署网站；Site TypeScript、API、D1 schema 变化仍走完整 Sites 构建与发布；Mac 协议变化要求助手兼容版本。
+- 新项目绑定最新 active bundle。既有项目默认 pin 到创建/升级时的 bundle：`triaged` 或 `sources_in_progress` 可在记录版本变化后升级；`content_draft` 需要 owner 确认、递增 `feedback_revision` 并使受影响工件/门失效；`layout_candidate` 与 `final_delivery` 绝不自动升级，必须新建修订。
+- 每次 AI、门控、DOCX、WPS 和签发结果继续绑定实际 `rule_bundle_sha256`；“latest” 不是可追溯版本。
+- 回滚只改变“新项目默认 active bundle”或生成现有项目的升级/回退候选；不得覆盖、删除或静默改写旧 bundle 和旧项目记录。
+- 编译 allowlist 排除课程原始语料、认可项目事实、模板样例、凭据、Cookie、Keychain、客户资料和其他非规则资产。
+
 ## 11. 数据模型
 
 ### 11.1 主要表
@@ -288,6 +308,10 @@ Vinext / React UI
 - `local_devices`：`owner_user_id`、设备 ID、配对状态、令牌哈希、能力、最后在线和吊销状态；
 - `local_jobs`：`project_id`、`owner_user_id`、任务类型、输入工件 ID/SHA、指定设备、lease ID/过期时间、attempt、幂等键、状态、回执、输出工件与 SHA、结果 HMAC 和错误；
 - `audit_events`：用户、动作、项目、对象、前后状态、时间和请求 ID。
+- `rule_bundles`：版本、状态、manifest/规则/gate/validator SHA、兼容性、R2 artifact、激活/退役时间；
+- `rule_sync_runs`：检查、差异、验证、上传、拒绝、激活和回滚候选的不可变审计记录；
+- `project_rule_bindings`：项目、反馈版本、bundle ID/SHA、绑定原因、升级来源和生效时间。
+- `rule_rollback_candidates`：owner 选择的 from/to bundle、候选状态与创建时间；候选本身不改变 active 指针。
 
 ### 11.2 索引与约束
 
@@ -302,6 +326,9 @@ Vinext / React UI
 - `chapters(project_id, parent_id, sort_order)`；
 - `local_devices(owner_user_id, device_id)` 唯一；
 - `local_jobs(assigned_device_id, status, created_at)`；
+- `rule_bundles(status, created_at)` 与唯一 `manifest_sha256`；
+- `rule_sync_runs(owner_user_id, status, created_at)`；
+- `project_rule_bindings(project_id, feedback_revision)` 唯一；
 - 每个 R2 对象在 D1 中有唯一元数据记录；
 - 每个正式工件的 SHA、反馈版本和父工件不可为空。
 
@@ -372,6 +399,7 @@ Vinext / React UI
 - 原生重算 XLSX；
 - 运行现有可研/通用验证脚本；
 - 上传 DOCX、PDF、工作簿、页图和验证报告。
+- 比较本地/网站规则 manifest，并执行 `check-rules`、`sync-rules` 与回滚候选生成；`sync_rules` 不要求 `content_gated`，但要求 owner、配对设备和 `rule_sync` capability。
 
 助手在任务级临时目录工作，不扫描工作区或用户主目录。任务结束后保留可恢复日志和输出路径；不永久删除用户文件。
 
@@ -450,6 +478,7 @@ Vinext / React UI
 - 文件解析失败：保留原件并给出可操作原因；
 - 上传中断：分片或重试，不生成残缺正式工件；
 - 规则包变化：旧运行继续绑定旧 SHA，新运行使用新版本；
+- Rule Bundle 不兼容、回归失败或服务端 SHA 复核失败：保持 `rejected` 或 `staged`，不改变 active 指针；
 - D1 写入失败：不得显示保存成功，不推进阶段；
 - WPS 助手离线：任务保持 `queued`，网站其他模块可继续；
 - 门控 FAIL：视为业务结果，不视为系统错误；界面列出定位、影响和修复动作；
@@ -482,6 +511,7 @@ Vinext / React UI
 - 财务单位、期间、舍入、公式链和三情景测试；
 - 门控不可抵消测试；
 - Mac 配对过期、所有者隔离、租约原子领取、重复 attempt、旧 lease 回放、令牌吊销、任务范围、HMAC 和回执哈希测试；
+- Rule Bundle allowlist、manifest/SHA/signature、compiler/validator/gate registry 完整性、兼容性、staged/activate/rollback、项目 pin/upgrade/feedback invalidation 测试；
 - 四路复核的可见材料隔离、run/session 独立和 WPS 人工逐页结论测试；
 - liaison 四种模式、`PRE_CALL_RESEARCH_FIT`、gap packet、会后回填但不自动冻结测试；
 - Responses 后台任务创建、恢复轮询、导入、取消、有限重试和导入后删除测试；
@@ -502,6 +532,7 @@ Vinext / React UI
 8. 没有 WPS 证据时不能签发；
 9. Mac 助手能完成一个 DOCX → WPS PDF → 页图 → 回执的闭环；
 10. 完整通过时生成带当前 SHA、反馈版本和签发时间的交付记录。
+11. 修改一个 BeiMing Skill 后，Mac 助手能检测差异、上传 staged bundle；验证通过但未点击激活时新项目仍使用旧 active；激活后新项目使用新版，既有 `layout_candidate/final_delivery` 项目保持原绑定。
 
 视觉验收由用户在首个可识别预览和最终站点中确认；除非用户另行要求，不执行截图、DOM 检查、点击或响应式浏览器 QA。
 
@@ -532,8 +563,9 @@ Vinext / React UI
 6. 门控与交付中心；
 7. Mac WPS 助手；
 8. 设置、错误恢复、审计与导出；
-9. Open Graph / X 元数据与一张不含客户数据的品牌预览图；
-10. 构建、打包和私密发布。
+9. Rule Bundle 同步中心、Mac 同步命令、项目锁版与回滚；
+10. Open Graph / X 元数据与一张不含客户数据的品牌预览图；
+11. 构建、打包和私密发布。
 
 ## 20. 部署与运行前提
 
@@ -544,6 +576,7 @@ Vinext / React UI
 - 新站保持 owner-only 私密访问；
 - 站点 Secret 未配置时可以发布流程系统，但 AI 状态明确显示“未连接”，不得伪装成功；
 - 最终任务不以“代码构建成功”代替模型连接与 WPS 闭环验证。
+- Rule Bundle 内容热同步不等于代码部署；兼容性字段要求更高 Site schema/companion 版本时必须先完成相应部署或助手升级。
 
 ## 21. 已关闭的设计选择
 
@@ -555,6 +588,7 @@ Vinext / React UI
 - 文件验收：网站 + Mac WPS 助手；
 - 发布：Sites 私密部署；
 - 交付状态：AI 永不直接签发；当前 SHA 与当前反馈版本的适用门全部 PASS 才能 `final_delivery`。
+- Skill 同步：`skills/` 为唯一真源；网站使用不可变 Rule Bundle、owner 显式激活、项目锁版和可回滚热同步。
 
 ## 22. 设计依据
 

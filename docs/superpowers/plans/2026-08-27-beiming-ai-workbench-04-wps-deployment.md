@@ -4,6 +4,8 @@
 
 **Goal:** Add a securely paired Mac companion that creates editable DOCX files, drives native WPS export and validation, returns hash-bound evidence to the Site, and privately deploys the fully verified workbench.
 
+**Task count:** 9
+
 **Architecture:** The private Site owns users, projects, D1/R2 records, release gates, and device/job APIs. A user-started Node CLI on the Mac stores its device token in Keychain, claims only explicitly assigned jobs under a short lease, runs fixed Python/WPS validators without a shell, and uploads HMAC- and SHA-bound results. Deployment occurs only after live OpenAI, D1/R2, and one native WPS end-to-end workflow pass.
 
 **Tech Stack:** Vinext/React Sites app, TypeScript, Vitest, Cloudflare D1 and R2, Node.js companion CLI, macOS Keychain `/usr/bin/security`, Python 3 with `python-docx`, WPS Office, Poppler `pdftoppm`, OpenAI Responses API, Sites private hosting.
@@ -18,12 +20,13 @@
 - Device tokens and `OPENAI_API_KEY` are server-only secrets; never return them from read APIs or log them.
 - The companion is user-started, not a permanent listener, and may only process Site jobs explicitly assigned to its paired device.
 - Every job binds `owner_user_id`, `project_id`, input artifact ID/SHA, `assigned_device_id`, lease, attempt, idempotency key, result HMAC, and output SHAs.
-- Only `content_gated` may enqueue formal DOCX generation. Missing or stale content, finance, history-closure, rule-bundle, or revision gates must fail closed.
+- Only `content_gated` may enqueue formal DOCX generation. Missing or stale content, finance, history-closure, rule-bundle, or revision gates must fail closed. `sync_rules` is the sole exception: it requires the signed-in owner, an owned paired device, and that device's `rule_sync` capability, but never a project `content_gated` state.
 - Native WPS PDF, 1–N page images, receipt, validator reports, current SHA, and current `feedback_revision` are distinct required artifacts; file existence alone is not acceptance.
 - `release_eligible=true` is computed only after every applicable gate is PASS. `final_delivery` additionally requires the signed-in user's explicit release action.
 - Never use `CONDITIONAL`, `NOT_ASSESSED`, `STALE`, or an unreasoned `NOT_APPLICABLE` result to sign a final delivery.
 - Preserve originals and failed outputs. Move any deliberate cleanup target to the project `.trash/` path; do not permanently delete it.
 - Final deployment uses the Sites plugin's create/save/private-deploy sequence and a Git repository rooted at the Site checkout, not the dirty parent repository.
+- Master-relevant sequence: complete Tasks 1–6, then complete Rule Bundle synchronization in Task 7 before Native WPS E2E acceptance in Task 8; Task 9 deploys only after both accepted slices pass. Task 7 changes the default bundle for future projects only; Plan 02 remains the owner of existing project pin, explicit upgrade, feedback-revision, and invalidation behavior.
 
 ---
 
@@ -32,7 +35,7 @@
 **Files:**
 - Create: `outputs/beiming-ai-workbench-20260827/db/schema/local-companion.ts`
 - Modify: `outputs/beiming-ai-workbench-20260827/db/schema.ts`
-- Create: `outputs/beiming-ai-workbench-20260827/db/migrations/0003_local_companion.sql`
+- Create: `outputs/beiming-ai-workbench-20260827/db/migrations/0004_local_companion.sql`
 - Create: `outputs/beiming-ai-workbench-20260827/lib/local-companion/types.ts`
 - Create: `outputs/beiming-ai-workbench-20260827/lib/local-companion/pairing.ts`
 - Create: `outputs/beiming-ai-workbench-20260827/app/api/local-devices/pairing-code/route.ts`
@@ -114,7 +117,7 @@ Expected: FAIL because `issuePairingCode` and the local companion schema do not 
 
 - [ ] **Step 3: Add D1 tables and cryptographic helpers**
 
-Create `local_devices` with `owner_user_id`, token hash, capabilities, last-seen, paired and revoked timestamps. Create `local_pairing_codes` with code hash, owner, expiry, used timestamp, failed-attempt count, and an index on `(owner_user_id, expires_at)`. Generate and inspect `db/migrations/0003_local_companion.sql`; do not create another migration directory or runner. Generate a 96-bit base64url pairing code and a 32-byte base64url device token with `crypto.getRandomValues`; hash both with SHA-256 before storage. Rate-limit pair attempts by source and code hash, and invalidate a code after five failures.
+Create `local_devices` with `owner_user_id`, token hash, capabilities, last-seen, paired and revoked timestamps. Create `local_pairing_codes` with code hash, owner, expiry, used timestamp, failed-attempt count, and an index on `(owner_user_id, expires_at)`. Generate and inspect `db/migrations/0004_local_companion.sql` after the Foundation, workflow, Rule Bundle, and finance/gate migrations; do not create another migration directory or runner. Generate a 96-bit base64url pairing code and a 32-byte base64url device token with `crypto.getRandomValues`; hash both with SHA-256 before storage. Rate-limit pair attempts by source and code hash, and invalidate a code after five failures.
 
 ```ts
 function bytesToBase64Url(bytes: Uint8Array): string {
@@ -142,7 +145,7 @@ Expected: PASS for expiry, replay, token hashing, owner-only revocation, and rev
 
 ```bash
 cd outputs/beiming-ai-workbench-20260827
-git add db/schema.ts db/schema/local-companion.ts db/migrations/0003_local_companion.sql lib/local-companion/types.ts lib/local-companion/pairing.ts app/api/local-devices tests/local-companion/pairing.test.ts
+git add db/schema.ts db/schema/local-companion.ts db/migrations/0004_local_companion.sql lib/local-companion/types.ts lib/local-companion/pairing.ts app/api/local-devices tests/local-companion/pairing.test.ts
 git commit -m "feat: add secure Mac companion pairing"
 ```
 
@@ -187,7 +190,8 @@ export type ClaimedJob = {
   attemptNo: number;
   inputArtifactId: string;
   inputSha256: string;
-  taskType: "generate_docx" | "wps_export_pdf" | "recalculate_xlsx" | "validate_delivery";
+  taskType: "generate_docx" | "wps_export_pdf" | "recalculate_xlsx" | "validate_delivery" | "sync_rules";
+  ruleSync?: { runId: string; activeBundleId: string | null; activeManifestSha256: string | null };
 };
 export type JobResult = {
   status: "succeeded" | "failed" | "blocked";
@@ -207,6 +211,7 @@ export async function createLocalJob(input: {
   inputSha256: string;
   feedbackRevision: number;
   contentGateState?: ContentGateState;
+  ruleSyncRunId?: string;
   idempotencyKey: string;
 }): Promise<{ jobId: string }>;
 
@@ -271,6 +276,11 @@ it("allows native XLSX recalculation before content_gated but denies DOCX genera
   await expect(createLocalJob(recalculateWorkbookInput({ projectStage: "content_draft" }))).resolves.toMatchObject({ jobId: expect.any(String) });
   await expect(createLocalJob(generateDocxInput({ contentGateState: undefined }))).rejects.toThrow("CONTENT_GATED_REQUIRED");
 });
+
+it("allows an owner-scoped rule sync without content_gated only on a paired rule_sync device", async () => {
+  await expect(createLocalJob(ruleSyncInput({ projectId: "rule-catalog-1", contentGateState: undefined, capabilities: ["rule_sync"] }))).resolves.toMatchObject({ jobId: expect.any(String) });
+  await expect(createLocalJob(ruleSyncInput({ projectId: "rule-catalog-1", contentGateState: undefined, capabilities: ["wps"] }))).rejects.toThrow("RULE_SYNC_CAPABILITY_REQUIRED");
+});
 ```
 
 - [ ] **Step 2: Run the tests and verify lease APIs are absent**
@@ -281,7 +291,7 @@ Expected: FAIL with missing `createLocalJob` and `claimAssignedJob` exports.
 
 - [ ] **Step 3: Add immutable job attempts and current lease fields**
 
-Create `local_jobs` and `local_job_attempts`. For `generate_docx`, `wps_export_pdf`, and `validate_delivery`, call `assertContentGated` before insert and require its project, clean-copy artifact ID/SHA, feedback revision, and rule-package SHA to match the requested job; store the returned `requiredGateRunIds` and history-closure artifact ID. For `recalculate_xlsx`, do **not** require `content_gated`: require owner/project access, a current workbook artifact/SHA, document stage in `sources_frozen | outline_frozen | content_draft | finance_reviewed`, and task capability `recalculate_xlsx`; mark the result as finance evidence only, with no formal-document or release authority. The job stores owner, project, assigned device, task type, input artifact/SHA, feedback revision, idempotency key, and current status. Each attempt stores attempt number, lease ID/hash, lease expiry, claimed/completed timestamps, result manifest, signature, and error. Add unique indexes for `(owner_user_id, idempotency_key)` and `(job_id, attempt_no)`.
+Create `local_jobs` and `local_job_attempts`. For `generate_docx`, `wps_export_pdf`, and `validate_delivery`, call `assertContentGated` before insert and require its project, clean-copy artifact ID/SHA, feedback revision, and rule-package SHA to match the requested job; store the returned `requiredGateRunIds` and history-closure artifact ID. For `recalculate_xlsx`, do **not** require `content_gated`: require owner/project access, a current workbook artifact/SHA, document stage in `sources_frozen | outline_frozen | content_draft | finance_reviewed`, and task capability `recalculate_xlsx`; mark the result as finance evidence only, with no formal-document or release authority. For `sync_rules`, require `project_id` to equal Plan 02's owner-scoped internal rule-catalog project, a current `rule_sync_runs` row owned by the requester, an owned unrevoked assigned device declaring `rule_sync`, and its immutable rule-sync request artifact; never call `assertContentGated`. No local job may have a null project ID. The job stores owner, project, assigned device, task type, input artifact/SHA, feedback revision, idempotency key, and current status. Each attempt stores attempt number, lease ID/hash, lease expiry, claimed/completed timestamps, result manifest, signature, and error. Add unique indexes for `(owner_user_id, idempotency_key)` and `(job_id, attempt_no)`.
 
 - [ ] **Step 4: Implement compare-and-swap claim and heartbeat**
 
@@ -347,6 +357,9 @@ export interface SiteClient {
   downloadInput(job: ClaimedJob, destinationPath: string): Promise<void>;
   uploadOutput(job: ClaimedJob, file: LocalOutputFile): Promise<UploadedFileEvidence>;
   complete(job: ClaimedJob, result: JobResult): Promise<void>;
+  getActiveRuleBundle(): Promise<{ bundleId: string | null; manifestSha256: string | null; manifest: Record<string, unknown> | null }>;
+  createRuleSyncJob(input: { deviceId: string }): Promise<{ jobId: string; runId: string }>;
+  createRuleRollbackCandidate(input: { bundleId: string }): Promise<{ candidateId: string; fromBundleId: string; toBundleId: string }>;
 }
 ```
 
@@ -371,13 +384,13 @@ it("adds the device bearer token only to the configured Site origin", async () =
 
 - [ ] **Step 2: Run companion tests and verify failure**
 
-Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm test`
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run`
 
 Expected: FAIL because Keychain and Site client modules do not exist.
 
 - [ ] **Step 3: Implement `pair`, `status`, `run-once`, and `revoke-local` commands**
 
-Set the companion package scripts to `"test": "vitest run"`, `"typecheck": "tsc --noEmit"`, and `"cli": "tsx src/cli.ts"`; install its dev dependencies and commit its lockfile. Use `parseArgs` from `node:util`. `pair` accepts `--site`, `--code`, and `--name`, exchanges the code, then saves the token in Keychain. `run-once` claims at most one job and exits. Do not implement a launch daemon or background login item.
+Set the companion package scripts to `"test:run": "vitest run"`, `"typecheck": "tsc --noEmit"`, and `"cli": "tsx src/cli.ts"`; install its dev dependencies and commit its lockfile. Use `parseArgs` from `node:util`. `pair` accepts `--site`, `--code`, and `--name`, exchanges the code, then saves the token in Keychain. `run-once` claims at most one job and exits. Do not implement a launch daemon or background login item.
 
 - [ ] **Step 4: Resolve the workbench root without broad scans**
 
@@ -385,7 +398,7 @@ Use `BEIMING_WORKBENCH_ROOT` when set; otherwise resolve the known checkout rela
 
 - [ ] **Step 5: Run companion tests and typecheck**
 
-Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm test && npm run typecheck`
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run && npm run typecheck`
 
 Expected: PASS with no shell execution and no token in stdout.
 
@@ -444,7 +457,7 @@ expect(fs.existsSync("/tmp/should-not-exist")).toBe(false);
 
 - [ ] **Step 2: Run the tests and verify failure**
 
-Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm test -- safe-paths.test.ts toolchain.test.ts`
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run -- safe-paths.test.ts toolchain.test.ts`
 
 Expected: FAIL because safe path and process modules are missing.
 
@@ -458,7 +471,7 @@ Create with `fs.mkdtemp(path.join(os.tmpdir(), "beiming-wps-"))`. Download all i
 
 - [ ] **Step 5: Run tests and commit**
 
-Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm test && npm run typecheck`
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run && npm run typecheck`
 
 Expected: PASS.
 
@@ -545,7 +558,7 @@ it("builds FS_USER_FORMAT_20260826_V1 with structural chapter breaks", async () 
 
 - [ ] **Step 2: Run the DOCX test and verify failure**
 
-Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm test -- docx-builder.test.ts`
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run -- docx-builder.test.ts`
 
 Expected: FAIL because the builder is absent.
 
@@ -591,7 +604,7 @@ For `business_plan`, run `validate_client_clean_copy.py --document-type business
 
 - [ ] **Step 6: Test with fake WPS and renderer executables**
 
-Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm test -- docx-builder.test.ts wps-pipeline.test.ts`
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run -- docx-builder.test.ts wps-pipeline.test.ts`
 
 Expected: PASS for correct hashes and page sequence; FAIL fixtures for missing page 2, stale receipt, altered DOCX SHA, unsupported mandatory template, validator non-PASS, renderer mismatch, a business plan without its current heading map, and a financing plan with mismatched clean-copy/WPS SHAs.
 
@@ -609,6 +622,7 @@ git commit -m "feat: build and validate native WPS documents"
 - Create: `outputs/beiming-ai-workbench-20260827/companion/macos-wps/src/job-runner.ts`
 - Modify: `outputs/beiming-ai-workbench-20260827/companion/macos-wps/src/cli.ts`
 - Modify: `outputs/beiming-ai-workbench-20260827/app/api/local-jobs/[jobId]/complete/route.ts`
+- Modify: `outputs/beiming-ai-workbench-20260827/app/api/local-jobs/[jobId]/outputs/[outputId]/route.ts`
 - Create: `outputs/beiming-ai-workbench-20260827/lib/local-companion/result-import.ts`
 - Create: `outputs/beiming-ai-workbench-20260827/tests/local-companion/result-import.test.ts`
 - Create: `outputs/beiming-ai-workbench-20260827/companion/macos-wps/test/job-runner.test.ts`
@@ -662,7 +676,7 @@ The CLI claims one job, downloads verified input bytes from the leased input rou
 
 Run: `cd outputs/beiming-ai-workbench-20260827 && npm run test:run`
 
-Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm test && npm run typecheck`
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run && npm run typecheck`
 
 Expected: PASS.
 
@@ -674,7 +688,139 @@ git add app/api/local-jobs lib/local-companion/result-import.ts tests/local-comp
 git commit -m "feat: import hash-bound WPS evidence"
 ```
 
-### Task 7: Native Mac end-to-end acceptance
+### Task 7: Mac companion Rule Bundle synchronization adapter
+
+**Files:**
+- Modify: `outputs/beiming-ai-workbench-20260827/lib/local-companion/jobs.ts`
+- Modify: `outputs/beiming-ai-workbench-20260827/app/api/local-jobs/[jobId]/complete/route.ts`
+- Create: `outputs/beiming-ai-workbench-20260827/app/api/local-jobs/sync-rules/route.ts`
+- Create: `outputs/beiming-ai-workbench-20260827/app/api/settings/skill-sync/request-local-job/route.ts`
+- Create: `outputs/beiming-ai-workbench-20260827/app/api/local-rules/active/route.ts`
+- Create: `outputs/beiming-ai-workbench-20260827/app/api/local-rules/rollback-candidates/route.ts`
+- Modify: `outputs/beiming-ai-workbench-20260827/companion/macos-wps/src/cli.ts`
+- Modify: `outputs/beiming-ai-workbench-20260827/companion/macos-wps/src/site-client.ts`
+- Create: `outputs/beiming-ai-workbench-20260827/companion/macos-wps/src/rule-sync.ts`
+- Create: `outputs/beiming-ai-workbench-20260827/tests/local-companion/rule-sync.test.ts`
+- Create: `outputs/beiming-ai-workbench-20260827/companion/macos-wps/test/rule-sync.test.ts`
+
+**Interfaces:**
+- Consumes: Plan 02 shared `RuleBundleManifest`, `RuleBundleDiff`, and rollback-candidate types plus `compileRules`, `loadRulePackage`, `resolveWorkbenchRoot`, `buildRuleBundleManifest`, `getOrCreateRuleCatalogProjectForOwner`, `getActiveRuleBundleForOwner`, `createRuleSyncRun`, `attachRuleSyncLocalJob`, `uploadRuleSyncArtifact`, `recordVerifiedRuleSyncUpload`, and `createRuleRollbackCandidate`; Tasks 1–6 `authenticateDevice`, `createLocalJob`, leased input/output routes, `completeLocalJob`, and device-token HMAC verification. Plan 02 exclusively owns `rule_bundles`, `rule_sync_runs`, rollback candidates, stage/validation/activation, project bindings, Settings UI, and all bundle lifecycle routes.
+- Produces only the Mac/local-job adapters:
+
+```ts
+export async function createRuleSyncLocalJob(input: {
+  bindings: RuntimeBindings;
+  ownerUserId: string;
+  deviceId: string;
+  now: Date;
+}): Promise<{ jobId: string; runId: string }>;
+export async function runRuleSyncJob(input: {
+  job: ClaimedJob;
+  client: SiteClient;
+  workbenchRoot: string;
+  deviceToken: string;
+}): Promise<JobResult>;
+```
+
+- [ ] **Step 1: Write failing local-job and companion-adapter tests**
+
+```ts
+it("creates a sync_rules job for an owned paired rule_sync device without content_gated", async () => {
+  const result = await createRuleSyncJob({ ownerUserId: "user-1", deviceId: "mac-1" });
+  expect(result).toMatchObject({ jobId: expect.any(String), runId: expect.any(String) });
+  await expect(createRuleSyncJob({ ownerUserId: "user-1", deviceId: "wps-only-mac" })).rejects.toThrow("RULE_SYNC_CAPABILITY_REQUIRED");
+});
+
+it("records local compiler artifacts and verified device identity without auto-staging or activation", async () => {
+  await completeLocalJob(ruleSyncCompletion);
+  expect(recordVerifiedRuleSyncUpload).toHaveBeenCalledWith(expect.objectContaining({
+    localJobId: ruleSyncCompletion.jobId, deviceId: "mac-1",
+    artifacts: expect.objectContaining({ payload: { id: "artifact-zip", sha256: expect.any(String) }, manifest: { id: "artifact-manifest", sha256: expect.any(String) }, signature: { id: "artifact-signature", sha256: expect.any(String) } }),
+  }));
+  expect(stageVerifiedRuleBundle).not.toHaveBeenCalled();
+  expect(validateRuleBundle).not.toHaveBeenCalled();
+});
+
+it("uses the safe Plan 02 compiler root and HMAC-signs only the three staged-output hashes", async () => {
+  const result = await runRuleSyncJob(ruleSyncJob);
+  expect(resolveWorkbenchRoot).toHaveBeenCalledWith(process.env.BEIMING_WORKBENCH_ROOT);
+  expect(result.outputs.map((output) => output.outputId)).toEqual(["bundle.zip", "manifest.json", "signature.json"]);
+  expect(readUploadedSignature()).toMatchObject({ hmac: expect.any(String) });
+  expect(readUploadedSignature()).not.toHaveProperty("deviceToken");
+});
+
+it("delegates rollback-rules to Plan 02 and never calls an activation endpoint", async () => {
+  await cli(["rollback-rules", "--site", site, "--bundle", "bundle-old"]);
+  expect(createRuleRollbackCandidate).toHaveBeenCalledWith(expect.objectContaining({ targetBundleId: "bundle-old" }));
+  expect(fetchMock).not.toHaveBeenCalledWith(expect.stringContaining("/activate"), expect.anything());
+});
+```
+
+- [ ] **Step 2: Run the focused tests and confirm they fail before implementation**
+
+Run: `cd outputs/beiming-ai-workbench-20260827 && npm run test:run -- tests/local-companion/rule-sync.test.ts`
+
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run -- rule-sync.test.ts`
+
+Expected: FAIL because the owner sync-job route and companion rule-sync adapter do not exist.
+
+- [ ] **Step 3: Create only the owner-scoped `sync_rules` local job adapter**
+
+`createRuleSyncLocalJob` is the one service used by two thin routes: `/api/settings/skill-sync/request-local-job` authenticates the signed-in workspace owner, while `/api/local-jobs/sync-rules` authenticates a paired device bearer token and derives the same owner ID. Both require the selected/unrevoked device to belong to that owner and declare `rule_sync`. The service calls Plan 02 `getOrCreateRuleCatalogProjectForOwner`, `getActiveRuleBundleForOwner`, and `createRuleSyncRun`; writes the run ID, active bundle ID/SHA, and requested device ID into a Foundation artifact under the internal catalog project; creates Task 2 `sync_rules` local job with that catalog project ID and request artifact/SHA; then calls `attachRuleSyncLocalJob`. It never calls `assertContentGated`. Plan 02 owns the run row and active snapshot; Task 7 adds no schema, migration, bundle table, lifecycle table, Settings page, or bundle activation route.
+
+```ts
+const device = await requireOwnedRuleSyncDevice(bindings.DB, user.id, body.deviceId);
+const catalog = await getOrCreateRuleCatalogProjectForOwner({ bindings, ownerUserId: user.id, now });
+const active = await getActiveRuleBundleForOwner({ bindings, ownerUserId: user.id });
+const run = await createRuleSyncRun({ bindings, ownerUserId: user.id, deviceId: device.id, activeBundleSnapshot: { bundleId: active?.bundleId ?? null, manifestSha256: active?.manifestSha256 ?? null }, now });
+const request = await putArtifact({ bindings, projectId: catalog.id, userId: user.id, artifactId: crypto.randomUUID(),
+  kind: "rule_sync_request", visibility: "internal", status: "active", contentType: "application/json",
+  bytes: utf8Json({ runId: run.syncRunId, activeBundleId: active?.bundleId ?? null, activeManifestSha256: active?.manifestSha256 ?? null, requestedDeviceId: device.id }), feedbackRevision: 0, parentArtifactId: null, createdAt: now.toISOString() });
+const job = await createLocalJob({ db: bindings.DB, ownerUserId: user.id, projectId: catalog.id, assignedDeviceId: device.id,
+  taskType: "sync_rules", inputArtifactId: request.id, inputSha256: request.sha256, feedbackRevision: 0,
+  ruleSyncRunId: run.syncRunId, idempotencyKey: `rule-sync:${run.syncRunId}` });
+await attachRuleSyncLocalJob({ bindings, ownerUserId: user.id, syncRunId: run.syncRunId, localJobId: job.jobId, now });
+return { jobId: job.jobId, runId: run.syncRunId };
+```
+
+- [ ] **Step 4: Implement local `check-rules`, `sync-rules`, and `rollback-rules` commands with Plan 02 compiler safety**
+
+`check-rules --site "$BEIMING_SITE_ORIGIN"` calls Plan 02 `resolveWorkbenchRoot`, runs `compileRules` against the explicit dependency manifest, obtains the owner-visible active bundle through the device-authenticated `/api/local-rules/active` adapter, and renders the shared `RuleBundleDiff` as version/SHA/path diff counts and entries. It must not archive arbitrary directories or read material outside the compiler allowlist. `sync-rules --site "$BEIMING_SITE_ORIGIN"` calls the device-authenticated local-job route (the website button uses the separate workspace-owner route), then `run-once` claims the resulting `sync_rules` job; the runner recompiles through Plan 02, diffs the local manifest against the active snapshot carried by the job, and uploads exactly `bundle.zip`, `manifest.json`, and `signature.json` as named `LocalOutputFile` values through the existing device staged-output route. The ZIP contains only compiler-emitted entries accepted by Plan 02's allowlist; it must exclude course raw transcripts, approved-project facts, credentials, Cookies, Keychain data, template samples, customer data, undeclared files, traversal paths, and duplicate paths. `signature.json` contains canonical `{ jobId, leaseId, attemptNo, inputSha256, bundleSha256, manifestSha256 }` plus its device-token HMAC, never a token.
+
+`rollback-rules --site "$BEIMING_SITE_ORIGIN" --bundle "$TARGET_BUNDLE_ID"` calls the device-authenticated rollback-candidate adapter, which derives the owner from the paired device and delegates only to Plan 02 `createRuleRollbackCandidate`; it displays the returned shared candidate and never calls an activation endpoint. Plan 02's signed-in owner website route and Settings UI alone may activate an eligible candidate/bundle after explicit owner confirmation. Neither command modifies `project_rule_bindings`: Plan 02 exclusively controls current-project pins, triaged/sources upgrade records, feedback revisions, and invalidation.
+
+```ts
+const root = await resolveWorkbenchRoot(process.env.BEIMING_WORKBENCH_ROOT);
+const compiled = await compileRules({ manifestPath, outputDir, workbenchRoot: root });
+const rulePackage = await loadRulePackage(compiled.version);
+const manifest = buildRuleBundleManifest({ rulePackage, bundleId: crypto.randomUUID(), version: compiled.version, compiledAt: new Date().toISOString(), compilerVersion: COMPILER_VERSION, ruleApiVersion: "1", minSiteSchemaVersion: "1", minCompanionVersion: "1", payloadSha256: bundleSha256 });
+const diff = await diffRuleManifests(manifest, active.manifest);
+if (command === "check-rules") return renderRuleDiff(diff);
+if (command === "rollback-rules") return client.createRuleRollbackCandidate({ bundleId });
+const signature = await signCanonicalRuleBundle({ jobId: job.jobId, leaseId: job.leaseId, attemptNo: job.attemptNo, inputSha256: job.inputSha256, bundleSha256, manifestSha256 }, deviceToken);
+```
+
+- [ ] **Step 5: Send verified local-job evidence into the Plan 02 lifecycle**
+
+The existing device output route is the only upload path: each ZIP, manifest, and signature byte stream reaches Plan 02 `uploadRuleSyncArtifact`, which delegates to Foundation `putArtifact` with `status: "staged"`; neither the companion nor a Task 7 route writes R2 directly. The completion route reuses Task 2's HMAC/lease/input-SHA checks, resolves the three named staged outputs, and calls Plan 02 `recordVerifiedRuleSyncUpload` with owner, `ruleSyncRunId`, local job ID, device ID, and exact artifact IDs/SHAs. It does **not** stage, validate, activate, or roll back a bundle. Plan 02 persists the server-trusted `signature_verified=1` intake record. The signed-in owner then uses Plan 02's Settings UI/route to call `stageVerifiedRuleBundle`, followed by `validateRuleBundle`; bad manifests/allowlists/compatibility become rejected, a valid bundle remains staged, and only a later explicit activation changes the active pointer.
+
+- [ ] **Step 6: Run complete Rule Bundle verification**
+
+Run: `cd outputs/beiming-ai-workbench-20260827 && npm run test:run -- tests/local-companion/rule-sync.test.ts && npm run check && npm run typecheck`
+
+Run: `cd outputs/beiming-ai-workbench-20260827/companion/macos-wps && npm run test:run -- rule-sync.test.ts && npm run typecheck`
+
+Expected: PASS for safe `WORKBENCH_ROOT`, local-versus-active manifest diffs, HMAC-only `signature.json`, compiler allowlist exclusion before upload, owner/device/capability isolation, no `content_gated` requirement for `sync_rules`, a server-trusted Plan 02 intake record without automatic stage/validate/activate, rollback-candidate-only CLI behavior, and unchanged pinned existing projects.
+
+- [ ] **Step 7: Commit the Rule Bundle synchronization slice**
+
+```bash
+cd outputs/beiming-ai-workbench-20260827
+git add lib/local-companion/jobs.ts app/api/local-jobs/[jobId]/complete/route.ts app/api/local-jobs/[jobId]/outputs/[outputId]/route.ts app/api/local-jobs/sync-rules/route.ts app/api/settings/skill-sync/request-local-job/route.ts app/api/local-rules/active/route.ts app/api/local-rules/rollback-candidates/route.ts companion/macos-wps/src/cli.ts companion/macos-wps/src/site-client.ts companion/macos-wps/src/rule-sync.ts tests/local-companion/rule-sync.test.ts companion/macos-wps/test/rule-sync.test.ts
+git commit -m "feat: add Mac Rule Bundle sync adapter"
+```
+
+### Task 8: Native Mac end-to-end acceptance
 
 **Files:**
 - Create: `outputs/beiming-ai-workbench-20260827/scripts/create-wps-e2e-fixture.mjs`
@@ -736,7 +882,7 @@ git add scripts/create-wps-e2e-fixture.mjs tests/e2e README.md
 git commit -m "test: verify native WPS delivery chain"
 ```
 
-### Task 8: Live OpenAI connection, final build, and private Sites deployment
+### Task 9: Live OpenAI connection, final build, and private Sites deployment
 
 **Files:**
 - Modify: `outputs/beiming-ai-workbench-20260827/.env.example`
