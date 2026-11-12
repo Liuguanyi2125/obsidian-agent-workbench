@@ -1,0 +1,5 @@
+# 北冥 Skill 组校验脚本依赖（Python >= 3.10，已在 3.10 / 3.11 / 3.12 / 3.14 实测）
+openpyxl>=3.1
+pypdf>=4.0
+python-docx>=1.0
+# 系统依赖（非 pip）：poppler（提供 pdftoppm，可研版式门需要）；WPS Office 仅可研正式签发需要，可选。

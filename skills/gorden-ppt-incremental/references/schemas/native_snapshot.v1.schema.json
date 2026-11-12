@@ -1,0 +1,483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/native_snapshot.v1.schema.json",
+  "title": "Native Office snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "host",
+    "status",
+    "pptx_sha256",
+    "host_version",
+    "backend_id",
+    "capability_fingerprint",
+    "slides"
+  ],
+  "properties": {
+    "schema_version": {"const": "native_snapshot.v1"},
+    "host": {"enum": ["wps", "powerpoint"]},
+    "status": {"enum": ["passed", "blocked", "unsupported"]},
+    "pptx_path": {"type": "string", "minLength": 1},
+    "pptx_sha256": {"$ref": "#/$defs/sha256"},
+    "host_version": {"type": "string", "minLength": 1},
+    "backend_id": {"type": "string", "minLength": 1},
+    "capability_fingerprint": {"$ref": "#/$defs/sha256"},
+    "runtime_ready": {"type": "boolean"},
+    "functional_capabilities_verified": {"type": "boolean"},
+    "functional_evidence_sha256": {"$ref": "#/$defs/sha256"},
+    "functional_evidence_schema_version": {"type": "string", "minLength": 1},
+    "functional_evidence_suite_id": {"type": "string", "minLength": 1},
+    "framing_verified": {"type": "boolean"},
+    "fixture_run_gate_passed": {"type": "boolean"},
+    "captured_at": {"type": "string", "minLength": 1},
+    "presentation": {"$ref": "#/$defs/presentation"},
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/slideBase"}
+    },
+    "unsupported_fields": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "unsupported_critical": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "critical_unsupported": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "blockers": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/blocker"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "passed"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "runtime_ready": {"const": true},
+          "functional_capabilities_verified": {"const": true},
+          "unsupported_critical": {"maxItems": 0},
+          "critical_unsupported": {"maxItems": 0},
+          "slides": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/slidePassed"}
+          }
+        },
+        "required": [
+          "backend_id", "runtime_ready", "functional_capabilities_verified",
+          "functional_evidence_sha256", "functional_evidence_schema_version",
+          "functional_evidence_suite_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "passed"}, "host": {"const": "wps"}},
+        "required": ["status", "host"]
+      },
+      "then": {
+        "properties": {
+          "framing_verified": {"const": true},
+          "fixture_run_gate_passed": {"const": true}
+        },
+        "required": ["framing_verified", "fixture_run_gate_passed"]
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "blocker": {
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {
+            "code": {"type": "string", "minLength": 1},
+            "message": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "rgb": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {"type": "integer", "minimum": 0, "maximum": 255},
+            {"type": "integer", "minimum": 0, "maximum": 255},
+            {"type": "integer", "minimum": 0, "maximum": 255}
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        {"const": "not_applicable"}
+      ]
+    },
+    "rgbColor": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {"type": "integer", "minimum": 0, "maximum": 255},
+            {"type": "integer", "minimum": 0, "maximum": 255},
+            {"type": "integer", "minimum": 0, "maximum": 255}
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+      ]
+    },
+    "supportedEnum": {
+      "description": "Canonical host enum: a JSON number or a non-empty token other than an unsupported-state sentinel.",
+      "oneOf": [
+        {"type": "number"},
+        {
+          "type": "string",
+          "minLength": 1,
+          "not": {"enum": ["unsupported", "unknown", "pending"]}
+        }
+      ]
+    },
+    "presentation": {
+      "type": "object",
+      "required": ["slide_count", "width_emu", "height_emu"],
+      "properties": {
+        "slide_count": {"type": "integer", "minimum": 1},
+        "width_emu": {"type": "number", "exclusiveMinimum": 0},
+        "height_emu": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "slideBase": {
+      "type": "object",
+      "required": ["page", "width_emu", "height_emu", "shapes"],
+      "properties": {
+        "page": {"type": "integer", "minimum": 1},
+        "slide_id": {},
+        "name": {},
+        "width_emu": {"type": "number", "exclusiveMinimum": 0},
+        "height_emu": {"type": "number", "exclusiveMinimum": 0},
+        "shapes": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": true
+    },
+    "slidePassed": {
+      "description": "Shape names are unique. Runtime additionally enforces that every child group.parent resolves on this slide to shape_type 6, no group-parent cycle exists, and each group.children_count equals its direct references; JSON Schema cannot express those graph constraints.",
+      "type": "object",
+      "required": ["page", "width_emu", "height_emu", "shapes"],
+      "properties": {
+        "page": {"type": "integer", "minimum": 1},
+        "slide_id": {},
+        "name": {},
+        "width_emu": {"type": "number", "exclusiveMinimum": 0},
+        "height_emu": {"type": "number", "exclusiveMinimum": 0},
+        "shapes": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/shapePassed"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x_emu", "y_emu", "width_emu", "height_emu", "rotation_deg"],
+      "properties": {
+        "x_emu": {"type": "number"},
+        "y_emu": {"type": "number"},
+        "width_emu": {"type": "number", "exclusiveMinimum": 0},
+        "height_emu": {"type": "number", "exclusiveMinimum": 0},
+        "rotation_deg": {"type": "number"}
+      }
+    },
+    "textRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "font_family", "font_size_pt", "bold", "italic", "color_rgb"],
+      "properties": {
+        "start": {"type": "integer", "minimum": 0},
+        "length": {"type": "integer", "minimum": 0},
+        "text": {"type": "string"},
+        "font_family": {"type": "string", "minLength": 1},
+        "font_size_pt": {"type": "number", "exclusiveMinimum": 0},
+        "bold": {"type": "boolean"},
+        "italic": {"type": "boolean"},
+        "color_rgb": {"$ref": "#/$defs/rgbColor"}
+      }
+    },
+    "uniformFont": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["family", "size_pt", "bold", "italic"],
+      "properties": {
+        "family": {"type": "string", "minLength": 1},
+        "size_pt": {"type": "number", "exclusiveMinimum": 0},
+        "bold": {"type": "boolean"},
+        "italic": {"type": "boolean"}
+      }
+    },
+    "text": {
+      "description": "For text shapes, concatenating runs[].text in array order MUST equal content exactly. JSON Schema cannot express that cross-field equality; the controller enforces it at runtime.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["content", "runs", "uniform_font"],
+          "properties": {
+            "content": {"const": "not_applicable"},
+            "runs": {"const": "not_applicable"},
+            "uniform_font": {"const": "not_applicable"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["content", "runs", "uniform_font"],
+          "properties": {
+            "content": {"type": "string", "not": {"const": "not_applicable"}},
+            "runs": {"type": "array", "items": {"$ref": "#/$defs/textRun"}},
+            "uniform_font": {
+              "oneOf": [
+                {"$ref": "#/$defs/uniformFont"},
+                {"const": "not_applicable"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "fill": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["visible", "type", "color_rgb", "transparency_percent"],
+      "properties": {
+        "visible": {"type": "boolean"},
+        "type": {"$ref": "#/$defs/supportedEnum"},
+        "color_rgb": {"$ref": "#/$defs/rgb"},
+        "transparency_percent": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["color_rgb", "transparency_percent", "weight_pt"],
+      "properties": {
+        "color_rgb": {"$ref": "#/$defs/rgb"},
+        "transparency_percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "weight_pt": {"type": "number", "minimum": 0}
+      }
+    },
+    "cropEdges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "top", "right", "bottom"],
+      "properties": {
+        "left": {"type": "number"},
+        "top": {"type": "number"},
+        "right": {"type": "number"},
+        "bottom": {"type": "number"}
+      }
+    },
+    "picture": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "crop_points": {
+          "oneOf": [
+            {"const": "not_applicable"},
+            {"$ref": "#/$defs/cropEdges"}
+          ]
+        },
+        "crop_fraction": {
+          "oneOf": [
+            {"const": "not_applicable"},
+            {"$ref": "#/$defs/cropEdges"}
+          ]
+        }
+      },
+      "oneOf": [
+        {"required": ["crop_points"]},
+        {"required": ["crop_fraction"]}
+      ]
+    },
+    "realPicture": {
+      "description": "Shape types 11 and 13 must expose normalized crop fractions; point distances cannot prove the fixed 0.005 comparison gate.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["crop_fraction"],
+      "properties": {
+        "crop_fraction": {"$ref": "#/$defs/cropEdges"}
+      }
+    },
+    "nonPicture": {
+      "description": "Non-picture shapes keep exactly one crop representation and mark it not_applicable.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["crop_points"],
+          "properties": {"crop_points": {"const": "not_applicable"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["crop_fraction"],
+          "properties": {"crop_fraction": {"const": "not_applicable"}}
+        }
+      ]
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type", "file_name", "linked", "embedded"],
+      "properties": {
+        "type": {"$ref": "#/$defs/supportedEnum"},
+        "file_name": {"type": "string"},
+        "linked": {"oneOf": [{"const": false}, {"const": "not_applicable"}]},
+        "embedded": {"oneOf": [{"type": "boolean"}, {"const": "not_applicable"}]}
+      }
+    },
+    "realMedia": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type", "file_name", "linked", "embedded"],
+      "properties": {
+        "type": {
+          "allOf": [
+            {"$ref": "#/$defs/supportedEnum"},
+            {"not": {"const": "not_applicable"}}
+          ]
+        },
+        "file_name": {"type": "string", "not": {"const": "not_applicable"}},
+        "linked": {"oneOf": [{"const": false}, {"const": "not_applicable"}]},
+        "embedded": {"oneOf": [{"type": "boolean"}, {"const": "not_applicable"}]}
+      }
+    },
+    "nonMedia": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type", "file_name", "linked", "embedded"],
+      "properties": {
+        "type": {"const": "not_applicable"},
+        "file_name": {"const": "not_applicable"},
+        "linked": {"const": "not_applicable"},
+        "embedded": {"const": "not_applicable"}
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["is_child", "parent", "children_count"],
+      "properties": {
+        "is_child": {"type": "boolean"},
+        "parent": {
+          "type": "string",
+          "minLength": 1,
+          "not": {"enum": ["unsupported", "unknown", "pending"]}
+        },
+        "children_count": {
+          "oneOf": [
+            {"type": "integer", "minimum": 0},
+            {"const": "not_applicable"}
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"is_child": {"const": true}}, "required": ["is_child"]},
+          "then": {"properties": {"parent": {"not": {"const": "not_applicable"}}}},
+          "else": {"properties": {"parent": {"const": "not_applicable"}}}
+        }
+      ]
+    },
+    "shapePassed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "shape_type",
+        "geometry",
+        "visible",
+        "z_order",
+        "text",
+        "fill",
+        "line",
+        "picture",
+        "media",
+        "group",
+        "fingerprint"
+      ],
+      "properties": {
+        "page": {"type": "integer", "minimum": 1},
+        "shape_index": {"type": "integer", "minimum": 1},
+        "name": {"type": "string", "minLength": 1},
+        "shape_type": {"type": "integer"},
+        "geometry": {"$ref": "#/$defs/geometry"},
+        "visible": {"type": "boolean"},
+        "z_order": {"type": "integer"},
+        "text": {"$ref": "#/$defs/text"},
+        "fill": {"$ref": "#/$defs/fill"},
+        "line": {"$ref": "#/$defs/line"},
+        "picture": {"$ref": "#/$defs/picture"},
+        "media": {"$ref": "#/$defs/media"},
+        "group": {"$ref": "#/$defs/group"},
+        "fingerprint": {"$ref": "#/$defs/sha256"},
+        "host_extensions": {"type": "object", "additionalProperties": true}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"shape_type": {"enum": [11, 13]}},
+            "required": ["shape_type"]
+          },
+          "then": {"properties": {"picture": {"$ref": "#/$defs/realPicture"}}},
+          "else": {"properties": {"picture": {"$ref": "#/$defs/nonPicture"}}}
+        },
+        {
+          "if": {
+            "properties": {"shape_type": {"const": 16}},
+            "required": ["shape_type"]
+          },
+          "then": {"properties": {"media": {"$ref": "#/$defs/realMedia"}}},
+          "else": {"properties": {"media": {"$ref": "#/$defs/nonMedia"}}}
+        },
+        {
+          "if": {
+            "properties": {"shape_type": {"const": 6}},
+            "required": ["shape_type"]
+          },
+          "then": {
+            "properties": {
+              "group": {
+                "properties": {"children_count": {"type": "integer", "minimum": 0}}
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "group": {
+                "properties": {"children_count": {"const": "not_applicable"}}
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

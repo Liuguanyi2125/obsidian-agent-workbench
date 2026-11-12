@@ -1,0 +1,81 @@
+{
+  "profile_id": "FS_TEACHER_APPROVED_FULL_REPORT_DEPTH_20261005_V1",
+  "scope": "same-project or same-shape formal feasibility studies",
+  "default_report_mode_for_feasibility_order": "formal_feasibility_full_report",
+  "formal_full_report_min_effective_body_chars": 35000,
+  "default_decision_boundary": "paper_decision_support_not_approval",
+  "meeting_dependent": true,
+  "external_decision_status": "not_claimed",
+  "short_mode_requires_explicit_user_request": true,
+  "short_mode_triggers": [
+    "investment_decision_review",
+    "internal_decision_memo",
+    "pre_feasibility",
+    "source_intake_only",
+    "outline_only",
+    "internal_working_draft"
+  ],
+  "source": {
+    "path": "/Users/fangyuan/Library/Containers/com.tencent.WeWorkMac/Data/Documents/Profiles/208F8F70B02A7BE47982AFE876EA20E5/Caches/Files/2026-09/de3645c0c9fc3f35e8bd5a19c9451b4d/普兰店区宠物产业园三宗地项目可行性研究报告_20260928.docx",
+    "sha256": "3c1ef7bfa54267dcab4d5d6489adf0bf28780e72f5685eabbc58f8e9a7b943ac",
+    "read_only": true,
+    "rendered_pages": 110,
+    "tables": 39,
+    "text_measurement": {
+      "paragraph_chars": 45813,
+      "table_cell_chars": 27606,
+      "combined_chars": 73419,
+      "method": "python-docx non-empty body paragraphs plus table-cell text; excludes page-image pixels and is calibration evidence only"
+    }
+  },
+  "modes": {
+    "formal_feasibility_full_report": {
+      "title_pattern": "可行性研究报告",
+      "requires_full_chapter_chain": true,
+      "allows_four_state_conclusion": true,
+      "short_memo_substitution": false
+    },
+    "investment_decision_review": {
+      "title_pattern": "投资决策审查/复审报告",
+      "requires_explicit_routing": true,
+      "may_be_shorter": true,
+      "must_not_be_called_formal_feasibility": true
+    }
+  },
+  "industrial_park_min_sections": {
+    "chapter_2": 4,
+    "chapter_3": 11,
+    "chapter_4": 8,
+    "chapter_5": 12,
+    "chapter_6": 9,
+    "chapter_7": 6,
+    "chapter_8": 8,
+    "chapter_9": 4,
+    "chapter_10": 6,
+    "chapter_11": 6,
+    "chapter_12": 13,
+    "chapter_13": 8
+  },
+  "appendices": [
+    "主要数据与来源",
+    "投资估算明细",
+    "财务预测套表",
+    "财务评价指标",
+    "敏感性与盈亏平衡",
+    "资金与决策控制"
+  ],
+  "hard_gates": [
+    "FS_TEACHER_APPROVED_FULL_REPORT_FIT",
+    "FS_REPORT_TYPE_MATURITY_ROUTING_FIT",
+    "FS_REPORT_DECISION_BOUNDARY_FIT",
+    "FS_FORMAL_ENGINEERING_LANGUAGE_FIT",
+    "FS_SECTION_TEMPLATE_PACK_FIT",
+    "FS_CONTENT_DEPTH_MARKET_VISUAL_FIT",
+    "FS_REFERENCE_FORMAT_FIT",
+    "FS_MATURITY_FIT"
+  ],
+  "migration_boundary": {
+    "allowed": ["report role", "chapter functions", "relative depth", "argument order", "table and figure duties", "appendix organization"],
+    "forbidden": ["project facts", "market numbers", "policy conclusions", "engineering parameters", "financial results", "images", "long source text", "fixed page count", "fixed colors"]
+  }
+}

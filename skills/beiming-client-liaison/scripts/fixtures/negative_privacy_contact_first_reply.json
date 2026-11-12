@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "first_wechat_reply", "value": "请让13812345678准备资料，稍后我会沟通。"}]}

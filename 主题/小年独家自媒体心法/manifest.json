@@ -1,0 +1,150 @@
+{
+  "course": "小年独家自媒体心法",
+  "generatedAt": "2026-06-22T06:55:58.867Z",
+  "vaultDir": "/Users/fangyuan/Documents/北冥文案/outputs/xiaonian-selfmedia-course/vault/小年独家自媒体心法",
+  "models": {
+    "asr": "qwen3-asr-flash",
+    "qwen36Video": "qwen3.7-plus"
+  },
+  "counts": {
+    "lessons": 11,
+    "transcripts": 11,
+    "qwen36VideoDone": 11,
+    "qwen36VideoBlocked": 0,
+    "visualFramesDone": 11
+  },
+  "lessons": [
+    {
+      "sort": "01",
+      "title": "自媒体会经历的三阶段",
+      "video_length": 593,
+      "note": "课程笔记/01-自媒体会经历的三阶段.md",
+      "transcript": "原始资料/转写/01-自媒体会经历的三阶段.md",
+      "qwen36_video": "原始资料/视频理解/01-自媒体会经历的三阶段.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/01-自媒体会经历的三阶段/",
+      "visual_frame_count": 10,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "02",
+      "title": "抖音小红书视频号：十万百万千万播放视频数据标准",
+      "video_length": 785,
+      "note": "课程笔记/02-抖音小红书视频号：十万百万千万播放视频数据标准.md",
+      "transcript": "原始资料/转写/02-抖音小红书视频号：十万百万千万播放视频数据标准.md",
+      "qwen36_video": "原始资料/视频理解/02-抖音小红书视频号：十万百万千万播放视频数据标准.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/02-抖音小红书视频号：十万百万千万播放视频数据标准/",
+      "visual_frame_count": 13,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "03",
+      "title": "玩转小红书",
+      "video_length": 1206,
+      "note": "课程笔记/03-玩转小红书.md",
+      "transcript": "原始资料/转写/03-玩转小红书.md",
+      "qwen36_video": "原始资料/视频理解/03-玩转小红书.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/03-玩转小红书/",
+      "visual_frame_count": 20,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "04",
+      "title": "玩转抖音、视频号",
+      "video_length": 941,
+      "note": "课程笔记/04-玩转抖音、视频号.md",
+      "transcript": "原始资料/转写/04-玩转抖音、视频号.md",
+      "qwen36_video": "原始资料/视频理解/04-玩转抖音、视频号.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/04-玩转抖音、视频号/",
+      "visual_frame_count": 16,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "05",
+      "title": "如何基于自己优势做账号定位",
+      "video_length": 1547,
+      "note": "课程笔记/05-如何基于自己优势做账号定位.md",
+      "transcript": "原始资料/转写/05-如何基于自己优势做账号定位.md",
+      "qwen36_video": "原始资料/视频理解/05-如何基于自己优势做账号定位.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/05-如何基于自己优势做账号定位/",
+      "visual_frame_count": 26,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "06",
+      "title": "内容系统上：社交媒体变现史",
+      "video_length": 475,
+      "note": "课程笔记/06-内容系统上：社交媒体变现史.md",
+      "transcript": "原始资料/转写/06-内容系统上：社交媒体变现史.md",
+      "qwen36_video": "原始资料/视频理解/06-内容系统上：社交媒体变现史.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/06-内容系统上：社交媒体变现史/",
+      "visual_frame_count": 8,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "07",
+      "title": "内容系统下：如何搭建账号系统",
+      "video_length": 1020,
+      "note": "课程笔记/07-内容系统下：如何搭建账号系统.md",
+      "transcript": "原始资料/转写/07-内容系统下：如何搭建账号系统.md",
+      "qwen36_video": "原始资料/视频理解/07-内容系统下：如何搭建账号系统.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/07-内容系统下：如何搭建账号系统/",
+      "visual_frame_count": 17,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "08",
+      "title": "直播系统：抖音、视频号、小红书",
+      "video_length": 609,
+      "note": "课程笔记/08-直播系统：抖音、视频号、小红书.md",
+      "transcript": "原始资料/转写/08-直播系统：抖音、视频号、小红书.md",
+      "qwen36_video": "原始资料/视频理解/08-直播系统：抖音、视频号、小红书.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/08-直播系统：抖音、视频号、小红书/",
+      "visual_frame_count": 10,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "09",
+      "title": "爆款视频流量密码",
+      "video_length": 620,
+      "note": "课程笔记/09-爆款视频流量密码.md",
+      "transcript": "原始资料/转写/09-爆款视频流量密码.md",
+      "qwen36_video": "原始资料/视频理解/09-爆款视频流量密码.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/09-爆款视频流量密码/",
+      "visual_frame_count": 10,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "10",
+      "title": "精准获客内容密码",
+      "video_length": 572,
+      "note": "课程笔记/10-精准获客内容密码.md",
+      "transcript": "原始资料/转写/10-精准获客内容密码.md",
+      "qwen36_video": "原始资料/视频理解/10-精准获客内容密码.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/10-精准获客内容密码/",
+      "visual_frame_count": 10,
+      "status": "asr_and_qwen36_video_done"
+    },
+    {
+      "sort": "11",
+      "title": "AI提示词：文案+封面标题",
+      "video_length": 420,
+      "note": "课程笔记/11-AI提示词：文案+封面标题.md",
+      "transcript": "原始资料/转写/11-AI提示词：文案+封面标题.md",
+      "qwen36_video": "原始资料/视频理解/11-AI提示词：文案+封面标题.md",
+      "video_understanding_model": "qwen3.7-plus",
+      "visual_frames": "原始资料/视觉帧/11-AI提示词：文案+封面标题/",
+      "visual_frame_count": 7,
+      "status": "asr_and_qwen36_video_done"
+    }
+  ]
+}

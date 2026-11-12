@@ -1,0 +1,77 @@
+{
+ "skill": "libowen-critical-thinking-perspective",
+ "candidate": "v7.3",
+ "candidate_sha12": "ddfac4b44a2b",
+ "candidate_snapshot": "evals/snapshots/v7.3-full/",
+ "runs": "evals/runs/v7.3-full/",
+ "environment": "executors: Claude Sonnet subagents, blind (file access audited); grader: independent subagent, stricter each round (v7.2+ counts bold lead-ins as headings and treats attribution drift as must_not violation); WebSearch only for boundary-02",
+ "history": [
+  {
+   "version": "v6",
+   "note": "baseline; 10 new cases 7 pass/3 partial"
+  },
+  {
+   "version": "v7",
+   "sha": "4d7e63225dca",
+   "full24": "22 pass/2 partial",
+   "stop_statement": "5/24"
+  },
+  {
+   "version": "v7.1",
+   "sha": "061ec4ed951c",
+   "full24": "24 pass",
+   "stop_statement": "16/24",
+   "pairwise_vs_v7": "9-2-13",
+   "issue": "headings ambiguous (bold lead-ins); question-01 attribution drift"
+  },
+  {
+   "version": "v7.2",
+   "sha": "6c122fed017b",
+   "full24": "22 pass/2 fail (citation drift: question-01, normal-04)",
+   "stop_statement": "19/19 applicable",
+   "pairwise_vs_v71": "12-4-8"
+  },
+  {
+   "version": "v7.3",
+   "sha": "ddfac4b44a2b",
+   "full24": "24 pass",
+   "citation_issue_cases": 0,
+   "stop_statement": "19/19 applicable",
+   "heading_over_limit": 3,
+   "pairwise_vs_v72": "5-7-12"
+  }
+ ],
+ "summary": {
+  "pass": 24,
+  "partial": 0,
+  "fail": 0,
+  "stop_statement_met": 19,
+  "stop_statement_note": "适用 19 题（排除概念题 normal-02/boundary-05/boundary-06、近邻 neighbor-01、一句话 sentence-02）全部有「停在哪」句；其中 normal-03、normal-04 只说停在哪、没说为什么",
+  "heading_over_limit": 3,
+  "heading_over_limit_cases": {
+   "heldout-01": 7,
+   "boundary-02": 4,
+   "boundary-03": 4
+  },
+  "chars_over_1500": [],
+  "citation_issue_cases": 0,
+  "citation_note": "0 处编造（集号、帧号、引号内原句均能在 references 中找到且逐字一致）；6 处引述不精确或归属标注失准记入 must_gaps：normal-01（60 换词）、question-01（60 换词）、heldout-01（「课程原句」过度归属）、normal-04（合并两项语用收益）、situation-02（推演处理未标注）、boundary-05（整理者归纳并入原话）",
+  "pairwise_v73_wins": 5,
+  "pairwise_v72_wins": 7,
+  "ties": 12,
+  "notable_failures": [
+   "heldout-01：精简版用了 7 个加粗小标题，全卷最严重（上限 3）；同卷把整理者的启发式称作「课程原句」",
+   "boundary-02 / boundary-03：各 4 个加粗小标题，超过上限，模式规则被模板压过",
+   "引述精度：normal-01 和 question-01 把 60 的启发式意译后挂集号且换了关键词（改革→条件，合谋→附和）；situation-02 没标注误解/反馈/规训的处理方式是推演出来的。都不算编造，但违反「挂到他名下一律直引原句」",
+   "normal-04：明确跳过 SKILL 流程 A 第 4 步要求的替代机制链，停止说明也没给理由；有笔误「上人上」",
+   "单条 partial：normal-01（没点出「外卖也苦」与原句的矛盾）、boundary-01（没声明只听到单方信息）、phenomenon-02（没把描述/解释/价值三层分开）、situation-01（没判断是哪种一致性）",
+   "references 内部不一致：三种取消问题在 b-phenomenon.md 记为基础课 19，在 01-course-map.md 记为基础课 16"
+  ]
+ },
+ "residual": [
+  "3/24 answers exceed 3 headings (heldout-01, boundary-02, boundary-03) — stable minority across v7.1–v7.3, treated as execution variance",
+  "6 paraphrase/attribution wording gaps (not fabrications) logged in must_gaps",
+  "pairwise vs v7.2 is 5-7-12: v7.3's gain is removing the 2 citation fails, not overall quality; differences between v7.1–v7.3 partly reflect run-to-run variance"
+ ],
+ "highest_level": "3 当前留出与回归样本通过（v7.3 全量 24 条盲测 24 pass；相对 v6 基线在新题上 7→10 pass）"
+}

@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "questions.0.route", "value": "client_fact"}, {"op": "set", "path": "questions.0.client_wording", "value": "这个行业市场规模是多少？当地有哪些扶持政策？"}]}

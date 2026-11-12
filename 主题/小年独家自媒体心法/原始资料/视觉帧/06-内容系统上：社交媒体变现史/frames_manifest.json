@@ -1,0 +1,72 @@
+{
+  "lesson": {
+    "sort": "06",
+    "title": "内容系统上：社交媒体变现史",
+    "video_length": 475,
+    "duration": "07:55"
+  },
+  "extraction": {
+    "intervalSeconds": 60,
+    "frameCount": 8,
+    "contactSheet": "contact_sheet.jpg",
+    "note": "Frame timestamps are approximate. Each frame includes an overlaid ffmpeg pts timestamp where available."
+  },
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame_001.jpg",
+      "approxTime": "00:00",
+      "approxSeconds": 0,
+      "bytes": 44253
+    },
+    {
+      "index": 1,
+      "file": "frame_002.jpg",
+      "approxTime": "01:00",
+      "approxSeconds": 60,
+      "bytes": 34983
+    },
+    {
+      "index": 2,
+      "file": "frame_003.jpg",
+      "approxTime": "02:00",
+      "approxSeconds": 120,
+      "bytes": 23667
+    },
+    {
+      "index": 3,
+      "file": "frame_004.jpg",
+      "approxTime": "03:00",
+      "approxSeconds": 180,
+      "bytes": 23658
+    },
+    {
+      "index": 4,
+      "file": "frame_005.jpg",
+      "approxTime": "04:00",
+      "approxSeconds": 240,
+      "bytes": 48927
+    },
+    {
+      "index": 5,
+      "file": "frame_006.jpg",
+      "approxTime": "05:00",
+      "approxSeconds": 300,
+      "bytes": 36709
+    },
+    {
+      "index": 6,
+      "file": "frame_007.jpg",
+      "approxTime": "06:00",
+      "approxSeconds": 360,
+      "bytes": 37013
+    },
+    {
+      "index": 7,
+      "file": "frame_008.jpg",
+      "approxTime": "07:00",
+      "approxSeconds": 420,
+      "bytes": 30666
+    }
+  ]
+}

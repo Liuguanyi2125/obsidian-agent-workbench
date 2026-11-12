@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "questions.0.route", "value": "designed_solution"}, {"op": "delete", "path": "questions.0.candidate_options"}]}

@@ -1,0 +1,22 @@
+{
+  "$schema": "ppt-template-library-registry/v0.1",
+  "libraries": {
+    "ppt-resource-pack": {
+      "title": "本地 PPT 资源包（木友圈 / 雅客 / 咨询模板等）",
+      "index": "/Users/fangyuan/Documents/New project/outputs/模板标签化尝试/ppt-resource-pack/catalog.json",
+      "preview_root": "/Users/fangyuan/Documents/New project/outputs/模板标签化尝试/ppt-resource-pack",
+      "source_root": "/Users/fangyuan/Desktop/ppt/ppt",
+      "scope": "1,218 个有效演示文件、23,700 页；含木友圈、雅客 PPT、PPT 素材、咨询公司模板和图表示例。",
+      "preview_policy": "文件首屏用 Quick Look，具体候选页使用前必须在 PowerPoint/WPS 原生查看。",
+      "commercial_use": "unknown_or_source_specific"
+    },
+    "business-section": {
+      "title": "商业板块 292 页模板库",
+      "index": "business-section.layout-index.json",
+      "preview_root": "/Users/fangyuan/Documents/New project/outputs/模板标签化尝试/business-section",
+      "source_root": "/Users/fangyuan/Downloads/商业板块.pptx",
+      "scope": "首个逐页视觉分组并人工校准的模板索引。",
+      "commercial_use": "unknown_or_source_specific"
+    }
+  }
+}

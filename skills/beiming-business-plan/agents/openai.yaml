@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥商业计划书"
+  short_description: "编写、修改或审核竞赛、对外优化、融资合作和内部战略类商业计划书"
+  default_prompt: "使用 $beiming-business-plan，按当前决策模式和交付轨道编写或修改这份商业计划书。"
+policy:
+  allow_implicit_invocation: true

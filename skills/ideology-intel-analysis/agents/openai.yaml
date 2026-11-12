@@ -1,0 +1,4 @@
+interface:
+  display_name: "ideology-intel-analysis"
+  short_description: "意识形态情报分析：拆竞品话术与漏洞、从评论选盘，校准承诺与交付边界"
+  default_prompt: "用 $ideology-intel-analysis 拆一下这个竞品账号的话术，看它在占哪些人、有什么漏洞、我该怎么错位竞争。"

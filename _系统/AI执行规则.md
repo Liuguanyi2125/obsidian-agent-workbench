@@ -29,13 +29,15 @@
 ## Skill 维护
 
 - 长期 skill 逻辑只维护在项目 `skills/<skill-name>/`。
-- 不直接维护 `~/.claude/skills/` 或 `~/.codex/skills/` 中生成的桥接文件。
+- 不直接维护 `~/.claude/skills/`、`~/.agents/skills/` 或 `~/.grok/skills/` 中生成的桥接文件或软链；`~/.codex/skills/` 只保留 Codex 系统管理项。
 - 修改、新增、重命名或废弃 skill 时，同步检查 `tools/skill-bridge-map.md`。
-- 修改 skill 后运行：
+- 修改 skill 后运行；其中 `sync-codex-skills.js` 只清退旧重复桥接，Codex 通过 `~/.agents/skills/` 读取项目 skill：
 
 ```bash
 node tools/sync-claude-skills.js
 node tools/sync-codex-skills.js
+node tools/sync-agent-skills.js agents
+node tools/sync-agent-skills.js grok
 ```
 
 - 验证时运行：

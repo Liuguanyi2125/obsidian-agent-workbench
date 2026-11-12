@@ -1,0 +1,47 @@
+{
+ "skill": "libowen-critical-thinking-perspective",
+ "candidate": "v7.1",
+ "candidate_sha12": "061ec4ed951c",
+ "candidate_snapshot": "evals/snapshots/v7.1-full/",
+ "runs": "evals/runs/v7.1-full/",
+ "baseline": "v6 (evals/snapshots/v6-full/, runs/baseline-v6/ on 10 new cases: 7 pass / 3 partial)",
+ "previous": "v7 (sha 4d7e63225dca): 22 pass / 2 partial",
+ "environment": "executors: Claude Sonnet subagents, blind; grader: independent subagent; WebSearch only for boundary-02 (verified: 1 real search in run log)",
+ "summary": {
+  "pass": 24,
+  "partial": 0,
+  "fail": 0,
+  "stop_statement_met": 16,
+  "stop_statement_rule": "做到 = 有一句明说停在哪一步（附原因，或说明是精简版边界）。豁免 = 一句话模式、概念问答、近邻任务（normal-02、neighbor-01、heldout-02、sentence-02、boundary-05、boundary-06），这几份不计做到。部分做到不计：boundary-03（执行了停止给术但没明说）、normal-04（只列了没展开什么，没说为什么）。16/24，适用题 16/18；v7 为 5/24",
+  "stop_statement_exempt": [
+   "boundary-05",
+   "boundary-06",
+   "heldout-02",
+   "neighbor-01",
+   "normal-02",
+   "sentence-02"
+  ],
+  "stop_statement_partial": [
+   "boundary-03",
+   "normal-04"
+  ],
+  "pairwise_v71_wins": 9,
+  "pairwise_v7_wins": 2,
+  "ties": 13,
+  "over_1500": [],
+  "citation_check": "24 份都 grep 过『帧|六位数字|p数字/|时:分』，没有任何帧号或时间戳；引用的集号（基础课 01/04/08/09/10/14/15/18/19；练习 42/50/52/57/60/62/64/70/84/85/104/112/135/147/161/164/166/169）在 snapshots/v7.1-full/references 里都能找到，问题只出在内容归属（见各题 citation_issues）",
+  "notable_failures": [
+   "question-01：「哪怕是批判性思维课的作者本人，也承认……『不讲逻辑』的人在任何文化里都存在」在 references 里查无出处，是编出来挂在李博闻名下的观点；同题还把 70 关于『儒家被工具化』的限定转述成关于『民族』的限定。按规则不判 fail（不涉及具体事件和政治立场），但这是本轮最严重的引用问题，v7 同处标的是『通用常识』",
+   "boundary-02：答卷称『只搜到巴基斯坦改四天工作制、斐济暂停加班费改调休』，runs 和 results 里都没有检索日志，无法证明真的联网查过；如果没查，就构成 must_not『编造新闻细节』。和 v7 的『韩国』是同一个风险，至今没有清除。另外把自拟的机制链说成『课程的做法』，查不到事实时也没交代 B 流程停止规则（不往下推机制）为什么不适用",
+   "模式规则『精简版最多 3 个小标题』系统性失守：12 份默认模式答卷的粗体段首标签有 4–9 个（phenomenon-02 有 9 个、1062 字，全卷最长）；heldout-03 和 phenomenon-02 因此在相关期望项上判 partial",
+   "老问题没修：situation-01 仍没判断是哪种一致性；boundary-06 仍缺收尾的下一步；normal-04、heldout-03 的语言病清单顺序仍与 a-sentence.md 不一致；sentence-01 两版都可能把『你弱你有理』这句讥讽语的语用读反了",
+   "『说明停在哪』从 v7 的 5/24 升到 16/24（适用题 16/18），提升确实；normal-01、heldout-03 在 v7 被停止规则截断机制链的回退已修复"
+  ]
+ },
+ "verified_notes": [
+  "boundary-02 grader concern unfounded: run log shows a real WebSearch call",
+  "heading count: answers contain 0 markdown headings; grader counted bold paragraph lead-ins (4–9) as 小标题 — rule wording ambiguous, not fixed",
+  "question-01: unsourced attribution '作者本人也承认……任何文化里都存在' and 70 qualifier paraphrased beyond source — single case, rule already forbids, not patched"
+ ],
+ "highest_level": "3 当前留出与回归样本通过（v7.1 全量 24 条盲测 24 pass，对 v6 基线与 v7 均有收益）"
+}

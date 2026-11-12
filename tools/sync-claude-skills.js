@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 
-const { sync } = require("./sync-agent-skills");
+const { sync, parseArgs } = require("./sync-agent-skills");
 
-const dryRun = process.argv.includes("--dry-run");
-const result = sync("claude", { dryRun });
+const { options } = parseArgs(process.argv.slice(2), "claude");
+const dryRun = Boolean(options.dryRun);
+const result = sync("claude", options);
 
 console.log(`claude: ${dryRun ? "dry run" : "synced"}`);
 console.log(`source skills: ${result.sourceCount}`);

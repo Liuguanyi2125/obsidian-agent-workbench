@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/cross_host_compare.v1.schema.json",
+  "title": "Gorden WPS-to-PowerPoint native comparison v1",
+  "type": "object",
+  "required": ["schema_version", "status", "candidate_sha256", "mismatches", "mismatch_count"],
+  "properties": {
+    "schema_version": {"const": "gorden.cross_host_compare.v1"},
+    "status": {"enum": ["pending", "passed", "blocked"]},
+    "candidate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "geometry_tolerance_emu": {"const": 6350},
+    "rotation_tolerance_degrees": {"const": 0.01},
+    "crop_tolerance": {
+      "const": 0.005,
+      "description": "Fixed normalized crop-edge tolerance: 0.5 percentage points. It is never scaled from crop_points."
+    },
+    "mismatches": {"type": "array", "items": {"type": "object"}, "maxItems": 200},
+    "mismatch_count": {"type": ["integer", "null"], "minimum": 0}
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "passed"}}, "required": ["status"]},
+      "then": {
+        "properties": {
+          "mismatches": {"type": "array", "maxItems": 0},
+          "mismatch_count": {"const": 0}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "pending"}}, "required": ["status"]},
+      "then": {"properties": {"mismatch_count": {"type": "null"}}}
+    }
+  ]
+}

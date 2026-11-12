@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥财务复核"
+  short_description: "可研先测算再大纲与正文；核财务假设、公式、现金流和回报"
+  default_prompt: "使用 $beiming-finance-review，先完成可研首轮财务模型、原生重算和独立复核，无需已有正文；成稿后再核数字投影。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "李守洲业务认知体系协作搭建"
+  short_description: "通过逐轮追问把真实业务经验沉淀为可续建的八维认知真源"
+  default_prompt: "使用 $李守洲business-cognition-system-builder 从我的真实案例开始，逐轮搭建并维护业务认知体系真源。"

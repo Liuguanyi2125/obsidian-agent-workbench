@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gorden PPT 增量自动化"
+  short_description: "增量续跑、双宿主验证与低 Token 可编辑 PPT 自动化"
+  default_prompt: "Use $gorden-ppt-incremental to resume this editable PPT workflow from the current artifact state and stop before user acceptance."

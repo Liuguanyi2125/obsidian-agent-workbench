@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥可行性研究"
+  short_description: "编写、修改或审核政府、企业及股权投资可行性研究报告"
+  default_prompt: "使用 $beiming-feasibility-study，编写或修改这份可行性研究报告。"
+policy:
+  allow_implicit_invocation: true

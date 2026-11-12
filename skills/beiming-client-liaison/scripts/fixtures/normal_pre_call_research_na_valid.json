@@ -1,0 +1,6 @@
+{
+  "extends": "normal_pre_call_valid.json",
+  "mutations": [
+    {"op": "set", "path": "research_card.location_context", "value": {"status": "NOT_APPLICABLE", "reason": "本项目为全国在线技术服务，不依赖实体选址或区域商圈"}}
+  ]
+}

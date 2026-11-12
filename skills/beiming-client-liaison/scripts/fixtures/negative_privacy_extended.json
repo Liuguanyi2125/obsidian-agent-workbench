@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "first_wechat_reply", "value": "客户微信号：wx_client_2026，身份证号440101199001011234，地址广东省深圳市南山区科技路88号。"}]}

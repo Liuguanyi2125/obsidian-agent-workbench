@@ -1,0 +1,745 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/state.v1.schema.json",
+  "title": "Gorden incremental state v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "created_at",
+    "updated_at",
+    "audit_seq",
+    "last_committed_event",
+    "project_root",
+    "run_root",
+    "ledger_dir",
+    "write_host",
+    "source",
+    "current_candidate",
+    "version_chain",
+    "pages",
+    "legacy_ledgers",
+    "file_cache",
+    "invalidations",
+    "control_paths",
+    "control_path_hashes",
+    "hosts",
+    "cross_host",
+    "technical_b9",
+    "user_acceptance",
+    "ready_for_user_acceptance",
+    "allowed_for_final_merge",
+    "automation",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {"const": "gorden.incremental.state.v1"},
+    "created_at": {"type": "string", "minLength": 1},
+    "updated_at": {"type": "string", "minLength": 1},
+    "audit_seq": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "last_committed_event": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/committedEvent"}
+      ]
+    },
+    "project_root": {"type": ["string", "null"]},
+    "run_root": {"type": "string", "minLength": 1},
+    "ledger_dir": {"type": ["string", "null"]},
+    "write_host": {"enum": ["wps", "powerpoint"]},
+    "host_backends": {
+      "type": "object",
+      "required": ["wps"],
+      "properties": {
+        "wps": {
+          "type": "object",
+          "required": ["backend_id", "functional_evidence_path", "functional_evidence_sha256"],
+          "properties": {
+            "backend_id": {
+              "enum": [
+                "gorden.wps.wpscli-kexecutor.v1",
+                "gorden.wps.taskpane-filemailbox.v1"
+              ]
+            },
+            "functional_evidence_path": {"type": ["string", "null"]},
+            "functional_evidence_sha256": {
+              "oneOf": [
+                {"type": "null"},
+                {"$ref": "#/$defs/sha256"}
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation_hosts": {
+      "type": "array",
+      "prefixItems": [{"const": "wps"}, {"const": "powerpoint"}],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "approved_host_capabilities": {
+      "type": "object",
+      "required": ["wps", "powerpoint"],
+      "properties": {
+        "wps": {"$ref": "#/$defs/approvedCapability"},
+        "powerpoint": {"$ref": "#/$defs/approvedCapability"}
+      },
+      "additionalProperties": false
+    },
+    "source": {"$ref": "#/$defs/artifact"},
+    "current_candidate": {"$ref": "#/$defs/artifact"},
+    "version_chain": {
+      "type": "array",
+      "description": "Each path is the exact mode-0400, current-user-owned, regular non-symlink RUN_ROOT/.gorden-incremental/versions/<sha256>.pptx recovery snapshot. The controller verifies its bytes, record ordering and hash continuity; candidate_path is the visible candidate and a historical record is never patched.",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {"$ref": "#/$defs/versionRecord"}
+    },
+    "pages": {
+      "type": "object",
+      "description": "Keys must exactly equal the current candidate's authoritative contiguous OOXML pages; the controller enforces this cross-field equality.",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[1-9][0-9]*$": {"$ref": "#/$defs/pageState"}
+      },
+      "additionalProperties": false
+    },
+    "legacy_ledgers": {
+      "type": "object",
+      "required": ["errors", "read_only"],
+      "properties": {
+        "errors": {"type": "array", "items": {"type": "object"}},
+        "read_only": {"const": true}
+      },
+      "additionalProperties": true
+    },
+    "file_cache": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/cacheEntry"}
+    },
+    "invalidations": {"type": "array", "items": {"type": "object"}, "maxItems": 100},
+    "control_paths": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "control_path_hashes": {
+      "type": "object",
+      "description": "Its key set must exactly equal control_paths; the controller enforces this cross-field equality.",
+      "maxProperties": 1000,
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/sha256"}
+    },
+    "hosts": {
+      "type": "object",
+      "required": ["wps", "powerpoint"],
+      "properties": {
+        "wps": {"$ref": "#/$defs/hostState"},
+        "powerpoint": {"$ref": "#/$defs/hostState"}
+      },
+      "additionalProperties": false
+    },
+    "cross_host": {"$ref": "#/$defs/crossHostState"},
+    "technical_b9": {"$ref": "#/$defs/statusBinding"},
+    "user_acceptance": {"$ref": "#/$defs/userAcceptanceState"},
+    "ready_for_user_acceptance": {"type": "boolean"},
+    "allowed_for_final_merge": {
+      "type": "boolean",
+      "description": "Sole authoritative merge permission. A legacy page-status top-level permission remains false; nested compatibility data is insufficient without this accepted exact-hash state."
+    },
+    "pending_legacy_revocation": {"$ref": "#/$defs/pendingLegacyRevocation"},
+    "legacy_revocation": {"$ref": "#/$defs/legacyRevocationResult"},
+    "automation": {"$ref": "#/$defs/automation"},
+    "metrics": {"$ref": "#/$defs/metrics"},
+    "last_inspection": {"type": "object"}
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {"allowed_for_final_merge": {"const": true}},
+        "required": ["allowed_for_final_merge"]
+      },
+      "then": {
+        "properties": {
+          "ready_for_user_acceptance": {"const": true},
+          "technical_b9": {
+            "type": "object",
+            "properties": {"status": {"const": "passed"}},
+            "required": ["status"]
+          },
+          "cross_host": {
+            "type": "object",
+            "properties": {
+              "status": {"const": "passed"},
+              "evidence_artifacts": {"$ref": "#/$defs/crossHostEvidenceArtifacts"}
+            },
+            "required": ["status", "evidence_artifacts"]
+          },
+          "hosts": {
+            "type": "object",
+            "properties": {
+              "wps": {
+                "type": "object",
+                "properties": {
+                  "status": {"const": "passed"},
+                  "evidence_artifacts": {"$ref": "#/$defs/closedHostEvidenceArtifacts"}
+                },
+                "required": ["status", "evidence_artifacts"]
+              },
+              "powerpoint": {
+                "type": "object",
+                "properties": {
+                  "status": {"const": "passed"},
+                  "evidence_artifacts": {"$ref": "#/$defs/closedHostEvidenceArtifacts"}
+                },
+                "required": ["status", "evidence_artifacts"]
+              }
+            },
+            "required": ["wps", "powerpoint"]
+          },
+          "user_acceptance": {
+            "type": "object",
+            "properties": {
+              "status": {"const": "accepted"},
+              "page_status_artifacts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["path", "page", "sha256"],
+                  "properties": {
+                    "path": {"type": "string", "minLength": 1},
+                    "page": {"type": "integer", "minimum": 1},
+                    "sha256": {"$ref": "#/$defs/sha256"}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["status", "statement", "accepted_at", "evidence", "page_status_artifacts"]
+          },
+          "pages": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "gates": {
+                  "type": "object",
+                  "properties": {
+                    "B9a": {"$ref": "#/$defs/passedGate"},
+                    "B9b": {"$ref": "#/$defs/passedGate"}
+                  },
+                  "required": ["B9a", "B9b"]
+                }
+              },
+              "required": ["gates"]
+            }
+          }
+        },
+        "required": ["ready_for_user_acceptance", "technical_b9", "cross_host", "hosts", "user_acceptance", "pages"]
+      }
+    },
+    {
+      "if": {
+        "properties": {"ready_for_user_acceptance": {"const": true}},
+        "required": ["ready_for_user_acceptance"]
+      },
+      "then": {
+        "properties": {
+          "technical_b9": {
+            "type": "object",
+            "properties": {"status": {"const": "passed"}},
+            "required": ["status"]
+          },
+          "cross_host": {
+            "type": "object",
+            "properties": {
+              "status": {"const": "passed"},
+              "evidence_artifacts": {"$ref": "#/$defs/crossHostEvidenceArtifacts"}
+            },
+            "required": ["status", "evidence_artifacts"]
+          },
+          "hosts": {
+            "type": "object",
+            "properties": {
+              "wps": {
+                "type": "object",
+                "properties": {
+                  "status": {"const": "passed"},
+                  "evidence_artifacts": {"$ref": "#/$defs/closedHostEvidenceArtifacts"}
+                },
+                "required": ["status", "evidence_artifacts"]
+              },
+              "powerpoint": {
+                "type": "object",
+                "properties": {
+                  "status": {"const": "passed"},
+                  "evidence_artifacts": {"$ref": "#/$defs/closedHostEvidenceArtifacts"}
+                },
+                "required": ["status", "evidence_artifacts"]
+              }
+            },
+            "required": ["wps", "powerpoint"]
+          }
+        },
+        "required": ["technical_b9", "cross_host", "hosts"]
+      }
+    }
+  ],
+  "$defs": {
+    "committedEvent": {
+      "type": "object",
+      "required": ["schema_version", "time", "event", "audit_seq", "event_id", "committed", "payload"],
+      "properties": {
+        "schema_version": {"const": "gorden.event.v1"},
+        "time": {"type": "string", "minLength": 1},
+        "event": {"type": "string", "minLength": 1, "maxLength": 128},
+        "audit_seq": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+        "event_id": {"$ref": "#/$defs/sha256"},
+        "committed": {"const": true},
+        "payload": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableSha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "artifactBinding": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "frozenB9ArtifactBinding": {
+      "description": "Controller-managed canonical JSON at .gorden-incremental/evidence/b9/<sha256>.json; the controller enforces filename/hash equality.",
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "(^|/)\\.gorden-incremental/evidence/b9/[0-9a-f]{64}\\.json$"
+        },
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "frozenAcceptanceEvidence": {
+      "description": "Controller-managed canonical acceptance JSON at .gorden-incremental/evidence/acceptance/<sha256>.json; the controller enforces filename/hash equality.",
+      "type": "object",
+      "required": ["path", "sha256", "source_reference"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "(^|/)\\.gorden-incremental/evidence/acceptance/[0-9a-f]{64}\\.json$"
+        },
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "source_reference": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "pageStatusArtifact": {
+      "type": "object",
+      "required": ["path", "page", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "page": {"type": "integer", "minimum": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "legacyLedgerUpdate": {
+      "type": "object",
+      "required": ["path", "page", "updated_at"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "page": {"type": "integer", "minimum": 1},
+        "updated_at": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "pendingLegacyRevocation": {
+      "description": "CAS revocation queued from exact page-status bytes captured at acceptance.",
+      "type": "object",
+      "required": ["reason", "queued_at", "artifacts"],
+      "properties": {
+        "reason": {"type": "string", "minLength": 1},
+        "queued_at": {"type": "string", "minLength": 1},
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/pageStatusArtifact"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "legacyRevocationResult": {
+      "type": "object",
+      "required": ["status", "reason", "updated_at"],
+      "properties": {
+        "status": {"enum": ["revoked", "blocked"]},
+        "reason": {"type": "string", "minLength": 1},
+        "updated_at": {"type": "string", "minLength": 1},
+        "code": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1},
+        "artifacts": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/legacyLedgerUpdate"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "hostEvidenceArtifacts": {
+      "type": "object",
+      "properties": {
+        "summary": {"$ref": "#/$defs/artifactBinding"},
+        "details": {"$ref": "#/$defs/artifactBinding"},
+        "preview": {"$ref": "#/$defs/artifactBinding"},
+        "b9_manifest": {"$ref": "#/$defs/frozenB9ArtifactBinding"},
+        "b9_report": {"$ref": "#/$defs/frozenB9ArtifactBinding"},
+        "b9_references": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/artifactBinding"}
+        }
+      },
+      "additionalProperties": true
+    },
+    "closedHostEvidenceArtifacts": {
+      "allOf": [
+        {"$ref": "#/$defs/hostEvidenceArtifacts"},
+        {
+          "required": ["summary", "details", "preview", "b9_manifest", "b9_report", "b9_references"],
+          "properties": {
+            "b9_references": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"$ref": "#/$defs/artifactBinding"}
+            }
+          }
+        }
+      ]
+    },
+    "crossHostEvidenceArtifacts": {
+      "type": "object",
+      "required": ["summary"],
+      "properties": {
+        "summary": {"$ref": "#/$defs/artifactBinding"}
+      },
+      "additionalProperties": true
+    },
+    "artifact": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "status",
+        "path",
+        "sha256",
+        "size_bytes",
+        "member_count",
+        "uncompressed_bytes",
+        "slide_count",
+        "pages",
+        "forbidden_features"
+      ],
+      "properties": {
+        "schema_version": {"const": "gorden.pptx_preflight.v1"},
+        "status": {"const": "passed"},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size_bytes": {"type": "integer", "minimum": 1},
+        "member_count": {"type": "integer", "minimum": 1},
+        "uncompressed_bytes": {"type": "integer", "minimum": 1},
+        "slide_count": {"type": "integer", "minimum": 1},
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "integer", "minimum": 1},
+          "uniqueItems": true
+        },
+        "touched_pages": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "uniqueItems": true
+        },
+        "forbidden_features": {"type": "array", "maxItems": 0},
+        "kind": {"type": "string", "minLength": 1},
+        "version": {"type": "integer", "minimum": 0},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "write_host": {"enum": ["wps", "powerpoint"]},
+        "created_at": {"type": "string", "minLength": 1},
+        "captured_from": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "versionRecord": {
+      "description": "Immutable recovery snapshot plus its user-visible candidate path. The controller enforces exact version ordering, exact managed path, owner/mode/type, actual content hash, baseline/source binding, patch source-hash continuity, and last/current binding.",
+      "type": "object",
+      "required": ["version", "kind", "path", "candidate_path", "sha256", "created_at"],
+      "properties": {
+        "version": {"type": "integer", "minimum": 0},
+        "kind": {"enum": ["baseline", "patch", "external_save"]},
+        "path": {
+          "type": "string",
+          "pattern": "(^|/)\\.gorden-incremental/versions/[0-9a-f]{64}\\.pptx$"
+        },
+        "candidate_path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "write_host": {"enum": ["wps", "powerpoint"]},
+        "pages": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+        "touched_pages": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+        "created_at": {"type": "string", "minLength": 1},
+        "captured_from": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "patch"}}, "required": ["kind"]},
+          "then": {"required": ["source_sha256", "write_host"]}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "external_save"}}, "required": ["kind"]},
+          "then": {"required": ["captured_from"]}
+        }
+      ],
+      "additionalProperties": true
+    },
+    "gateState": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string", "minLength": 1},
+        "source": {"type": "string"},
+        "reason": {"type": "string"},
+        "candidate_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": true
+    },
+    "passedGate": {
+      "allOf": [
+        {"$ref": "#/$defs/gateState"},
+        {"properties": {"status": {"const": "passed"}}, "required": ["status"]}
+      ]
+    },
+    "gates": {
+      "type": "object",
+      "required": ["B0", "B0a", "B1", "B2", "B3", "B4", "B5", "B5a", "B5b", "B6", "B7", "B7a", "B7b", "B8", "B9", "B9a", "B9b"],
+      "properties": {
+        "B0": {"$ref": "#/$defs/gateState"},
+        "B0a": {"$ref": "#/$defs/gateState"},
+        "B1": {"$ref": "#/$defs/gateState"},
+        "B2": {"$ref": "#/$defs/gateState"},
+        "B3": {"$ref": "#/$defs/gateState"},
+        "B4": {"$ref": "#/$defs/gateState"},
+        "B5": {"$ref": "#/$defs/gateState"},
+        "B5a": {"$ref": "#/$defs/gateState"},
+        "B5b": {"$ref": "#/$defs/gateState"},
+        "B6": {"$ref": "#/$defs/gateState"},
+        "B7": {"$ref": "#/$defs/gateState"},
+        "B7a": {"$ref": "#/$defs/gateState"},
+        "B7b": {"$ref": "#/$defs/gateState"},
+        "B8": {"$ref": "#/$defs/gateState"},
+        "B9": {"$ref": "#/$defs/gateState"},
+        "B9a": {"$ref": "#/$defs/gateState"},
+        "B9b": {"$ref": "#/$defs/gateState"}
+      },
+      "additionalProperties": true
+    },
+    "pageState": {
+      "type": "object",
+      "required": ["page", "gates", "changed"],
+      "properties": {
+        "page": {"type": "integer", "minimum": 1},
+        "legacy_source": {"type": ["string", "null"]},
+        "gates": {"$ref": "#/$defs/gates"},
+        "legacy_merge_permission": {"type": "object"},
+        "conflicts": {"type": "array", "items": {"type": "string"}},
+        "changed": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "cacheEntry": {
+      "type": "object",
+      "required": ["sha256", "size", "mtime_ns", "ctime_ns", "inode", "device", "page", "role"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size": {"type": "integer", "minimum": 0},
+        "mtime_ns": {"type": "integer", "minimum": 0},
+        "ctime_ns": {"type": "integer", "minimum": 0},
+        "inode": {"type": "integer", "minimum": 0},
+        "device": {"type": "integer", "minimum": 0},
+        "page": {"type": ["integer", "null"], "minimum": 1},
+        "role": {"enum": ["source", "background", "frame", "asset", "layout", "pptx", "qa", "ledger", "input"]}
+      },
+      "additionalProperties": false
+    },
+    "statusBinding": {
+      "type": "object",
+      "required": ["status", "candidate_sha256"],
+      "properties": {
+        "status": {"type": "string", "minLength": 1},
+        "candidate_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "validated_at": {"type": "string", "minLength": 1},
+        "invalidated_by": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": true
+    },
+    "hostState": {
+      "allOf": [
+        {"$ref": "#/$defs/statusBinding"},
+        {
+          "type": "object",
+          "properties": {
+            "result": {"type": "object"},
+            "evidence_artifacts": {"$ref": "#/$defs/hostEvidenceArtifacts"}
+          }
+        }
+      ]
+    },
+    "crossHostState": {
+      "allOf": [
+        {"$ref": "#/$defs/statusBinding"},
+        {
+          "type": "object",
+          "properties": {
+            "compared_at": {"type": "string", "minLength": 1},
+            "mismatch_count": {"type": ["integer", "null"], "minimum": 0},
+            "mismatches": {"type": "array"},
+            "evidence_artifacts": {"$ref": "#/$defs/crossHostEvidenceArtifacts"}
+          }
+        }
+      ]
+    },
+    "userAcceptanceState": {
+      "allOf": [
+        {"$ref": "#/$defs/statusBinding"},
+        {
+          "type": "object",
+          "properties": {
+            "statement": {"$ref": "#/$defs/mergeAuthorizationStatement"},
+            "accepted_at": {"type": "string", "minLength": 1},
+            "evidence": {"$ref": "#/$defs/frozenAcceptanceEvidence"},
+            "page_status_artifacts": {
+              "type": "array",
+              "description": "Normalized page identities must be unique and belong to current_candidate.pages; the controller enforces those cross-item/cross-field constraints.",
+              "uniqueItems": true,
+              "items": {"$ref": "#/$defs/pageStatusArtifact"}
+            }
+          }
+        }
+      ]
+    },
+    "approvedCapability": {
+      "type": "object",
+      "required": [
+        "backend_id", "capability_fingerprint", "host_version", "approved_at", "doctor_status",
+        "runtime_ready", "functional_capabilities_verified", "functional_evidence_sha256",
+        "functional_evidence_schema_version", "functional_evidence_suite_id",
+        "framing_verified", "fixture_run_gate_passed"
+      ],
+      "properties": {
+        "backend_id": {"type": ["string", "null"]},
+        "capability_fingerprint": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "host_version": {"type": ["string", "null"]},
+        "approved_at": {"type": ["string", "null"]},
+        "doctor_status": {"type": ["string", "null"]},
+        "runtime_ready": {"type": "boolean"},
+        "functional_capabilities_verified": {"type": "boolean"},
+        "functional_evidence_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "functional_evidence_schema_version": {"type": ["string", "null"]},
+        "functional_evidence_suite_id": {"type": ["string", "null"]},
+        "framing_verified": {"type": ["boolean", "null"]},
+        "fixture_run_gate_passed": {"type": ["boolean", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"functional_capabilities_verified": {"const": true}},
+            "required": ["functional_capabilities_verified"]
+          },
+          "then": {
+            "properties": {
+              "backend_id": {"type": "string", "minLength": 1},
+              "host_version": {"type": "string", "minLength": 1},
+              "functional_evidence_sha256": {"$ref": "#/$defs/sha256"},
+              "functional_evidence_schema_version": {"type": "string", "minLength": 1},
+              "functional_evidence_suite_id": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"runtime_ready": {"const": true}},
+            "required": ["runtime_ready"]
+          },
+          "then": {
+            "properties": {
+              "doctor_status": {"enum": ["passed", "ready", "available"]},
+              "functional_capabilities_verified": {"const": true}
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "automation": {
+      "type": "object",
+      "required": ["max_fix_rounds", "fix_rounds", "last_signature", "oscillation_detected", "last_blocker_signature", "repeat_blocker_count", "host_issue_history"],
+      "properties": {
+        "max_fix_rounds": {"const": 3},
+        "fix_rounds": {"type": "integer", "minimum": 0, "maximum": 3},
+        "last_signature": {"type": ["string", "null"]},
+        "oscillation_detected": {"type": "boolean"},
+        "last_blocker_signature": {"type": ["string", "null"]},
+        "repeat_blocker_count": {"type": "integer", "minimum": 0},
+        "host_issue_history": {"type": "array"}
+      },
+      "additionalProperties": true
+    },
+    "usageCounter": {
+      "type": "object",
+      "required": ["model_calls", "input_tokens", "output_tokens"],
+      "properties": {
+        "model_calls": {"type": "integer", "minimum": 0},
+        "input_tokens": {"type": "integer", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["model_calls", "input_tokens", "output_tokens", "noop_runs", "by_label"],
+      "properties": {
+        "model_calls": {"type": "integer", "minimum": 0},
+        "input_tokens": {"type": "integer", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0},
+        "noop_runs": {"type": "integer", "minimum": 0},
+        "by_label": {
+          "type": "object",
+          "required": ["baseline", "incremental"],
+          "properties": {
+            "baseline": {"$ref": "#/$defs/usageCounter"},
+            "incremental": {"$ref": "#/$defs/usageCounter"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "mergeAuthorizationStatement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^[^\\u0000-\\u0008\\u000B-\\u001F]*$",
+      "allOf": [
+        {"pattern": "(?:可以进入最终合并|允许进入最终合并|同意进入最终合并)"},
+        {"not": {"pattern": "(?:[?？]|是否|能否|可否|可以吗|行吗|吗)"}},
+        {"not": {"pattern": "(?:不接受|不通过|不能合并|不能进入最终合并|不要合并|需要返工|还有问题|未验收|不确认|不同意|没通过|未通过|拒绝|暂不|先别合并|没有确认|并未确认|尚未确认|未确认|不能确认|无法确认|尚不能|还不能|尚未|还没|不确定|暂时|不允许合并|不允许进入最终合并|不可以进入最终合并|不进入最终合并)"}}
+      ]
+    }
+  }
+}

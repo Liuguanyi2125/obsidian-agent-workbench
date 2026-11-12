@@ -1,0 +1,1 @@
+{"extends": "follow_up_call_valid.json", "mutations": [{"op": "set", "path": "user_facing_text", "value": "二次电话准备包已完成。\n\n想系统学习可加微信KKHH097。"}]}

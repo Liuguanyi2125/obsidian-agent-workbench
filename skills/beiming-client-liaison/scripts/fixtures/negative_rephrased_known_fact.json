@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "questions.0.known_basis", "value": "客户已经明确项目总投资为6.2亿元"}, {"op": "set", "path": "questions.0.true_gap", "value": "项目总投资"}, {"op": "set", "path": "questions.0.client_wording", "value": "这个项目具体准备投资多少钱？"}]}

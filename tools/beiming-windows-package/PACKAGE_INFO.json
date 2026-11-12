@@ -1,0 +1,13 @@
+{
+  "package_name": "北冥Skill Windows全量迁移包",
+  "package_version": "20260907_v7",
+  "platform": "Windows",
+  "minimum_windows": "Windows 10",
+  "minimum_powershell": "5.1",
+  "skill_count": 10,
+  "install_library": "%USERPROFILE%/Documents/北冥Skill工作台",
+  "discovery_roots": ["%USERPROFILE%/.agents/skills"],
+  "runtime_mode": "copy",
+  "includes_external_private_corpus": false,
+  "full_runtime_validation_available": true
+}

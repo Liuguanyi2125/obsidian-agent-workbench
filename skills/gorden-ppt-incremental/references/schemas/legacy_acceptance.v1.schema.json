@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/legacy_acceptance.v1.schema.json",
+  "title": "Gorden controller-owned legacy-ledger acceptance block v1",
+  "description": "Schema only for the nested gorden_incremental object written to explicitly named page-status ledgers. The enclosing legacy ledger's top-level allowed_for_final_merge is always false; this nested exact-hash grant is effective only with accepted state and is CAS-revoked on invalidation.",
+  "type": "object",
+  "required": ["schema_version", "candidate_sha256", "user_acceptance", "allowed_for_final_merge"],
+  "properties": {
+    "schema_version": {"const": "gorden.legacy_acceptance.v1"},
+    "candidate_sha256": {"$ref": "#/$defs/sha256"},
+    "user_acceptance": {
+      "type": "object",
+      "required": ["status", "candidate_sha256", "statement", "evidence_sha256", "recorded_at"],
+      "properties": {
+        "status": {"const": "accepted"},
+        "candidate_sha256": {"$ref": "#/$defs/sha256"},
+        "statement": {"$ref": "#/$defs/mergeAuthorizationStatement"},
+        "evidence_sha256": {"$ref": "#/$defs/sha256"},
+        "recorded_at": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "allowed_for_final_merge": {"const": true}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "mergeAuthorizationStatement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^[^\\u0000-\\u0008\\u000B-\\u001F]*$",
+      "allOf": [
+        {"pattern": "(?:可以进入最终合并|允许进入最终合并|同意进入最终合并)"},
+        {"not": {"pattern": "(?:[?？]|是否|能否|可否|可以吗|行吗|吗)"}},
+        {"not": {"pattern": "(?:不接受|不通过|不能合并|不能进入最终合并|不要合并|需要返工|还有问题|未验收|不确认|不同意|没通过|未通过|拒绝|暂不|先别合并|没有确认|并未确认|尚未确认|未确认|不能确认|无法确认|尚不能|还不能|尚未|还没|不确定|暂时|不允许合并|不允许进入最终合并|不可以进入最终合并|不进入最终合并)"}}
+      ]
+    }
+  }
+}

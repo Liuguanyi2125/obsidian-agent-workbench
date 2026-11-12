@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "user_facing_text", "value": "我们做过上百个同类项目，对这个行业非常专业。"}]}

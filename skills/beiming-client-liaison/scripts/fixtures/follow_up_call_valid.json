@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "mode": "follow_up_call",
+  "state": "call_ready",
+  "research_status": "complete",
+  "research_basis": "inherited",
+  "prior_research_ref": {
+    "path": "__FIXTURES_DIR__/follow_up_prior_research_card.json",
+    "sha256": "525418f95d8772560bcfeb9164591cd86abc67266c017c353da5e51dd96e18e4"
+  },
+  "project_profile": {
+    "purpose": "融资计划书",
+    "primary_reader": "潜在投资人",
+    "decision_action": "判断是否进入投资洽谈",
+    "project_stage": "产品验证",
+    "project_type": "技术型融资",
+    "asset_form": "技术、团队和运营平台",
+    "transaction_mode": "股权融资",
+    "regulatory_intensity": "medium",
+    "source_status": "上一轮已确认主体、产品和融资用途"
+  },
+  "previous_unclosed_ids": [
+    "G07",
+    "G09"
+  ],
+  "previous_closed_ids": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G08"
+  ],
+  "call_goals": [
+    "关闭收入参数",
+    "关闭融资里程碑",
+    "确认两项资料责任人"
+  ],
+  "first_wechat_reply": "上次已确认事项我已保留，本次电话只关闭收入参数、融资里程碑和资料责任人。",
+  "questions": [
+    {
+      "question_id": "F01",
+      "source_gap_id": "G07",
+      "trigger_reason": "上一轮未确认收入参数",
+      "known_basis": "产品和付费方已确认",
+      "true_gap": "客单价与付费转化",
+      "client_wording": "沿用上次确认的产品范围，首年客单价和付费客户数按哪个版本？",
+      "route": "client_fact",
+      "candidate_options": [
+        "保守版",
+        "推荐版"
+      ],
+      "answer_owner": "业务负责人",
+      "evidence_needed": "报价或目标表",
+      "impact": [
+        "收入预测"
+      ],
+      "blocking": true,
+      "already_answered": false
+    },
+    {
+      "question_id": "F02",
+      "source_gap_id": "G09",
+      "trigger_reason": "上一轮未确认本轮里程碑",
+      "known_basis": "融资额已确认",
+      "true_gap": "资金使用后的可验证成果",
+      "client_wording": "本轮资金到位后，12个月内以哪三项结果作为完成标志？",
+      "route": "designed_solution",
+      "candidate_options": [
+        "产品上线与签约",
+        "区域扩张与收入目标"
+      ],
+      "answer_owner": "创始人",
+      "evidence_needed": "里程碑书面确认",
+      "impact": [
+        "资金用途",
+        "融资安排"
+      ],
+      "blocking": true,
+      "already_answered": false
+    }
+  ],
+  "manual_call_support": {
+    "note_fields": [
+      "缺口编号",
+      "现行版本",
+      "确认人",
+      "时间"
+    ],
+    "rescue_phrases": [
+      "上次已确认的内容不再重复，这次只关闭两个未决参数。"
+    ]
+  },
+  "user_facing_text": "本次只核对上一轮尚未关闭的两项，不重新询问已经确认的内容。",
+  "capabilities": {
+    "realtime_audio_input": false,
+    "system_audio_capture": false,
+    "automatic_transcription": false,
+    "external_actions": false
+  },
+  "automation_actions": []
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥订单识别"
+  short_description: "接单前判断文种、用途、承接边界、专业风险和真实工作量"
+  default_prompt: "使用 $beiming-order-triage，判断这份文案订单能否承接以及应如何定边界。"
+policy:
+  allow_implicit_invocation: true

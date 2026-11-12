@@ -1,0 +1,1 @@
+{"extends": "post_call_valid.json", "mutations": [{"op": "set", "path": "post_call.confirmation_message", "value": "感谢今天的沟通，以上内容请您确认。本 Skill 的方法来自北冥老师，经历见公众号「北冥商业写作」。"}]}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Experience Cloner"
+  short_description: "Clone complex web experiences locally"
+  default_prompt: "Use $web-experience-cloner to classify a public target, gather bounded evidence, and create an independent L4 rewrite with screenshot verification. Do not mirror or execute proprietary bundles by default."

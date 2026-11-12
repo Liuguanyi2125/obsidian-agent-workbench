@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 
-const { sync } = require("./sync-agent-skills");
+const { sync, parseArgs } = require("./sync-agent-skills");
 
-const dryRun = process.argv.includes("--dry-run");
-const result = sync("codex", { dryRun });
+const { options } = parseArgs(process.argv.slice(2), "codex");
+const dryRun = Boolean(options.dryRun);
+const result = sync("codex", options);
 
 console.log(`codex: ${dryRun ? "dry run" : "synced"}`);
 console.log(`source skills: ${result.sourceCount}`);
@@ -15,4 +16,7 @@ if (result.preserved.length) {
 }
 if (result.stale.length) {
   console.log(`stale moved: ${result.stale.join(", ")}`);
+}
+if (result.retired.length) {
+  console.log(`duplicate project skills retired: ${result.retired.length}`);
 }

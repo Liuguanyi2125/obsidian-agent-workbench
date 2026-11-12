@@ -1,0 +1,479 @@
+{
+  "nodes": [
+    {
+      "id": "overview",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/00-总览.md",
+      "x": 0,
+      "y": -420,
+      "width": 360,
+      "height": 120
+    },
+    {
+      "id": "theme-0",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/主题地图/平台流量机制.md",
+      "x": -840,
+      "y": -120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-0-atom-0",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-002_不同平台爆款数据到底应该看什么.md",
+      "x": -840,
+      "y": 120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-0-atom-1",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-003_小红书为什么先改封面标题.md",
+      "x": -840,
+      "y": 290,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-0-atom-2",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-004_抖音视频号起号为什么先看前几秒.md",
+      "x": -840,
+      "y": 460,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-0-atom-3",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-010_爆款视频流量密码到底拆什么.md",
+      "x": -840,
+      "y": 630,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-0-atom-4",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/CON-XYN-002_账号使用权.md",
+      "x": -840,
+      "y": 800,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-1",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/主题地图/账号定位与人设.md",
+      "x": -420,
+      "y": -120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-1-atom-0",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-001_自媒体新手如何判断自己处在哪个阶段.md",
+      "x": -420,
+      "y": 120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-1-atom-1",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-005_无产品的人怎么做账号定位.md",
+      "x": -420,
+      "y": 290,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-1-atom-2",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-006_有产品的人怎么用个人 IP 拉升产品溢价.md",
+      "x": -420,
+      "y": 460,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-1-atom-3",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/CON-XYN-001_自媒体三阶段.md",
+      "x": -420,
+      "y": 630,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-1-atom-4",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/CON-XYN-004_粉丝粘性.md",
+      "x": -420,
+      "y": 800,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-2",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/主题地图/内容系统与变现.md",
+      "x": 0,
+      "y": -120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-2-atom-0",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-001_自媒体新手如何判断自己处在哪个阶段.md",
+      "x": 0,
+      "y": 120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-2-atom-1",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-006_有产品的人怎么用个人 IP 拉升产品溢价.md",
+      "x": 0,
+      "y": 290,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-2-atom-2",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-007_为什么内容系统要从变现史看.md",
+      "x": 0,
+      "y": 460,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-2-atom-3",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-008_账号内容系统应该怎么搭.md",
+      "x": 0,
+      "y": 630,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-2-atom-4",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-009_直播系统应该如何放进账号里.md",
+      "x": 0,
+      "y": 800,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-3",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/主题地图/精准获客与转化.md",
+      "x": 420,
+      "y": -120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-3-atom-0",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-003_小红书为什么先改封面标题.md",
+      "x": 420,
+      "y": 120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-3-atom-1",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-009_直播系统应该如何放进账号里.md",
+      "x": 420,
+      "y": 290,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-3-atom-2",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-010_爆款视频流量密码到底拆什么.md",
+      "x": 420,
+      "y": 460,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-3-atom-3",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-011_精准获客内容为什么先排除谁.md",
+      "x": 420,
+      "y": 630,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-3-atom-4",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/CON-XYN-003_泛流量与精准流量.md",
+      "x": 420,
+      "y": 800,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-4",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/主题地图/AI 辅助内容生产.md",
+      "x": 840,
+      "y": -120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-4-atom-0",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/QST-XYN-012_AI 提示词如何进入内容工作流.md",
+      "x": 840,
+      "y": 120,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-4-atom-1",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/CON-XYN-015_AI 提示词素材化.md",
+      "x": 840,
+      "y": 290,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-4-atom-2",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/OPI-XYN-013_AI 提示词不是万能句，是可复用上下文.md",
+      "x": 840,
+      "y": 460,
+      "width": 340,
+      "height": 120
+    },
+    {
+      "id": "theme-4-atom-3",
+      "type": "file",
+      "file": "主题/小年独家自媒体心法/原子知识网络/原子/SOL-XYN-015_AI 文案封面提示词链.md",
+      "x": 840,
+      "y": 630,
+      "width": 340,
+      "height": 120
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "fromNode": "overview",
+      "fromSide": "bottom",
+      "toNode": "theme-0",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-2",
+      "fromNode": "theme-0",
+      "fromSide": "bottom",
+      "toNode": "theme-0-atom-0",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-3",
+      "fromNode": "theme-0",
+      "fromSide": "bottom",
+      "toNode": "theme-0-atom-1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-4",
+      "fromNode": "theme-0",
+      "fromSide": "bottom",
+      "toNode": "theme-0-atom-2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-5",
+      "fromNode": "theme-0",
+      "fromSide": "bottom",
+      "toNode": "theme-0-atom-3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-6",
+      "fromNode": "theme-0",
+      "fromSide": "bottom",
+      "toNode": "theme-0-atom-4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-7",
+      "fromNode": "overview",
+      "fromSide": "bottom",
+      "toNode": "theme-1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-8",
+      "fromNode": "theme-1",
+      "fromSide": "bottom",
+      "toNode": "theme-1-atom-0",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-9",
+      "fromNode": "theme-1",
+      "fromSide": "bottom",
+      "toNode": "theme-1-atom-1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-10",
+      "fromNode": "theme-1",
+      "fromSide": "bottom",
+      "toNode": "theme-1-atom-2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-11",
+      "fromNode": "theme-1",
+      "fromSide": "bottom",
+      "toNode": "theme-1-atom-3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-12",
+      "fromNode": "theme-1",
+      "fromSide": "bottom",
+      "toNode": "theme-1-atom-4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-13",
+      "fromNode": "overview",
+      "fromSide": "bottom",
+      "toNode": "theme-2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-14",
+      "fromNode": "theme-2",
+      "fromSide": "bottom",
+      "toNode": "theme-2-atom-0",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-15",
+      "fromNode": "theme-2",
+      "fromSide": "bottom",
+      "toNode": "theme-2-atom-1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-16",
+      "fromNode": "theme-2",
+      "fromSide": "bottom",
+      "toNode": "theme-2-atom-2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-17",
+      "fromNode": "theme-2",
+      "fromSide": "bottom",
+      "toNode": "theme-2-atom-3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-18",
+      "fromNode": "theme-2",
+      "fromSide": "bottom",
+      "toNode": "theme-2-atom-4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-19",
+      "fromNode": "overview",
+      "fromSide": "bottom",
+      "toNode": "theme-3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-20",
+      "fromNode": "theme-3",
+      "fromSide": "bottom",
+      "toNode": "theme-3-atom-0",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-21",
+      "fromNode": "theme-3",
+      "fromSide": "bottom",
+      "toNode": "theme-3-atom-1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-22",
+      "fromNode": "theme-3",
+      "fromSide": "bottom",
+      "toNode": "theme-3-atom-2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-23",
+      "fromNode": "theme-3",
+      "fromSide": "bottom",
+      "toNode": "theme-3-atom-3",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-24",
+      "fromNode": "theme-3",
+      "fromSide": "bottom",
+      "toNode": "theme-3-atom-4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-25",
+      "fromNode": "overview",
+      "fromSide": "bottom",
+      "toNode": "theme-4",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-26",
+      "fromNode": "theme-4",
+      "fromSide": "bottom",
+      "toNode": "theme-4-atom-0",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-27",
+      "fromNode": "theme-4",
+      "fromSide": "bottom",
+      "toNode": "theme-4-atom-1",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-28",
+      "fromNode": "theme-4",
+      "fromSide": "bottom",
+      "toNode": "theme-4-atom-2",
+      "toSide": "top"
+    },
+    {
+      "id": "edge-29",
+      "fromNode": "theme-4",
+      "fromSide": "bottom",
+      "toNode": "theme-4-atom-3",
+      "toSide": "top"
+    }
+  ]
+}

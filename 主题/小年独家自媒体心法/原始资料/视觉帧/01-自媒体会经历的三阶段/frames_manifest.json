@@ -1,0 +1,86 @@
+{
+  "lesson": {
+    "sort": "01",
+    "title": "自媒体会经历的三阶段",
+    "video_length": 593,
+    "duration": "09:53"
+  },
+  "extraction": {
+    "intervalSeconds": 60,
+    "frameCount": 10,
+    "contactSheet": "contact_sheet.jpg",
+    "note": "Frame timestamps are approximate. Each frame includes an overlaid ffmpeg pts timestamp where available."
+  },
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame_001.jpg",
+      "approxTime": "00:00",
+      "approxSeconds": 0,
+      "bytes": 17907
+    },
+    {
+      "index": 1,
+      "file": "frame_002.jpg",
+      "approxTime": "01:00",
+      "approxSeconds": 60,
+      "bytes": 20243
+    },
+    {
+      "index": 2,
+      "file": "frame_003.jpg",
+      "approxTime": "02:00",
+      "approxSeconds": 120,
+      "bytes": 13630
+    },
+    {
+      "index": 3,
+      "file": "frame_004.jpg",
+      "approxTime": "03:00",
+      "approxSeconds": 180,
+      "bytes": 46393
+    },
+    {
+      "index": 4,
+      "file": "frame_005.jpg",
+      "approxTime": "04:00",
+      "approxSeconds": 240,
+      "bytes": 21338
+    },
+    {
+      "index": 5,
+      "file": "frame_006.jpg",
+      "approxTime": "05:00",
+      "approxSeconds": 300,
+      "bytes": 20702
+    },
+    {
+      "index": 6,
+      "file": "frame_007.jpg",
+      "approxTime": "06:00",
+      "approxSeconds": 360,
+      "bytes": 9130
+    },
+    {
+      "index": 7,
+      "file": "frame_008.jpg",
+      "approxTime": "07:00",
+      "approxSeconds": 420,
+      "bytes": 13120
+    },
+    {
+      "index": 8,
+      "file": "frame_009.jpg",
+      "approxTime": "08:00",
+      "approxSeconds": 480,
+      "bytes": 56810
+    },
+    {
+      "index": 9,
+      "file": "frame_010.jpg",
+      "approxTime": "09:00",
+      "approxSeconds": 540,
+      "bytes": 55315
+    }
+  ]
+}

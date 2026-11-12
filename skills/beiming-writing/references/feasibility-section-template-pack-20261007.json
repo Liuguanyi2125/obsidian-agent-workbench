@@ -1,0 +1,53 @@
+{
+  "profile_id": "FS_SECTION_TEMPLATE_PACK_20261007_V1",
+  "source_files": {
+    "engineering": {
+      "filename": "第五章建设方案中工程方案.docx",
+      "sha256": "a6ee4273dba0e64c548c6758a007cc378adcc1bf1b546e8bb2ed9d01f71d49ce"
+    },
+    "energy": {
+      "filename": "第十一章 节能分析.docx",
+      "sha256": "e31c58588ae4a7b9e4810ab1187562c04971c8a23d4f153d01f26c1a0b4c328e"
+    },
+    "tender": {
+      "filename": "第十二章 项目招投标.docx",
+      "sha256": "46312b7568721c86a1e0e20d0ca27a608ec3d49f6051bba1b7b5d31b56085306"
+    },
+    "investment_estimate": {
+      "filename": "洛隆县玉西乡小学学生宿舍新建项目_总投资估算表_取费依据文件名称修订.xlsx",
+      "sha256": "2d6de3c7c09dfe4b8bff01cb396f7c6a38082ffe8306dbf34d627c421f512a08"
+    }
+  },
+  "section_profiles": {
+    "engineering": "FS_ENGINEERING_SOLUTION_TEMPLATE_FIT",
+    "energy": "FS_ENERGY_ANALYSIS_TEMPLATE_FIT",
+    "tender": "FS_TENDER_TEMPLATE_FIT",
+    "investment_estimate": "FS_CONSTRUCTION_INVESTMENT_ESTIMATE_TEMPLATE_FIT"
+  },
+  "universal_outline_mapping": {
+    "engineering": "chapter_5",
+    "energy": "chapter_9",
+    "tender": "chapter_10_procurement_contracts",
+    "investment_estimate": "chapter_7_and_finance_appendix"
+  },
+  "formal_full_report_effective_body_min_chars": 35000,
+  "migration_allowed": [
+    "section structure",
+    "argument order",
+    "table roles",
+    "formula relationships",
+    "source/status fields",
+    "current-project adaptation rules"
+  ],
+  "migration_forbidden": [
+    "project names",
+    "locations",
+    "project-specific quantities",
+    "rates and fee amounts",
+    "energy consumption values",
+    "policy conclusions",
+    "images",
+    "tender thresholds from old jurisdictions",
+    "financial results"
+  ]
+}

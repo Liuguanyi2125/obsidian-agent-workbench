@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "mode": "urgent_call",
+  "state": "urgent_call",
+  "research_status": "not_completed_urgent",
+  "project_profile": {"purpose": "尚待确认", "primary_reader": "尚待确认", "decision_action": "尚待确认", "project_stage": "未知", "project_type": "未知", "asset_form": "未知", "transaction_mode": "未知", "regulatory_intensity": "unknown", "source_status": "资料为空"},
+  "call_goals": ["确认文件用途", "确认项目主体和范围", "约定资料与下一步"],
+  "first_wechat_reply": "电话已收到。当前资料为空，我先用五个基础问题确认项目边界，会后完成行业速研再书面补充。",
+  "questions": [
+    {"question_id": "Q01", "trigger_reason": "用途未知", "known_basis": "仅收到来电", "true_gap": "文件用途与读者", "client_wording": "这份材料主要给谁看，希望对方作出什么决定？", "route": "client_fact", "candidate_options": ["审批", "融资", "合作", "内部决策"], "answer_owner": "客户联系人", "evidence_needed": "口头确认后书面回执", "impact": ["文种与结构"], "blocking": true, "already_answered": false},
+    {"question_id": "Q02", "trigger_reason": "主体未知", "known_basis": "未收到资料", "true_gap": "委托方与项目主体", "client_wording": "委托方、项目主体和实际实施方分别是谁？", "route": "client_fact", "candidate_options": ["同一主体", "多个合作主体"], "answer_owner": "客户联系人", "evidence_needed": "主体名称", "impact": ["项目概况"], "blocking": true, "already_answered": false},
+    {"question_id": "Q03", "trigger_reason": "项目范围未知", "known_basis": "未收到资料", "true_gap": "产品、服务或建设内容", "client_wording": "这个项目最终要提供什么产品或服务，当前计划建设哪些内容？", "route": "client_fact", "candidate_options": ["实体建设", "技术平台", "运营服务"], "answer_owner": "项目负责人", "evidence_needed": "项目简介", "impact": ["整体方案"], "blocking": true, "already_answered": false},
+    {"question_id": "Q04", "trigger_reason": "阶段未知", "known_basis": "未收到资料", "true_gap": "已发生事实与未来计划", "client_wording": "项目现在处于想法、筹备、建设还是运营阶段，哪些内容已经落实？", "route": "client_fact", "candidate_options": ["筹备", "建设", "运营"], "answer_owner": "项目负责人", "evidence_needed": "现状材料", "impact": ["事实边界"], "blocking": true, "already_answered": false},
+    {"question_id": "Q05", "trigger_reason": "资料和节点未知", "known_basis": "未收到资料", "true_gap": "已有材料、责任人和期限", "client_wording": "现有资料由谁汇总，最晚什么时候需要初稿？", "route": "client_fact", "candidate_options": ["先发目录", "先发全部原件"], "answer_owner": "客户联系人", "evidence_needed": "资料清单与时间确认", "impact": ["交付计划"], "blocking": true, "already_answered": false}
+  ],
+  "manual_call_support": {"note_fields": ["客户原话", "待确认", "责任人", "下一步"], "rescue_phrases": ["我先确认项目边界，会后完成行业速研再给您发针对性补充问题。"]},
+  "user_facing_text": "这次来电较突然，我先确认五个基础事项，会后完成行业速研后再书面补充。",
+  "capabilities": {"realtime_audio_input": false, "system_audio_capture": false, "automatic_transcription": false, "external_actions": false},
+  "automation_actions": []
+}

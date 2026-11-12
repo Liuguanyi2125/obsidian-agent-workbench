@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/user_acceptance.v1.schema.json",
+  "title": "Gorden explicit user acceptance evidence v1",
+  "description": "Intake acceptance JSON. After validation the controller stores canonical read-only bytes at .gorden-incremental/evidence/acceptance/<sha256>.json and records that managed binding in state.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "candidate_sha256",
+    "accepted",
+    "actor",
+    "recorded_from",
+    "source_reference",
+    "user_statement"
+  ],
+  "properties": {
+    "schema_version": {"const": "gorden.user_acceptance.v1"},
+    "candidate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "accepted": {"const": true},
+    "actor": {"const": "user"},
+    "recorded_from": {"const": "direct_user_message"},
+    "source_reference": {"type": "string", "minLength": 1},
+    "user_statement": {"$ref": "#/$defs/mergeAuthorizationStatement"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "mergeAuthorizationStatement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "pattern": "^[^\\u0000-\\u0008\\u000B-\\u001F]*$",
+      "allOf": [
+        {"pattern": "(?:可以进入最终合并|允许进入最终合并|同意进入最终合并)"},
+        {"not": {"pattern": "(?:[?？]|是否|能否|可否|可以吗|行吗|吗)"}},
+        {"not": {"pattern": "(?:不接受|不通过|不能合并|不能进入最终合并|不要合并|需要返工|还有问题|未验收|不确认|不同意|没通过|未通过|拒绝|暂不|先别合并|没有确认|并未确认|尚未确认|未确认|不能确认|无法确认|尚不能|还不能|尚未|还没|不确定|暂时|不允许合并|不允许进入最终合并|不可以进入最终合并|不进入最终合并)"}}
+      ]
+    }
+  }
+}

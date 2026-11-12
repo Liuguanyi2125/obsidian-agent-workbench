@@ -1,0 +1,11 @@
+{
+  "package_name": "北冥Skill全量迁移包",
+  "package_version": "20260907_v3",
+  "platform": "macOS",
+  "skill_count": 10,
+  "runtime_root": "~/Documents/北冥Skill工作台",
+  "discovery_roots": [
+    "~/.agents/skills"
+  ],
+  "includes_external_private_corpus": false
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥资料整理"
+  short_description: "整理客户文件、公开研究、证据台账、资料缺口和版本冲突"
+  default_prompt: "使用 $beiming-source-intake，整理这批客户资料并建立可写作的证据底座。"
+policy:
+  allow_implicit_invocation: true

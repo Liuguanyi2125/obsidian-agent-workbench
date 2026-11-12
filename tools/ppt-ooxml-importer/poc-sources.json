@@ -1,0 +1,380 @@
+{
+  "schema": "ppt-ooxml-importer/poc-sources-v1",
+  "source_policy": "read_only",
+  "notes": [
+    "All source locators and hashes were verified directly from OOXML on 2026-08-14.",
+    "The combined fixture contains P1 cover, P2 imported seven-picture group, P3 imported native chart, and P4 the full animated source slide.",
+    "Provenance matching is intentionally a five-field subset contract; importers may add destination IDs and dependency maps."
+  ],
+  "sources": [
+    {
+      "source_key": "purple_slide432_seven_image_group",
+      "deck_path": "/Users/fangyuan/Desktop/ppt/ppt/ppt资源包/B107-最新500页全动画PPT模板/【动画版】500页创意图文排版PPT模板-紫金版.pptx",
+      "deck_sha256": "9463c1b7fbbedac234c218a030dcadb657614a9be82b53a198477f4619d822bf",
+      "deck_size_bytes": 272480978,
+      "slide_ordinal": 432,
+      "slide_part": "ppt/slides/slide432.xml",
+      "slide_part_sha256": "9a7c5b49f439bbbbbfb5c5e21c4fed546463a002b47c6d60cdf678e4a39c2c7f",
+      "presentation_relationship_id": "rId433",
+      "p_sldId": "2147476044",
+      "source_slide_metrics": {
+        "top_level_objects": 14,
+        "all_objects": 55,
+        "top_level_by_type": {
+          "shape": 4,
+          "connector": 1,
+          "picture": 1,
+          "group": 8
+        },
+        "all_by_type": {
+          "shape": 26,
+          "connector": 8,
+          "picture": 8,
+          "group": 13
+        },
+        "timing_target_refs": 23,
+        "animation_effect_nodes": {
+          "set": 8,
+          "animEffect": 8,
+          "animMotion": 7
+        }
+      },
+      "element": {
+        "kind": "group",
+        "cNvPr_id": "11",
+        "cNvPr_name": "组合 10",
+        "creation_id": "{D92869BF-7719-CA3D-212A-8D5E91A8DA66}",
+        "xpath": "/p:sld/p:cSld/p:spTree/p:grpSp[p:nvGrpSpPr/p:cNvPr[@id='11']]",
+        "hierarchy_path": [
+          "spTree",
+          "grpSp#11:组合 10"
+        ],
+        "z_order_zero_based": 6,
+        "bbox_emu": {
+          "x": 1,
+          "y": 2901122,
+          "cx": 12191999,
+          "cy": 3947385
+        },
+        "direct_child_count": 8,
+        "child_type_counts": {
+          "sp": 1,
+          "pic": 7
+        },
+        "children": [
+          {
+            "kind": "sp",
+            "cNvPr_id": "6",
+            "cNvPr_name": "任意多边形: 形状 5"
+          },
+          {
+            "kind": "pic",
+            "cNvPr_id": "37",
+            "cNvPr_name": "图片 36",
+            "rId": "rId4"
+          },
+          {
+            "kind": "pic",
+            "cNvPr_id": "39",
+            "cNvPr_name": "图片 38",
+            "rId": "rId5"
+          },
+          {
+            "kind": "pic",
+            "cNvPr_id": "40",
+            "cNvPr_name": "图片 39",
+            "rId": "rId6"
+          },
+          {
+            "kind": "pic",
+            "cNvPr_id": "41",
+            "cNvPr_name": "图片 40",
+            "rId": "rId7"
+          },
+          {
+            "kind": "pic",
+            "cNvPr_id": "42",
+            "cNvPr_name": "图片 41",
+            "rId": "rId8"
+          },
+          {
+            "kind": "pic",
+            "cNvPr_id": "43",
+            "cNvPr_name": "图片 42",
+            "rId": "rId9"
+          },
+          {
+            "kind": "pic",
+            "cNvPr_id": "38",
+            "cNvPr_name": "图片 37",
+            "rId": "rId10"
+          }
+        ]
+      },
+      "relationship_dependencies": [
+        {
+          "source_rId": "rId4",
+          "rel_type": "image",
+          "part": "ppt/media/image754.jpeg",
+          "content_type": "image/jpeg",
+          "bytes": 17257,
+          "sha256": "d7f251e66afa06b3acaa7b88a99b7672dfc20d17429d5288bbcbabbd69de2e00"
+        },
+        {
+          "source_rId": "rId5",
+          "rel_type": "image",
+          "part": "ppt/media/image746.jpeg",
+          "content_type": "image/jpeg",
+          "bytes": 28005,
+          "sha256": "f4562efd4447e52bb6d162e153aefd35421552a9b69b898df453f4906f1e0559"
+        },
+        {
+          "source_rId": "rId6",
+          "rel_type": "image",
+          "part": "ppt/media/image2068.jpeg",
+          "content_type": "image/jpeg",
+          "bytes": 17428,
+          "sha256": "a7aa7d5fd8e9579c6676fe86f6ff61b23c728e701b68ccc12b62e03582482924"
+        },
+        {
+          "source_rId": "rId7",
+          "rel_type": "image",
+          "part": "ppt/media/image2069.jpeg",
+          "content_type": "image/jpeg",
+          "bytes": 10929,
+          "sha256": "c7e1b96cf75944b3944ebd2743a439d29d87e17b7575596da699ba38a1417393"
+        },
+        {
+          "source_rId": "rId8",
+          "rel_type": "image",
+          "part": "ppt/media/image2070.png",
+          "content_type": "image/png",
+          "bytes": 29865,
+          "sha256": "dc70325f346decb44e3277f4fe6c04ff2d1b20c3866a722b0fb34f0228ff6624"
+        },
+        {
+          "source_rId": "rId9",
+          "rel_type": "image",
+          "part": "ppt/media/image2071.jpeg",
+          "content_type": "image/jpeg",
+          "bytes": 34770,
+          "sha256": "8691e9597daab163738e178726fa38d0db9a8ba8669b52c4e88135517cac05c8"
+        },
+        {
+          "source_rId": "rId10",
+          "rel_type": "image",
+          "part": "ppt/media/image753.jpeg",
+          "content_type": "image/jpeg",
+          "bytes": 9577,
+          "sha256": "8edf1547f74bfabe4cdaccf0f89db845f99a9bc4165d1207f560b9fdc5bc7295"
+        }
+      ],
+      "context_dependencies": [
+        {
+          "part": "ppt/slideLayouts/slideLayout7.xml",
+          "sha256": "9e659e674ef4453aec2eaece2fb3fb52ba69a546472e7ad21dffbfea728cda06"
+        },
+        {
+          "part": "ppt/slideMasters/slideMaster1.xml",
+          "sha256": "8d6d2721f1389fd48de96140dfc54bd39654b026fb5785a558cf37d565704781"
+        },
+        {
+          "part": "ppt/theme/theme1.xml",
+          "sha256": "a109186be6777f2c93648f5c30ea01652d7253ed4cc8956d8e8385315b89072e"
+        }
+      ],
+      "timing_targets": [
+        {
+          "target_cNvPr_id": "11",
+          "kind": "set",
+          "duration_raw": "1"
+        },
+        {
+          "target_cNvPr_id": "11",
+          "kind": "animEffect",
+          "transition": "in",
+          "filter": "wipe(left)",
+          "duration_raw": "250"
+        }
+      ]
+    },
+    {
+      "source_key": "bluegray_slide11_native_combo_chart",
+      "deck_path": "/Users/fangyuan/Desktop/ppt/ppt/ppt资源包/30套模版见面礼/01-欧美风商务蓝灰大气模板.pptx",
+      "deck_sha256": "d32e4c678956008c73638d8478bfcff4aadafa4d029589d3b71ef293ea284aee",
+      "deck_size_bytes": 17287177,
+      "slide_ordinal": 11,
+      "slide_part": "ppt/slides/slide11.xml",
+      "slide_part_sha256": "c2b4ce3941d8fa66276eeaae1bf122359eaf732cf914f92baeba0908403bb31b",
+      "presentation_relationship_id": "rId12",
+      "p_sldId": "268",
+      "source_slide_metrics": {
+        "top_level_objects": 10,
+        "all_objects": 12,
+        "top_level_by_type": {
+          "shape": 7,
+          "connector": 1,
+          "group": 1,
+          "graphic_frame": 1
+        },
+        "all_by_type": {
+          "shape": 8,
+          "connector": 2,
+          "group": 1,
+          "graphic_frame": 1
+        },
+        "chart_references": 1,
+        "timing_target_refs": 0
+      },
+      "element": {
+        "kind": "chart_graphicFrame",
+        "cNvPr_id": "23",
+        "cNvPr_name": "图表 22",
+        "creation_id": "{EC0FF0F8-44DF-4F76-ABB1-961A29B7A8BE}",
+        "xpath": "/p:sld/p:cSld/p:spTree/p:graphicFrame[p:nvGraphicFramePr/p:cNvPr[@id='23']]",
+        "hierarchy_path": [
+          "spTree",
+          "graphicFrame#23:图表 22"
+        ],
+        "z_order_zero_based": 9,
+        "bbox_emu": {
+          "x": 4423128,
+          "y": 2976988,
+          "cx": 6730294,
+          "cy": 3151919
+        },
+        "chart_rId": "rId4",
+        "chart_part": "ppt/charts/chart1.xml",
+        "chart_types": [
+          "barChart:col:clustered",
+          "lineChart:standard"
+        ],
+        "series_count": 2,
+        "embedded_workbook": true
+      },
+      "relationship_dependencies": [
+        {
+          "from": "ppt/slides/slide11.xml",
+          "source_rId": "rId4",
+          "rel_type": "chart",
+          "part": "ppt/charts/chart1.xml",
+          "sha256": "75272127b60c5d0bac0c6c67f3e569aa40c57e058776477ff9b3acab923c670b"
+        },
+        {
+          "from": "ppt/charts/chart1.xml",
+          "source_rId": "rId1",
+          "rel_type": "chartStyle",
+          "part": "ppt/charts/style1.xml",
+          "sha256": "568a5651e9c07eb9a80a8cb5fd288560e1c0499249c8d0e38565c348a28d4b0f"
+        },
+        {
+          "from": "ppt/charts/chart1.xml",
+          "source_rId": "rId2",
+          "rel_type": "chartColorStyle",
+          "part": "ppt/charts/colors1.xml",
+          "sha256": "04fefba7d31853fa0aa636e5c8b8e308fc3126a9b48a1f4490947fff91d5a92f"
+        },
+        {
+          "from": "ppt/charts/chart1.xml",
+          "source_rId": "rId3",
+          "rel_type": "package",
+          "part": "ppt/embeddings/Microsoft_Excel____.xlsx",
+          "sha256": "725934c43b010d6ce6fe924f47f2e665d281703cb11b78ca74a3d6b7e785f008"
+        }
+      ],
+      "context_dependencies": [
+        {
+          "part": "ppt/slideLayouts/slideLayout2.xml",
+          "sha256": "91ba20213b1a875f792ba7a86bf2b5afc8bff52eabd267b55a4a86cc1a31191b"
+        },
+        {
+          "part": "ppt/slideMasters/slideMaster1.xml",
+          "sha256": "6b2c0654151cb45df2f486a1c29eac18c7aba0de61a0bd2a3f26fcc9a44ef851"
+        },
+        {
+          "part": "ppt/theme/theme1.xml",
+          "sha256": "1f98605413696c4fe4029a7b7df696261233d73d8fd06413d3990abfe51ae216"
+        }
+      ],
+      "timing_targets": []
+    }
+  ],
+  "cases": {
+    "combined_fixture": {
+      "description": "P1 cover, P2 seven-picture group, P3 native chart, P4 full animated source slide",
+      "required_source_keys": [
+        "purple_slide432_seven_image_group",
+        "bluegray_slide11_native_combo_chart"
+      ],
+      "output_expectation": {
+        "visible_slide_count": 4,
+        "slide_part_count": 4,
+        "orphan_slide_part_count": 0,
+        "objects": {
+          "top_level_total": 45,
+          "all_total": 94,
+          "top_level_by_type": {
+            "shape": 33,
+            "connector": 1,
+            "picture": 1,
+            "group": 9,
+            "graphic_frame": 1
+          },
+          "all_by_type": {
+            "shape": 56,
+            "connector": 8,
+            "picture": 15,
+            "group": 14,
+            "graphic_frame": 1
+          }
+        },
+        "charts": {
+          "chart_reference_count": 1,
+          "unique_chart_part_count": 1
+        },
+        "animations": {
+          "timing_slide_count": 1,
+          "transition_slide_count": 0,
+          "target_ref_count": 23,
+          "effect_node_count": 23,
+          "effect_node_counts": {
+            "animEffect": 8,
+            "animMotion": 7,
+            "set": 8
+          }
+        },
+        "package": {
+          "duplicate_member_count": 0,
+          "unreachable_part_count": 0
+        }
+      },
+      "provenance": {
+        "required": true,
+        "schema": "ppt-ooxml-importer/provenance-v1",
+        "imports": [
+          {
+            "source_path": "/Users/fangyuan/Desktop/ppt/ppt/ppt资源包/B107-最新500页全动画PPT模板/【动画版】500页创意图文排版PPT模板-紫金版.pptx",
+            "source_sha256": "9463c1b7fbbedac234c218a030dcadb657614a9be82b53a198477f4619d822bf",
+            "slide_ordinal": 432,
+            "shape_id": "11",
+            "mode": "group"
+          },
+          {
+            "source_path": "/Users/fangyuan/Desktop/ppt/ppt/ppt资源包/30套模版见面礼/01-欧美风商务蓝灰大气模板.pptx",
+            "source_sha256": "d32e4c678956008c73638d8478bfcff4aadafa4d029589d3b71ef293ea284aee",
+            "slide_ordinal": 11,
+            "shape_id": "23",
+            "mode": "chart"
+          },
+          {
+            "source_path": "/Users/fangyuan/Desktop/ppt/ppt/ppt资源包/B107-最新500页全动画PPT模板/【动画版】500页创意图文排版PPT模板-紫金版.pptx",
+            "source_sha256": "9463c1b7fbbedac234c218a030dcadb657614a9be82b53a198477f4619d822bf",
+            "slide_ordinal": 432,
+            "shape_id": null,
+            "mode": "slide"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"extends": "urgent_call_valid.json", "mutations": [{"op": "set", "path": "capabilities.realtime_audio_input", "value": true}]}

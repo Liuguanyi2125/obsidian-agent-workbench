@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/ppt_patch.v1.schema.json",
+  "title": "Typed Gorden PPT patch v1",
+  "description": "Typed data-only patch. The controller and both host adapters additionally reject serialized UTF-8 JSON above 512 KiB (524288 bytes), a limit JSON Schema cannot calculate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "input_sha256", "operations"],
+  "properties": {
+    "schema_version": {"const": "ppt_patch.v1"},
+    "patch_id": {"$ref": "#/$defs/name"},
+    "input_sha256": {"$ref": "#/$defs/sha256"},
+    "write_host": {"enum": ["wps", "powerpoint"]},
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "description": "At most 200 discriminated operations; each item must match exactly one typed operation branch.",
+      "items": {
+        "oneOf": [
+          {"$ref": "#/$defs/setText"},
+          {"$ref": "#/$defs/setFont"},
+          {"$ref": "#/$defs/setFillColor"},
+          {"$ref": "#/$defs/setPosition"},
+          {"$ref": "#/$defs/setSize"},
+          {"$ref": "#/$defs/setRotation"},
+          {"$ref": "#/$defs/setVisibility"},
+          {"$ref": "#/$defs/setPictureCrop"},
+          {"$ref": "#/$defs/setTransparency"},
+          {"$ref": "#/$defs/setZOrder"},
+          {"$ref": "#/$defs/group"},
+          {"$ref": "#/$defs/ungroup"},
+          {"$ref": "#/$defs/addTextbox"},
+          {"$ref": "#/$defs/addShape"},
+          {"$ref": "#/$defs/addPicture"},
+          {"$ref": "#/$defs/delete"}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^\\u0000-\\u001F]+$"
+    },
+    "selector": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "ooxml_id": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/name"},
+        "fingerprint": {"$ref": "#/$defs/sha256"}
+      },
+      "anyOf": [
+        {"required": ["ooxml_id"]},
+        {"required": ["name"]},
+        {"required": ["fingerprint"]}
+      ]
+    },
+    "rgb": {
+      "oneOf": [
+        {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        {
+          "type": "array",
+          "prefixItems": [
+            {"type": "integer", "minimum": 0, "maximum": 255},
+            {"type": "integer", "minimum": 0, "maximum": 255},
+            {"type": "integer", "minimum": 0, "maximum": 255}
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["r", "g", "b"],
+          "properties": {
+            "r": {"type": "integer", "minimum": 0, "maximum": 255},
+            "g": {"type": "integer", "minimum": 0, "maximum": 255},
+            "b": {"type": "integer", "minimum": 0, "maximum": 255}
+          }
+        }
+      ]
+    },
+    "point": {"type": "number", "minimum": -100000, "maximum": 100000},
+    "positivePoint": {"type": "number", "minimum": 0.001, "maximum": 100000},
+    "cropValue": {"type": "number", "minimum": -100000, "maximum": 100000},
+    "transparency": {"type": "number", "minimum": 0, "maximum": 100},
+    "fontFamily": {"type": "string", "minLength": 1, "maxLength": 256},
+    "fontSize": {"type": "number", "minimum": 0.1, "maximum": 1000},
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "font_family": {"$ref": "#/$defs/fontFamily"},
+        "font_size_pt": {"$ref": "#/$defs/fontSize"},
+        "bold": {"type": "boolean"},
+        "italic": {"type": "boolean"},
+        "text_color": {"$ref": "#/$defs/rgb"},
+        "fill": {"$ref": "#/$defs/rgb"},
+        "line": {"$ref": "#/$defs/rgb"},
+        "transparency": {"$ref": "#/$defs/transparency"}
+      }
+    },
+    "existingBase": {
+      "type": "object",
+      "required": ["op", "page", "target", "expected_before_hash"],
+      "properties": {
+        "op": {"type": "string"},
+        "page": {"type": "integer", "minimum": 1},
+        "target": {"$ref": "#/$defs/selector"},
+        "expected_before_hash": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "addBase": {
+      "type": "object",
+      "required": ["op", "page", "name", "expected_before_hash", "x_pt", "y_pt", "w_pt", "h_pt"],
+      "properties": {
+        "op": {"type": "string"},
+        "page": {"type": "integer", "minimum": 1},
+        "name": {"$ref": "#/$defs/name"},
+        "expected_before_hash": {"const": "absent"},
+        "x_pt": {"$ref": "#/$defs/point"},
+        "y_pt": {"$ref": "#/$defs/point"},
+        "w_pt": {"$ref": "#/$defs/positivePoint"},
+        "h_pt": {"$ref": "#/$defs/positivePoint"}
+      }
+    },
+    "setText": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "required": ["text"],
+          "properties": {
+            "op": {"const": "set_text"},
+            "text": {"type": "string", "maxLength": 100000}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setFont": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "properties": {
+            "op": {"const": "set_font"},
+            "font_family": {"$ref": "#/$defs/fontFamily"},
+            "font_size_pt": {"$ref": "#/$defs/fontSize"},
+            "bold": {"type": "boolean"},
+            "italic": {"type": "boolean"}
+          },
+          "anyOf": [
+            {"required": ["font_family"]},
+            {"required": ["font_size_pt"]},
+            {"required": ["bold"]},
+            {"required": ["italic"]}
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setFillColor": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "properties": {
+            "op": {"const": "set_fill_color"},
+            "fill": {"$ref": "#/$defs/rgb"},
+            "line": {"$ref": "#/$defs/rgb"},
+            "text_color": {"$ref": "#/$defs/rgb"},
+            "color": {"$ref": "#/$defs/rgb"}
+          },
+          "oneOf": [
+            {"required": ["fill"]},
+            {"required": ["line"]},
+            {"required": ["text_color"]},
+            {"required": ["color"]}
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setPosition": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "properties": {
+            "op": {"const": "set_position"},
+            "x_pt": {"$ref": "#/$defs/point"},
+            "y_pt": {"$ref": "#/$defs/point"}
+          },
+          "anyOf": [{"required": ["x_pt"]}, {"required": ["y_pt"]}]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setSize": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "properties": {
+            "op": {"const": "set_size"},
+            "w_pt": {"$ref": "#/$defs/positivePoint"},
+            "h_pt": {"$ref": "#/$defs/positivePoint"}
+          },
+          "anyOf": [{"required": ["w_pt"]}, {"required": ["h_pt"]}]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setRotation": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "required": ["rotation_deg"],
+          "properties": {
+            "op": {"const": "set_rotation"},
+            "rotation_deg": {"type": "number", "minimum": -36000, "maximum": 36000}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setVisibility": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "required": ["visible"],
+          "properties": {
+            "op": {"const": "set_visibility"},
+            "visible": {"type": "boolean"}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setPictureCrop": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "properties": {
+            "op": {"const": "set_picture_crop"},
+            "left": {"$ref": "#/$defs/cropValue"},
+            "top": {"$ref": "#/$defs/cropValue"},
+            "right": {"$ref": "#/$defs/cropValue"},
+            "bottom": {"$ref": "#/$defs/cropValue"}
+          },
+          "anyOf": [
+            {"required": ["left"]},
+            {"required": ["top"]},
+            {"required": ["right"]},
+            {"required": ["bottom"]}
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setTransparency": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "required": ["transparency"],
+          "properties": {
+            "op": {"const": "set_transparency"},
+            "transparency": {"$ref": "#/$defs/transparency"}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "setZOrder": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "required": ["z_order"],
+          "properties": {
+            "op": {"const": "set_z_order"},
+            "z_order": {"enum": ["front", "back", "forward", "backward", "front_of_text", "behind_text"]}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "page", "targets", "expected_before_hash", "name"],
+      "properties": {
+        "op": {"const": "group"},
+        "page": {"type": "integer", "minimum": 1},
+        "targets": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/selector"}},
+        "expected_before_hash": {"$ref": "#/$defs/sha256"},
+        "name": {"$ref": "#/$defs/name"}
+      }
+    },
+    "ungroup": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {"properties": {"op": {"const": "ungroup"}}}
+      ],
+      "unevaluatedProperties": false
+    },
+    "addTextbox": {
+      "allOf": [
+        {"$ref": "#/$defs/addBase"},
+        {
+          "required": ["text"],
+          "properties": {
+            "op": {"const": "add_textbox"},
+            "text": {"type": "string", "maxLength": 100000},
+            "style": {"$ref": "#/$defs/style"}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "addShape": {
+      "allOf": [
+        {"$ref": "#/$defs/addBase"},
+        {
+          "required": ["shape_type"],
+          "properties": {
+            "op": {"const": "add_shape"},
+            "shape_type": {"enum": ["rectangle", "rounded_rectangle", "ellipse"]},
+            "style": {"$ref": "#/$defs/style"}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "crop": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "left": {"$ref": "#/$defs/cropValue"},
+        "top": {"$ref": "#/$defs/cropValue"},
+        "right": {"$ref": "#/$defs/cropValue"},
+        "bottom": {"$ref": "#/$defs/cropValue"}
+      }
+    },
+    "addPicture": {
+      "allOf": [
+        {"$ref": "#/$defs/addBase"},
+        {
+          "required": ["asset_path"],
+          "properties": {
+            "op": {"const": "add_picture"},
+            "asset_path": {"type": "string", "minLength": 1},
+            "crop": {"$ref": "#/$defs/crop"}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "delete": {
+      "allOf": [
+        {"$ref": "#/$defs/existingBase"},
+        {
+          "required": ["target_kind"],
+          "properties": {
+            "op": {"const": "delete"},
+            "target_kind": {"enum": ["text_box", "basic_shape", "picture"]}
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

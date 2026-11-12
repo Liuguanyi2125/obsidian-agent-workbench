@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/wps_addin_functional_evidence.v1.schema.json",
+  "title": "WPS Add-in functional compatibility evidence v1",
+  "type": "object",
+  "required": [
+    "schema_version", "host", "backend_id", "suite_id", "status",
+    "capability_fingerprint", "host_version", "container_identity",
+    "adapter_source_sha256", "asset_manifest", "consecutive_sessions",
+    "gates", "capabilities", "network_observation", "fixture_sha256s",
+    "evidence_artifacts", "session_records", "created_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "wps_addin_functional_evidence.v1"},
+    "host": {"const": "wps"},
+    "backend_id": {"const": "gorden.wps.taskpane-filemailbox.v1"},
+    "suite_id": {"const": "gorden-wps-addin-functional-suite.v1"},
+    "status": {"const": "passed"},
+    "capability_fingerprint": {"$ref": "#/$defs/sha256"},
+    "host_version": {"type": "string", "minLength": 1},
+    "container_identity": {
+      "type": "object",
+      "required": ["bundle_id", "metadata_sha256"],
+      "properties": {
+        "bundle_id": {"const": "com.kingsoft.wpsoffice.mac.global"},
+        "metadata_sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "adapter_source_sha256": {"$ref": "#/$defs/sha256"},
+    "asset_manifest": {"type": "object", "minProperties": 6},
+    "consecutive_sessions": {"type": "integer", "minimum": 30, "maximum": 128},
+    "gates": {"$ref": "#/$defs/passedMap"},
+    "capabilities": {"$ref": "#/$defs/passedMap"},
+    "network_observation": {"type": "object"},
+    "fixture_sha256s": {
+      "type": "array", "minItems": 1, "maxItems": 128,
+      "items": {"$ref": "#/$defs/sha256"}, "uniqueItems": true
+    },
+    "evidence_artifacts": {
+      "type": "array", "minItems": 1, "maxItems": 256,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "session_records": {
+      "type": "array", "minItems": 30, "maxItems": 128,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "created_at": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "artifact": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      },
+      "additionalProperties": false
+    },
+    "passedMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"const": "passed"}
+    }
+  }
+}

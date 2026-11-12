@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/next_action.v1.schema.json",
+  "title": "Gorden compact next action v1",
+  "description": "Serialized UTF-8 JSON must be no larger than 2048 bytes; byte size is enforced by the controller.",
+  "type": "object",
+  "required": ["schema_version", "status", "action", "forbid"],
+  "properties": {
+    "schema_version": {"const": "gorden.next_action.v1"},
+    "status": {"enum": ["blocked", "external_action_required", "action_required", "awaiting_user", "stopped"]},
+    "action": {
+      "enum": [
+        "manual_review_required",
+        "provide_page_ledger",
+        "initialize_candidate",
+        "resume_gorden_pipeline",
+        "approve_host_capabilities",
+        "host_phase0_required",
+        "capture_native_evidence",
+        "validate_dual_host",
+        "user_acceptance_required",
+        "acceptance_recorded",
+        "inspect_state"
+      ]
+    },
+    "candidate_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "pages": {"type": "array", "items": {"type": "integer", "minimum": 1}, "uniqueItems": true},
+    "stage": {"type": ["string", "null"]},
+    "required_inputs": {"type": "array", "items": {"type": "string"}},
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "preserve": {"type": "array", "items": {"type": "string"}},
+    "forbid": {
+      "type": "array",
+      "items": {"type": "string"},
+      "contains": {"const": "overwrite_source"}
+    },
+    "command": {"type": "string", "minLength": 1},
+    "pages_truncated": {"const": true},
+    "blockers_truncated": {"const": true},
+    "required_inputs_truncated": {"const": true},
+    "preserve_truncated": {"const": true},
+    "forbid_truncated": {"const": true}
+  },
+  "additionalProperties": false
+}

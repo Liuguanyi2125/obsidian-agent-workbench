@@ -1,0 +1,103 @@
+{
+  "profile_id": "FS_INDUSTRIAL_ENTITY_BUILD_20261003_V1",
+  "status": "conditional_overlay",
+  "scope": "new_or_expanded_physical_industrial_projects",
+  "base_template_profile_id": "FS_UNIVERSAL_REFERENCE_TEMPLATE_20261003_V1",
+  "source": {
+    "filename": "南通石港镇工业园区年产10000吨新能源钣金项目可行性研究报告（BZ1）(1).docx",
+    "sha256": "0f85497ef92a174621f6061fe5d1d64addbb4a6f777429970cae603ac3245cf0",
+    "wps_pages_observed": 164,
+    "lo_pages_observed_non_authoritative": 124,
+    "user_designated_on": "2026-10-03"
+  },
+  "route": {
+    "base_outline_profile": "teacher_course_practical_13_chapter",
+    "asset_shape_inference": [
+      "新建工厂",
+      "扩建工厂",
+      "生产基地",
+      "工业园区",
+      "生产线",
+      "大型生产设备"
+    ],
+    "requires_physical_product_or_capacity": true
+  },
+  "chapter_weight_order": [
+    "construction",
+    "finance_and_appendix",
+    "overview",
+    "background",
+    "site_and_factors",
+    "energy",
+    "market_and_output",
+    "operations",
+    "impact",
+    "risk",
+    "implementation_and_tender",
+    "conclusion"
+  ],
+  "construction_chain": [
+    "product_or_technology",
+    "process",
+    "equipment",
+    "engineering_and_utilities",
+    "digitalization",
+    "construction_management"
+  ],
+  "utility_ownership": {
+    "chapter_4": "external_access_and_guarantee",
+    "chapter_5": "inside_site_systems_and_load_response",
+    "chapter_6": "operation_metering_maintenance_and_safety"
+  },
+  "implementation_plan": {
+    "universal_chapter": 10,
+    "milestones": [
+      "前期手续",
+      "设计",
+      "资金",
+      "采购",
+      "施工或部署",
+      "试运行",
+      "验收",
+      "运行准备"
+    ],
+    "unique_schedule_id_required": true
+  },
+  "landscape_section_grammar": {
+    "sequence": [
+      "heading",
+      "lead",
+      "table_or_figure_title",
+      "wide_table_or_figure",
+      "unit_or_source",
+      "direct_conclusion",
+      "return_to_portrait"
+    ],
+    "must_use_wps_as_visual_source": true,
+    "lo_page_count_is_not_release_evidence": true,
+    "post_table_explanation_stays_in_landscape_section": true
+  },
+  "palette": {
+    "mode": "manifest_bound",
+    "fallback": {
+      "header_fill": "NONE",
+      "alternate_row_fill": "NONE",
+      "header_font_color": "000000"
+    },
+    "ordinary_text_color": "000000",
+    "sample_colors_are_not_permanent_rules": true,
+    "header_text_policy": "colorless edition: no table fills, black bold header text, black borders (user decision 2026-10-17)",
+    "contract": "beiming-writing/references/table-palette-contract.md"
+  },
+  "migration_prohibitions": [
+    "project_facts",
+    "project_numbers",
+    "equipment_and_process_parameters",
+    "images_and_image_text",
+    "page_count",
+    "fixed_color_values",
+    "long_original_passages",
+    "sample_numbering_errors"
+  ],
+  "reference_unavailable_state": "FS_REFERENCE_FORMAT_FIT=NOT_VERIFIED; do not sign formal DOCX"
+}

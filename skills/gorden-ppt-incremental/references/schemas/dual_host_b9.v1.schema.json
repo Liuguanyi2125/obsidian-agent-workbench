@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gorden.local/schemas/dual_host_b9.v1.schema.json",
+  "title": "Gorden independent dual-host B9 manifest v1",
+  "description": "Intake manifest. Each comparison report supplies reference_artifacts. The controller requires the WPS and PowerPoint reference SHA-256 sets to be identical, requires cached role=source coverage for every candidate page (background/frame are supplemental), rehashes every artifact, then freezes manifest/reports as managed content-addressed JSON. These cross-file/cache constraints cannot be expressed by this schema alone.",
+  "type": "object",
+  "required": ["schema_version", "candidate_sha256", "hosts"],
+  "properties": {
+    "schema_version": {"const": "gorden.dual_host_b9.v1"},
+    "candidate_sha256": {"$ref": "#/$defs/sha256"},
+    "hosts": {
+      "type": "object",
+      "required": ["wps", "powerpoint"],
+      "properties": {
+        "wps": {"$ref": "#/$defs/wpsEvidence"},
+        "powerpoint": {"$ref": "#/$defs/powerpointEvidence"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reviewer": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"enum": ["gpt_visual", "human_visual", "gorden_visual_qa"]},
+        "id": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "passedChecks": {
+      "type": "object",
+      "required": ["source_to_preview", "text", "crop", "layout"],
+      "properties": {
+        "source_to_preview": {"const": "passed"},
+        "text": {"const": "passed"},
+        "crop": {"const": "passed"},
+        "layout": {"const": "passed"}
+      },
+      "additionalProperties": true
+    },
+    "baseEvidenceProperties": {
+      "type": "object",
+      "required": [
+        "host",
+        "status",
+        "candidate_sha256",
+        "preview_path",
+        "preview_sha256",
+        "comparison_report_path",
+        "comparison_report_sha256",
+        "reviewer",
+        "checks"
+      ],
+      "properties": {
+        "host": {"enum": ["wps", "powerpoint"]},
+        "status": {"const": "passed"},
+        "candidate_sha256": {"$ref": "#/$defs/sha256"},
+        "preview_path": {"type": "string", "minLength": 1},
+        "preview_sha256": {"$ref": "#/$defs/sha256"},
+        "comparison_report_path": {"type": "string", "minLength": 1},
+        "comparison_report_sha256": {"$ref": "#/$defs/sha256"},
+        "reviewer": {"$ref": "#/$defs/reviewer"},
+        "checks": {"$ref": "#/$defs/passedChecks"}
+      },
+      "additionalProperties": true
+    },
+    "wpsEvidence": {
+      "allOf": [
+        {"$ref": "#/$defs/baseEvidenceProperties"},
+        {"properties": {"host": {"const": "wps"}}, "required": ["host"]}
+      ]
+    },
+    "powerpointEvidence": {
+      "allOf": [
+        {"$ref": "#/$defs/baseEvidenceProperties"},
+        {"properties": {"host": {"const": "powerpoint"}}, "required": ["host"]}
+      ]
+    }
+  }
+}

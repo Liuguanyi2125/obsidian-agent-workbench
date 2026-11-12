@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥交付质检"
+  short_description: "定稿前检查事实、语言、财务、Word排版和WPS逐页效果"
+  default_prompt: "使用 $beiming-delivery-qa，对当前文稿执行交付前完整质检。"
+policy:
+  allow_implicit_invocation: true

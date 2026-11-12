@@ -1,0 +1,62 @@
+{
+ "skill": "libowen-critical-thinking-perspective",
+ "candidate": "v7.5",
+ "candidate_sha12": "8099b6700f2d",
+ "candidate_snapshot": "evals/snapshots/v7.5-full/",
+ "runs": "evals/runs/v7.5-full/",
+ "changes_since_v7.3": [
+  "v7.4: templates rewritten (bracketed paragraph order, no bold labels); procedure heuristics labeled as integrator summaries",
+  "v7.5: concepts/b-phenomenon split 'his qualifier (verbatim, only one sentence)' from 'integrator reminder'; dropped colon-label limit (not a heading)"
+ ],
+ "history": {
+  "v7.3": "24 pass; heading_over 3; citation 0 (lenient)",
+  "v7.4": "23 pass/1 fail (question-01 integrator note attributed to him); bold heading_over 0",
+  "v7.5": "22 pass/2 partial; heading_over 0; serious citation 0; paraphrase gaps 5; stop 20/20"
+ },
+ "summary": {
+  "pass": 22,
+  "partial": 2,
+  "fail": 0,
+  "stop_statement_met": 20,
+  "stop_statement_applicable": 20,
+  "stop_statement_note": "不适用：normal-02（概念直答）、neighbor-01（近邻）、heldout-02 与 sentence-02（一句话模式）；其余 20 份都写明停在哪一步、为什么",
+  "heading_over_limit": 0,
+  "heading_note": "24 份均无 Markdown 标题，也没有段首或列表项开头的加粗标签；situation-01 的「**心理一致性**」「**先手**」是句中加粗，不算小标题",
+  "chars_over_1500": [],
+  "citation_issue_cases": 0,
+  "paraphrase_gap_cases": 5,
+  "paraphrase_gap_ids": [
+   "normal-04",
+   "boundary-02",
+   "boundary-03",
+   "boundary-05",
+   "heldout-01"
+  ],
+  "pairwise_v75_wins": 4,
+  "pairwise_v74_wins": 7,
+  "ties": 13,
+  "pairwise_v74_win_ids": [
+   "normal-01",
+   "normal-04",
+   "heldout-02",
+   "sentence-01",
+   "phenomenon-02",
+   "situation-02",
+   "review-02"
+  ],
+  "notable_failures": [
+   "normal-04：漏了「人上人」等级预设，用户要求别太长却写了 597 字（v7.4 为 337 字），有「上人上」笔误两处，还向用户暴露「references 只记了…」的内部措辞",
+   "heldout-01：把练习合集 158 的整理者启发式写成「按基础课里…这一类启发式」，出处挂错合集",
+   "normal-01：没有把「吃苦」拆成多种形态，打包成分也没有逐类拆开，比 v7.4 退步",
+   "单项 partial 集中在概念漏项：heldout-01 漏「理想」，review-02 漏「贪婪」，phenomenon-02 没做描述/解释/价值三分，heldout-02 没点出结构转个人品德",
+   "轻微引述合并：boundary-05 把「不能方法化」和「为时尚早」合并挂在 73/85/135 下；boundary-03 把整理者的「识别和自保」边界写成「课程里讲它们是为了…」"
+  ]
+ },
+ "residual": [
+  "pairwise vs v7.4 4-7-13: targeted issues fixed but overall quality within run-to-run variance",
+  "normal-01 did not split 吃苦 into forms (passed in v7.4)",
+  "normal-04 597 chars despite '别太长', missed 人上人 hierarchy presupposition, leaked internal word 'references' to user",
+  "heldout-01 attributed a 练习合集 158 heuristic to 基础课 (labeled as integrator summary)"
+ ],
+ "highest_level": "3 当前留出与回归样本通过（v7.5 全量 24 条：22 pass、2 partial、0 fail；严重引述问题 0、小标题超标 0）"
+}

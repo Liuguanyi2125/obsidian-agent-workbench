@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "first_wechat_reply", "value": "您好，我们先把资料清单发您。需要帮助的话，可以加北冥老师微信 kkhh097。"}]}

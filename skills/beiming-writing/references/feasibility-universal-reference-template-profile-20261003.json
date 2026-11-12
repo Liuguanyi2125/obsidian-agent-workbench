@@ -1,0 +1,119 @@
+{
+  "profile_id": "FS_UNIVERSAL_REFERENCE_TEMPLATE_20261003_V1",
+  "status": "mandatory_universal_reference",
+  "scope": "all_feasibility_studies",
+  "source": {
+    "filename": "南通石港镇工业园区年产10000吨新能源钣金项目可行性研究报告（BZ1）(1).docx",
+    "sha256": "0f85497ef92a174621f6061fe5d1d64addbb4a6f777429970cae603ac3245cf0",
+    "wps_pages_observed": 164,
+    "lo_pages_observed_non_authoritative": 124,
+    "user_designated_on": "2026-10-03",
+    "migration_scope": "structure_and_format_only"
+  },
+  "base_outline": {
+    "profile_id": "teacher_course_practical_13_chapter",
+    "chapter_count": 13,
+    "chapter_order": [
+      "概述",
+      "项目建设背景与政策符合性分析",
+      "市场分析与产出方案",
+      "项目选址与要素保障",
+      "项目建设方案",
+      "运营组织与管理方案",
+      "投资估算与资金筹措方案",
+      "财务测算与盈利预测",
+      "节能分析",
+      "项目实施计划与进度安排",
+      "项目影响效果分析",
+      "风险评估与对策措施",
+      "结论与建议"
+    ],
+    "chapter_1_granularity": "itemized_overview_with_fixed_basis_and_principles"
+  },
+  "universal_grammar": {
+    "argument_chain": [
+      "project_facts_and_demand",
+      "data_analysis",
+      "construction_or_service_solution",
+      "implementation_and_operations",
+      "investment_finance_or_public_output",
+      "impact_and_risk",
+      "conclusion"
+    ],
+    "narrative_table_rule": "tables_for_comparison_lists_metrics_investment_schedule_risk_and_finance; prose_for_background_necessity_mechanism_reasoning_and_conclusion",
+    "market_visual_rule": "every_core_quantitative_market_claim_binds_same_caliber_chart_and_project_parameter",
+    "chapter_weight_rule": "freeze_project_specific_chapter_budget; do_not_equalize_or_copy_sample_page_count"
+  },
+  "page_and_typography": {
+    "paper": "A4",
+    "portrait_margins_mm": {
+      "top": 27,
+      "bottom": 25,
+      "left": 30,
+      "right": 25,
+      "header": 13,
+      "footer": 13
+    },
+    "landscape_margins_mm": {
+      "top": 15,
+      "bottom": 15,
+      "left": 25,
+      "right": 25,
+      "header": 8,
+      "footer": 8
+    },
+    "font_family": "仿宋",
+    "body_size_pt": 14,
+    "heading_1_size_pt": 16,
+    "heading_2_size_pt": 15,
+    "heading_3_size_pt": 14,
+    "table_size_pt": 12,
+    "body_first_line_indent_chars": 2,
+    "heading_1_page_break_before": true,
+    "toc_levels": "1-2",
+    "all_table_paragraphs_left_and_zero_indent": true
+  },
+  "landscape_section_grammar": {
+    "sequence": [
+      "heading",
+      "lead",
+      "table_or_figure_title",
+      "wide_table_or_figure",
+      "unit_or_source",
+      "direct_conclusion",
+      "return_to_portrait"
+    ],
+    "post_table_explanation_stays_in_landscape_section": true,
+    "wide_table_must_fit_printable_and_binding_safe_area": true,
+    "wps_is_visual_source_of_truth": true,
+    "lo_page_count_not_release_evidence": true
+  },
+  "palette": {
+    "mode": "manifest_bound",
+    "fallback": {
+      "header_fill": "NONE",
+      "alternate_row_fill": "NONE",
+      "header_font_color": "000000"
+    },
+    "ordinary_text_color": "000000",
+    "sample_colors_not_permanent_rules": true,
+    "header_text_policy": "colorless edition: no table fills, black bold header text, black borders (user decision 2026-10-17)",
+    "contract": "beiming-writing/references/table-palette-contract.md"
+  },
+  "overlays": {
+    "industrial_manufacturing_and_park": "conditional_overlay",
+    "digital_information_ai": "conditional_overlay",
+    "existing_facility_renovation_or_exhibition": "conditional_overlay",
+    "agriculture_culture_tourism_public_service_and_light_asset": "conditional_overlay"
+  },
+  "reference_unavailable_state": "FS_REFERENCE_FORMAT_FIT=NOT_VERIFIED; do not sign formal DOCX",
+  "migration_prohibitions": [
+    "sample_project_facts",
+    "sample_numbers_and_parameters",
+    "sample_images_and_image_text",
+    "sample_page_count",
+    "sample_fixed_colors",
+    "sample_long_passages",
+    "sample_defects"
+  ]
+}

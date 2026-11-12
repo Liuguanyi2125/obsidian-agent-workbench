@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥商业文案总控"
+  short_description: "不知道该选哪个北冥 Skill，或需要安排完整商业文案流程时使用"
+  default_prompt: "使用 $beiming-writing，判断当前商业文案任务应进入哪个北冥分支；可研必须先财务测算，再大纲，再正文。"
+policy:
+  allow_implicit_invocation: true

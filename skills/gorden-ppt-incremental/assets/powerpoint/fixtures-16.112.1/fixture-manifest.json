@@ -1,0 +1,50 @@
+{
+  "expected": {
+    "phase0_group": {
+      "children": [
+        "Gorden_Phase0_GroupChild_A",
+        "Gorden_Phase0_GroupChild_B"
+      ],
+      "name": "Gorden_Phase0_Group"
+    },
+    "phase0_picture_crop_fraction": {
+      "bottom": 0.05,
+      "left": 0.1,
+      "right": 0.15,
+      "top": 0.2
+    },
+    "suite": {
+      "add_picture": {
+        "name": "Gorden_Suite_AddedPicture",
+        "shape_types": [11, 13]
+      },
+      "add_shape": {
+        "name": "Gorden_Suite_AddedShape",
+        "shape_type": 1
+      },
+      "add_textbox": {
+        "name": "Gorden_Suite_AddedText",
+        "text": "PPAM textbox"
+      },
+      "group": {
+        "children": ["Gorden_Suite_Group_A", "Gorden_Suite_Group_B"],
+        "name": "Gorden_Suite_CreatedGroup"
+      },
+      "ungroup": {
+        "absent": "Gorden_Suite_ExistingGroup",
+        "children": ["Gorden_Suite_Ungroup_A", "Gorden_Suite_Ungroup_B"]
+      }
+    }
+  },
+  "files": {
+    "phase0-powerpoint-fixture.pptx": {"sha256": "44ee35be507bafad40778b2a545811c71ec37e0aba882e4e20d80e3d8459de9c", "size": 28368},
+    "phase0-powerpoint-group-fixture.pptx": {"sha256": "199a570013ce98dfee4297cffe9bb234c5e4dde387d0cf81a2fe8ed240cc4f54", "size": 28452},
+    "phase0-powerpoint-picture-fixture.pptx": {"sha256": "72538d6650fea712c6bf01041faa4890692ae908916743b87bf96db498931267", "size": 28771},
+    "ppam-suite-asset.png": {"sha256": "2f062b043ecf867bec8712f6dae46308fc11eb3e7cb641eff2690b30d11c70ad", "size": 2860},
+    "ppam-suite-base-fixture.pptx": {"sha256": "2065d85dc785b1eab2821df97eb58d0db36cf53dc65eb4ccf1026a20dbca90ac", "size": 28395},
+    "ppam-suite-group-fixture.pptx": {"sha256": "368a51e23604eda8379349c5198c46e9f55d813c880091e233817b7b4f4cb448", "size": 28456}
+  },
+  "schema_version": "powerpoint-release-fixture-bundle.v1",
+  "scope": "controller_owned_disposable_fixture_only",
+  "suite_id": "4ad3e52054e11ff47f9fd3cc927e32f5289f4e6e232a83bad6d39076020920ad"
+}

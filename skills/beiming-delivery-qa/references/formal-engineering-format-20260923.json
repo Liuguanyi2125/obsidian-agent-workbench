@@ -1,0 +1,91 @@
+{
+  "profile_id": "FORMAL_ENGINEERING_FORMAT_20260923_V1",
+  "scope": [
+    "feasibility_study",
+    "engineering_implementation_report",
+    "engineering_quality_optimization_report"
+  ],
+  "authority": "User-confirmed BeiMing formal engineering requirements, 2026-09-23; project-specific later instructions take precedence.",
+  "typography": {
+    "canonical_font": "仿宋",
+    "accepted_font_aliases": [
+      "仿宋",
+      "仿宋_GB2312",
+      "FangSong",
+      "FangSong_GB2312",
+      "FangS-SC",
+      "STFangsong",
+      "华文仿宋"
+    ],
+    "required_font_slots": [
+      "ascii",
+      "hAnsi",
+      "eastAsia",
+      "cs"
+    ],
+    "font_and_color_scope": "ordinary document text including cover, TOC, body, headings, ordinary tables, external captions, sources, headers and footers; chart-internal colors are permitted",
+    "color": "000000",
+    "theme_font_fallback_allowed": false,
+    "theme_color_fallback_allowed": false,
+    "auto_color_allowed": false,
+    "body_size_pt": 14,
+    "heading_1_size_pt": 16,
+    "heading_2_size_pt": 15,
+    "heading_3_size_pt": 14,
+    "heading_bold": true,
+    "cover_toc_header_footer_sizes": "task-specific; all must still use explicit black FangSong",
+    "table_header_text_exception": "none in the colorless edition: all table text including header rows is black 000000; table cells carry no fill (user decision 2026-10-17)"
+  },
+  "tables": {
+    "size_pt": 12,
+    "dense_table_font_size_exception_allowed": false,
+    "paragraph_alignment": "left",
+    "paragraph_indent_twips": {
+      "left": 0,
+      "right": 0,
+      "firstLine": 0,
+      "hanging": 0
+    },
+    "paragraph_indent_chars": {
+      "leftChars": 0,
+      "rightChars": 0,
+      "firstLineChars": 0,
+      "hangingChars": 0
+    },
+    "indent_scope_note": "Table text must have zero character and twip indentation. Column widths, cell padding and normal wrapping remain permitted."
+  },
+  "toc": {
+    "automatic_toc_field_required": true,
+    "pageref_field_required": true,
+    "native_update_verification_required_for_release": true
+  },
+  "page_geometry": {
+    "paper": "A4",
+    "margins": "current task contract",
+    "line_spacing": "current task contract",
+    "reference_page_count_is_target": false
+  },
+  "content_requirements": {
+    "word_count": "current task contract; never hard-code 35000 for all document types",
+    "financial_tables": "place at relevant analytical sections only when the commissioned document requires financial analysis"
+  },
+  "clean_copy": {
+    "comments_allowed": false,
+    "tracked_changes_allowed": false,
+    "text_highlight_allowed": false
+  },
+  "gate": {
+    "structural_pass_status": "FORMAT_STRUCTURE_PASS",
+    "native_wps_review_required": true,
+    "structure_pass_alone_release_eligible": false
+  },
+  "color_policy": {
+    "revision": "2026-09-24; colorless edition 2026-10-17",
+    "images_and_charts": "color permitted, including internal legends, annotations, lines and data fills",
+    "ordinary_document_text": "explicit black 000000 without exception",
+    "ordinary_tables_captions_and_sources": "colorless edition: no cell fills; header row black bold text; other table text, captions and sources black 000000; table borders black",
+    "page_and_decorations": "black and white only; headers and footers black text without shading or colored rules",
+    "native_review": "Distinguish chart-internal labels from captions and ordinary document text; do not treat ordinary tables as charts.",
+    "contract": "beiming-writing/references/table-palette-contract.md"
+  }
+}

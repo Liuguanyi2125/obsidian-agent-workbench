@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥大纲规划"
+  short_description: "确定商业计划书、融资计划书或可研的目录、配比和章节任务"
+  default_prompt: "使用 $beiming-outline-planning，为当前项目确定合适的大纲和章节任务。"
+policy:
+  allow_implicit_invocation: true

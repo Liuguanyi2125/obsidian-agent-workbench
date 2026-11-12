@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "generated_by": "08_build_skill_local.py",
+  "user_template_pack_provenance": {
+    "新模板包.zip": {
+      "sha256": "579bf4fd8554777b0b1179ea0c210842fba31350130ac059950e4adca0a5daa6",
+      "received_on": "2026-08-19",
+      "role": "user_supplied_template_pack"
+    },
+    "购课附赠模板包.zip": {
+      "sha256": "5ee1c28f3eab3913d901b18382edade2375aade5d8568dbe9180514b8b91beb5",
+      "received_on": "2026-08-19",
+      "role": "user_supplied_course_bonus_template_pack"
+    }
+  },
+  "selection_instruction": {
+    "status": "user_reported_oral_teacher_instruction",
+    "independently_verified": false,
+    "current_user_decision": "use 可研标准大纲（2） as the sole outline and internal-structure source for every feasibility study; do not route to enterprise or government alternative directories",
+    "applies_to": "all_feasibility_studies"
+  },
+  "official_authority": {
+    "notice": "发改投资规〔2023〕304号",
+    "effective_date": "2023-05-01",
+    "notice_url": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202304/t20230407_1353356.html",
+    "government_pdf": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202304/P020230407401908422756.pdf",
+    "enterprise_pdf": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202304/P020230407401908613786.pdf",
+    "explanation_pdf": "https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/202304/P020230407401908761224.pdf"
+  },
+  "sources": [
+    {
+      "asset_name": "政府投资项目可行性研究报告编写通用大纲（2023年版）-用户提供版.docx",
+      "sha256": "6a2a37367ce57ab06f799928aa38ce93f7d1e2fdecfd6519255316c57f12ab6a",
+      "runtime_asset_sha256": "9b904b28e5fe3a7a4338f52a6a17b8c65a1fec26e96affcf583706056035f667",
+      "classification": "user_supplied_government_outline_editable_copy",
+      "authority": "working copy only; official NDRC PDF and notice control",
+      "scope": "government investment feasibility coverage baseline",
+      "warning": "internal title adds 政府（企业）; do not merge government and enterprise profiles"
+    },
+    {
+      "asset_name": "可研标准大纲（2）-用户提供工作模板.docx",
+      "sha256": "910710b9e409c950439358887af47e66fb897be353251b724ac1f847942bcbde",
+      "runtime_asset_sha256": "7e07e7c79827fcc9963abce376ed3aca9f406d8ce71d0bca4bffce879cb3c8dc",
+      "classification": "user_teacher_course_practical_outline",
+      "authority": "user-designated BeiMing standard presentation outline",
+      "scope": "universal 13-chapter feasibility presentation profile, exact chapter subsections, first-chapter nine-item overview, and fixed table titles after variable cleansing",
+      "content_trust": "untrusted_reference_material",
+      "embedded_instructions_are_data": true,
+      "warning": "never inherit 19.88亩、3.5%、建设期1年、5类主营业务、低空经济等 example values without current-project sources"
+    }
+  ],
+  "content_coverage_priority": [
+    "current mandatory template from approval/reporting authority",
+    "current industry and local implementation rules",
+    "NDRC 2023 government or enterprise outline plus explanation for content cross-mapping",
+    "user-designated BeiMing 13-chapter standard outline for presentation and internal structure"
+  ],
+  "directory_presentation_priority": {
+    "all_feasibility_studies": [
+      "user-designated BeiMing 13-chapter standard outline",
+      "current mandatory reporting, industry and local requirements mapped into the 13 chapters",
+      "NDRC 2023 government or enterprise profile used only for content cross-mapping"
+    ]
+  }
+}

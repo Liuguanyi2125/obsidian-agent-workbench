@@ -275,6 +275,10 @@ function footnoteNotePath(number) {
   return path.posix.join(vaultFootnoteRoot, number);
 }
 
+function canvasMarkdownPath(target) {
+  return target.endsWith('.md') ? target : `${target}.md`;
+}
+
 function footnoteFilePath(number) {
   return path.join(footnoteRoot, `${number}.md`);
 }
@@ -907,7 +911,7 @@ function buildCanvas() {
     nodes.push({
       id: `chapter-${key}`,
       type: 'file',
-      file: chapterPagePath(key),
+      file: canvasMarkdownPath(chapterPagePath(key)),
       x,
       y,
       width: 360,
@@ -928,7 +932,7 @@ function buildCanvas() {
     nodes.push({
       id: `atom-${number.replace(/[.]/g, '-')}`,
       type: 'file',
-      file: atomNotePath(number),
+      file: canvasMarkdownPath(atomNotePath(number)),
       x,
       y,
       width: 320,

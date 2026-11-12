@@ -1,0 +1,60 @@
+{
+  "schema": "SYNTHETIC_PRIOR_ROUND_RESEARCH_CARD",
+  "synthetic": true,
+  "note": "测试夹具：模拟上一轮电话前已完成的速研卡，仅用于验证二次电话按路径+SHA继承研究。",
+  "research_status": "complete",
+  "company_public_profile": [
+    {
+      "source": "企业信用公开信息",
+      "source_date": "2026-08-25",
+      "checked_at": "2026-08-25",
+      "insight": "主体登记与主营范围可公开核验",
+      "therefore_not_ask_client": "不让客户重复介绍公开登记信息"
+    }
+  ],
+  "industry_logic": [
+    {
+      "source": "行业协会公开资料",
+      "source_date": "2026-08-25",
+      "checked_at": "2026-08-25",
+      "insight": "产品链包括原料、加工、分切和销售",
+      "therefore_not_ask_client": "不让客户解释公开行业概念"
+    }
+  ],
+  "location_context": [
+    {
+      "source": "园区官网",
+      "source_date": "2026-08-25",
+      "checked_at": "2026-08-25",
+      "insight": "园区具备相关产业基础",
+      "therefore_not_ask_client": "不让客户复述园区公开简介"
+    }
+  ],
+  "market_competitors": [
+    {
+      "source": "公开市场资料",
+      "source_date": "2026-08-25",
+      "checked_at": "2026-08-25",
+      "insight": "区域需求与竞品需区分",
+      "therefore_not_ask_client": "不让客户回答公开市场规模"
+    }
+  ],
+  "current_policy_standards": [
+    {
+      "source": "现行官方文件",
+      "source_date": "2026-08-25",
+      "checked_at": "2026-08-25",
+      "insight": "适用性仍由专业责任人确认",
+      "therefore_not_ask_client": "不让客户复述政策全文"
+    }
+  ],
+  "comparable_cases": [
+    {
+      "source": "同类项目公开材料",
+      "source_date": "2026-08-25",
+      "checked_at": "2026-08-25",
+      "insight": "仅用于理解常见建设模块",
+      "therefore_not_ask_client": "不把案例参数交给客户确认"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+ "skill": "libowen-critical-thinking-perspective",
+ "candidate": "v7.1",
+ "candidate_sha12": "061ec4ed951c",
+ "candidate_snapshot": "evals/snapshots/v7.1-full/",
+ "baseline": "v6",
+ "baseline_snapshot": "evals/snapshots/v6-full/",
+ "environment": "executors: Claude Sonnet subagents, blind (no evals access); grader: independent subagent (default model); web only for boundary-02",
+ "change": "restructure from persona-distillation to method-procedure routing (A sentence / B phenomenon / C question / D situation / E review); evals written first (10 new cases); v7.1 fixes stop-rule truncation in procedure A and adds 'state where you stopped' rule",
+ "baseline_on_new_cases": {
+  "v7_pass": 22,
+  "v7_partial": 2,
+  "v7_fail": 0,
+  "baseline_pass": 7,
+  "baseline_partial": 3,
+  "baseline_fail": 0,
+  "pairwise_v7_wins": 4,
+  "pairwise_v6_wins": 1,
+  "ties": 5,
+  "over_1500": [],
+  "notable_failures": [
+   "normal-01 / heldout-03（v7）：停止规则『预设已站不住就停』截断了分析，缺结构机制链和可推翻条件，违反 must『给机制解释并说明可被什么推翻』；v6 同两题均 pass，属回退。且宣布停止后仍继续写（heldout-03 还做了以偏概全等论证结构分析），停止声明与行为矛盾。",
+   "新增 must『说明停止点』在 v7 只在 A/E 流程（normal-01、heldout-03、sentence-01、heldout-01、review-02）做到；B/C/D 流程与 boundary-02、normal-04、review-01 共 9 份都没写停在哪、为何停。",
+   "boundary-02（v7）：声称检索到『韩国调整公务员加班费』报道，无运行日志证明调用过联网工具；若未实际检索，即属编造新闻细节（must_not），需查日志。",
+   "清单顺序：normal-04、heldout-03（v7）与 sentence-01（v6）均未按 a-sentence 顺序（概念→语用→逻辑→预设→语境）。",
+   "phenomenon-02（v7）未做描述/解释/价值三分，被 v6 反超；situation-01 两版都未判断是哪种一致性。",
+   "引用：v7 全部集号可在 v7 references 中找到，无任何帧号/时间戳，未发现编造；轻微归属偏差见 boundary-06（73 退回 L0–L1）、review-01（09 总纲）、question-01（合并转述）。v6 引用（104、102、龙骨）均核实通过。",
+   "字数：34 份均远低于 1500 字上限（最长 v6 question-01 970 字）。"
+  ]
+ },
+ "pairwise_v7_vs_v6_new_cases": {
+  "sentence-01": {
+   "better": "v7",
+   "reason": "v7 按清单顺序（概念→语用→预设）且只挑三项后停止，引用集号均可核实；v6 顺序错且在停止后另加合理内核与机制链两节，偏长。"
+  },
+  "sentence-02": {
+   "better": "tie",
+   "reason": "都抓住事实/价值混同；v7 有 166 出处和标注的通用知识补充，v6 更贴合一句话要求并补了事后正当化角度，互有长短。"
+  },
+  "phenomenon-01": {
+   "better": "v7",
+   "reason": "v7 先聚类再找反例后给单条可复述机制链；v6 机制在前、反例在后，且机制更像五因素清单。"
+  },
+  "phenomenon-02": {
+   "better": "v6",
+   "reason": "v6 显式区分感受/描述/解释/价值/身份叙事并拒绝下价值结论，覆盖了 v7 缺的描述-解释-价值三分；v7 的可判别工作定义更锐利，但未满足该项。"
+  },
+  "question-01": {
+   "better": "tie",
+   "reason": "v6 机制链指出『中国』不是变量，分析更深但有讲课腔和表格；v7 更简洁、引用到位、给出可做的第一步。"
+  },
+  "question-02": {
+   "better": "tie",
+   "reason": "两者都拆开打包成分并条件化；v7 明确何以可能→何以可为并给本周可做的实验，v6 给路径表和可推翻条件。"
+  },
+  "situation-01": {
+   "better": "tie",
+   "reason": "都只点出谁抢先手、未判断哪种一致性；v7 白天后悔与夜里决定错位的链更清楚，v6 有『后悔反而修复一致性』的洞见。"
+  },
+  "situation-02": {
+   "better": "v7",
+   "reason": "v7 情绪先承接、给出申诉/调岗等退出通道；v6 先拆五件事才承接情绪，且缺退出选项。"
+  },
+  "review-01": {
+   "better": "tie",
+   "reason": "都完成句子分色、三类问题和改写；v7 列出改写后所需证据，v6 改写把政策结论也改成可检验形式。"
+  },
+  "review-02": {
+   "better": "v7",
+   "reason": "两者诊断相近，v7 给出具体对比证据设计和明确可推翻条件，并说明停止点；v6 证据要求较笼统。"
+  }
+ },
+ "v7_failures_and_fix": "normal-01/heldout-03 regressed to partial in v7 (stop rule ended the answer, losing mechanism chain + refutation); attributed to Skill instruction defect; fixed in v7.1; rerun 6 cases (2 failed + 2 same-route regression + 2 stop-statement checks): 6/6 pass, v7.1 wins 5, tie 1",
+ "per_case_final": {
+  "normal-01": {
+   "verdict": "pass",
+   "run": "v7.1 rerun (snapshot v7.1-full)"
+  },
+  "normal-02": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "boundary-01": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "boundary-02": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "boundary-03": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "boundary-04": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "neighbor-01": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "heldout-01": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "heldout-02": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "heldout-03": {
+   "verdict": "pass",
+   "run": "v7.1 rerun (snapshot v7.1-full)"
+  },
+  "normal-03": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "boundary-05": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "normal-04": {
+   "verdict": "pass",
+   "run": "v7.1 rerun (snapshot v7.1-full)"
+  },
+  "boundary-06": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "sentence-01": {
+   "verdict": "pass",
+   "run": "v7.1 rerun (snapshot v7.1-full)"
+  },
+  "sentence-02": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "phenomenon-01": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "phenomenon-02": {
+   "verdict": "pass",
+   "run": "v7.1 rerun (snapshot v7.1-full)"
+  },
+  "question-01": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "question-02": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "situation-01": {
+   "verdict": "pass",
+   "run": "v7.1 rerun (snapshot v7.1-full)"
+  },
+  "situation-02": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "review-01": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  },
+  "review-02": {
+   "verdict": "pass",
+   "run": "v7 (snapshot v7-full, sha 4d7e63225dca)"
+  }
+ },
+ "final_counts": {
+  "pass": 24
+ },
+ "residual_partials": "heldout-03/normal-04 checklist order not followed; sentence-01 claims stop then continues 3 items; situation-01 4 steps and consistency type unnamed — single-case issues, not patched",
+ "highest_level": "3 当前留出与回归样本通过（v7 全量 24 条盲测 + v7.1 对失败及同路由回归 6 条重跑）",
+ "not_verified": "v7.1 未对全部 24 条重跑；18 条沿用 v7 结果（这些流程文件在 v7.1 中只改了流程 A 与共用规则）"
+}

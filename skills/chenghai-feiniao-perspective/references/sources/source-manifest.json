@@ -1,0 +1,237 @@
+{
+  "person": "橙海飞鸟",
+  "skill_name": "chenghai-feiniao-perspective",
+  "material_mode": "local-first-public-video-transcripts",
+  "created_at": "2026-06-09",
+  "source_index": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/README.md",
+  "all_transcripts": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/ALL_TRANSCRIPTS.md",
+  "accessible_video_count": 21,
+  "total_duration": "12:11:56",
+  "videos": [
+    {
+      "title": "【飞鸟】【EVA精讲】万字解读EVA第一集！真嗣为什么去驾驶EVA？【第一期】",
+      "bvid": "BV1RXtUzEEoE",
+      "url": "https://www.bilibili.com/video/BV1RXtUzEEoE/",
+      "published": "2025-08-12",
+      "duration": "56:15",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-08-12_BV1RXtUzEEoE_【飞鸟】【EVA精讲】万字解读EVA第一集！真嗣为什么去驾驶EVA？【第一期】.md",
+      "pure_text_chars": 11011
+    },
+    {
+      "title": "【飞鸟】【EVA精讲】万字解读！葛城和真嗣的核心矛盾是什么？为何他们也会互相伤害？【第二期】",
+      "bvid": "BV12jefzLEDE",
+      "url": "https://www.bilibili.com/video/BV12jefzLEDE/",
+      "published": "2025-08-26",
+      "duration": "53:49",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-08-26_BV12jefzLEDE_【飞鸟】【EVA精讲】万字解读！葛城和真嗣的核心矛盾是什么？为何他们也会互相伤害？【第二期】.md",
+      "pure_text_chars": 14845
+    },
+    {
+      "title": "【飞鸟】EVA的杀父夺母，庵野秀明为何要做俄狄浦斯情结？",
+      "bvid": "BV1VC4sz5E1j",
+      "url": "https://www.bilibili.com/video/BV1VC4sz5E1j/",
+      "published": "2025-10-11",
+      "duration": "09:25",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-10-11_BV1VC4sz5E1j_【飞鸟】EVA的杀父夺母，庵野秀明为何要做俄狄浦斯情结？.md",
+      "pure_text_chars": 1951
+    },
+    {
+      "title": "【飞鸟】解析明日香！被误解最多的角色，性格和设定解读【EVA解说】",
+      "bvid": "BV1xZs9z6Ewc",
+      "url": "https://www.bilibili.com/video/BV1xZs9z6Ewc/",
+      "published": "2025-10-25",
+      "duration": "01:01:51",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-10-25_BV1xZs9z6Ewc_【飞鸟】解析明日香！被误解最多的角色，性格和设定解读【EVA解说】.md",
+      "pure_text_chars": 19389
+    },
+    {
+      "title": "【飞鸟】他人即地狱？该如何应对他人的评价？探讨他人目光对我的影响",
+      "bvid": "BV1ULySBhEjB",
+      "url": "https://www.bilibili.com/video/BV1ULySBhEjB/",
+      "published": "2025-10-29",
+      "duration": "28:15",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-10-29_BV1ULySBhEjB_【飞鸟】他人即地狱？该如何应对他人的评价？探讨他人目光对我的影响.md",
+      "pure_text_chars": 10829
+    },
+    {
+      "title": "【飞鸟】明日香混剪！残酷天使行动纲领，真嗣&明日香",
+      "bvid": "BV1fqySBjEYJ",
+      "url": "https://www.bilibili.com/video/BV1fqySBjEYJ/",
+      "published": "2025-10-29",
+      "duration": "02:07",
+      "transcript_source": "whisper-turbo",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-10-29_BV1fqySBjEYJ_【飞鸟】明日香混剪！残酷天使行动纲领，真嗣&明日香.md",
+      "pure_text_chars": 49
+    },
+    {
+      "title": "【飞鸟】真嗣喜欢明日香的性格？注定萌生的好感和注定坎坷的路途【eva解析】",
+      "bvid": "BV13e1oBxEFH",
+      "url": "https://www.bilibili.com/video/BV13e1oBxEFH/",
+      "published": "2025-11-09",
+      "duration": "01:01:30",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-11-09_BV13e1oBxEFH_【飞鸟】真嗣喜欢明日香的性格？注定萌生的好感和注定坎坷的路途【eva解析】.md",
+      "pure_text_chars": 18853
+    },
+    {
+      "title": "【飞鸟】这些常见话术全是诡辩~识别和成为杠精的一百种技巧",
+      "bvid": "BV13VCeB9EqX",
+      "url": "https://www.bilibili.com/video/BV13VCeB9EqX/",
+      "published": "2025-11-17",
+      "duration": "25:56",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-11-17_BV13VCeB9EqX_【飞鸟】这些常见话术全是诡辩~识别和成为杠精的一百种技巧.md",
+      "pure_text_chars": 9467
+    },
+    {
+      "title": "【飞鸟】明日香为何喜欢真嗣？两个被孤立孩子的抱团取暖【eva解析】",
+      "bvid": "BV18rSMBcERg",
+      "url": "https://www.bilibili.com/video/BV18rSMBcERg/",
+      "published": "2025-11-27",
+      "duration": "59:20",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-11-27_BV18rSMBcERg_【飞鸟】明日香为何喜欢真嗣？两个被孤立孩子的抱团取暖【eva解析】.md",
+      "pure_text_chars": 18173
+    },
+    {
+      "title": "【飞鸟】疯狂动物城2探讨了个什么问题？无剧透影评+故事主旨探讨",
+      "bvid": "BV1PuSKBLEr1",
+      "url": "https://www.bilibili.com/video/BV1PuSKBLEr1/",
+      "published": "2025-11-30",
+      "duration": "12:51",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-11-30_BV1PuSKBLEr1_【飞鸟】疯狂动物城2探讨了个什么问题？无剧透影评+故事主旨探讨.md",
+      "pure_text_chars": 5007
+    },
+    {
+      "title": "【飞鸟】超越虚无主义，别再让逻辑漏洞吞噬自我【虚无主义自救手册】【存在主义】",
+      "bvid": "BV1T52UBcEPq",
+      "url": "https://www.bilibili.com/video/BV1T52UBcEPq/",
+      "published": "2025-12-09",
+      "duration": "27:37",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-12-09_BV1T52UBcEPq_【飞鸟】超越虚无主义，别再让逻辑漏洞吞噬自我【虚无主义自救手册】【存在主义】.md",
+      "pure_text_chars": 10725
+    },
+    {
+      "title": "【飞鸟】丽和明日香的冲突与影响？三人互相塑造对方的灵魂【eva解读】真嗣、明日香、绫波丽",
+      "bvid": "BV14SBLBUEb3",
+      "url": "https://www.bilibili.com/video/BV14SBLBUEb3/",
+      "published": "2025-12-24",
+      "duration": "59:27",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2025-12-24_BV14SBLBUEb3_【飞鸟】丽和明日香的冲突与影响？三人互相塑造对方的灵魂【eva解读】真嗣、明日香、绫波丽.md",
+      "pure_text_chars": 14234
+    },
+    {
+      "title": "【飞鸟】迷信为何泛滥？玄学抽卡和转锦鲤的心理学解构",
+      "bvid": "BV1eUvUBmE8V",
+      "url": "https://www.bilibili.com/video/BV1eUvUBmE8V/",
+      "published": "2026-01-01",
+      "duration": "19:24",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-01-01_BV1eUvUBmE8V_【飞鸟】迷信为何泛滥？玄学抽卡和转锦鲤的心理学解构.md",
+      "pure_text_chars": 7384
+    },
+    {
+      "title": "【飞鸟】为何明日香说为他人而努力是个轻松的想法？【eva解析】",
+      "bvid": "BV1BezjBrEfU",
+      "url": "https://www.bilibili.com/video/BV1BezjBrEfU/",
+      "published": "2026-01-21",
+      "duration": "01:05:39",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-01-21_BV1BezjBrEfU_【飞鸟】为何明日香说为他人而努力是个轻松的想法？【eva解析】.md",
+      "pure_text_chars": 21905
+    },
+    {
+      "title": "【飞鸟】厌恶注定平庸的人生？高危人格的孤注一掷",
+      "bvid": "BV1HyFazkEnE",
+      "url": "https://www.bilibili.com/video/BV1HyFazkEnE/",
+      "published": "2026-02-05",
+      "duration": "18:26",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-02-05_BV1HyFazkEnE_【飞鸟】厌恶注定平庸的人生？高危人格的孤注一掷.md",
+      "pure_text_chars": 7457
+    },
+    {
+      "title": "【飞鸟】既不是宗教也不是哲学，EVA的真正核心",
+      "bvid": "BV1rnfwBXEZg",
+      "url": "https://www.bilibili.com/video/BV1rnfwBXEZg/",
+      "published": "2026-02-22",
+      "duration": "16:54",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-02-22_BV1rnfwBXEZg_【飞鸟】既不是宗教也不是哲学，EVA的真正核心.md",
+      "pure_text_chars": 6553
+    },
+    {
+      "title": "【飞鸟】我们的行动力被谁损害了？提升热情和自我效能感",
+      "bvid": "BV1qccCzvE8J",
+      "url": "https://www.bilibili.com/video/BV1qccCzvE8J/",
+      "published": "2026-03-12",
+      "duration": "22:21",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-03-12_BV1qccCzvE8J_【飞鸟】我们的行动力被谁损害了？提升热情和自我效能感.md",
+      "pure_text_chars": 8610
+    },
+    {
+      "title": "【飞鸟】明日香为何吻真嗣？为何拒绝告白？二人矛盾的开始【EVA解说】",
+      "bvid": "BV1VTDFBjEvJ",
+      "url": "https://www.bilibili.com/video/BV1VTDFBjEvJ/",
+      "published": "2026-04-06",
+      "duration": "01:09:06",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-04-06_BV1VTDFBjEvJ_【飞鸟】明日香为何吻真嗣？为何拒绝告白？二人矛盾的开始【EVA解说】.md",
+      "pure_text_chars": 19349
+    },
+    {
+      "title": "【飞鸟】你的性格来源于哪里？被环境塑造的灵魂。",
+      "bvid": "BV1rvorBfEiU",
+      "url": "https://www.bilibili.com/video/BV1rvorBfEiU/",
+      "published": "2026-04-27",
+      "duration": "19:45",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-04-27_BV1rvorBfEiU_【飞鸟】你的性格来源于哪里？被环境塑造的灵魂。.md",
+      "pure_text_chars": 8108
+    },
+    {
+      "title": "【飞鸟】主体性：常被曲解的概念。边界感才是主体性的最重要的表现",
+      "bvid": "BV1GedwBPE1j",
+      "url": "https://www.bilibili.com/video/BV1GedwBPE1j/",
+      "published": "2026-05-07",
+      "duration": "20:38",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-05-07_BV1GedwBPE1j_【飞鸟】主体性：常被曲解的概念。边界感才是主体性的最重要的表现.md",
+      "pure_text_chars": 8229
+    },
+    {
+      "title": "【飞鸟】总遇到杠精？或许是因为你太温和",
+      "bvid": "BV1Se7C6SE7g",
+      "url": "https://www.bilibili.com/video/BV1Se7C6SE7g/",
+      "published": "2026-06-05",
+      "duration": "21:20",
+      "transcript_source": "whisper-small",
+      "local_transcript_path": "/Users/fangyuan/Documents/bilibili/outputs/chenghai-feiniao-transcripts/transcripts/2026-06-05_BV1Se7C6SE7g_【飞鸟】总遇到杠精？或许是因为你太温和.md",
+      "pure_text_chars": 8133
+    }
+  ],
+  "unavailable_bvids": [
+    {
+      "bvid": "BV1JG45zREMK",
+      "error": "view API failed for BV1JG45zREMK: {'code': -404, 'message': '啥都木有', 'ttl': 1}"
+    },
+    {
+      "bvid": "BV1Gan3zXEJR",
+      "error": "view API failed for BV1Gan3zXEJR: {'code': -404, 'message': '啥都木有', 'ttl': 1}"
+    },
+    {
+      "bvid": "BV1dWafzXEcr",
+      "error": "view API failed for BV1dWafzXEcr: {'code': -404, 'message': '啥都木有', 'ttl': 1}"
+    }
+  ],
+  "copyright_note": "Skill research files store distilled analysis and pointers. Full generated transcripts remain in the local bilibili output directory and are not copied into this skill package."
+}

@@ -1,0 +1,107 @@
+{
+  "lesson": {
+    "sort": "02",
+    "title": "抖音小红书视频号：十万百万千万播放视频数据标准",
+    "video_length": 785,
+    "duration": "13:05"
+  },
+  "extraction": {
+    "intervalSeconds": 60,
+    "frameCount": 13,
+    "contactSheet": "contact_sheet.jpg",
+    "note": "Frame timestamps are approximate. Each frame includes an overlaid ffmpeg pts timestamp where available."
+  },
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame_001.jpg",
+      "approxTime": "00:00",
+      "approxSeconds": 0,
+      "bytes": 11940
+    },
+    {
+      "index": 1,
+      "file": "frame_002.jpg",
+      "approxTime": "01:00",
+      "approxSeconds": 60,
+      "bytes": 34060
+    },
+    {
+      "index": 2,
+      "file": "frame_003.jpg",
+      "approxTime": "02:00",
+      "approxSeconds": 120,
+      "bytes": 38576
+    },
+    {
+      "index": 3,
+      "file": "frame_004.jpg",
+      "approxTime": "03:00",
+      "approxSeconds": 180,
+      "bytes": 23972
+    },
+    {
+      "index": 4,
+      "file": "frame_005.jpg",
+      "approxTime": "04:00",
+      "approxSeconds": 240,
+      "bytes": 31677
+    },
+    {
+      "index": 5,
+      "file": "frame_006.jpg",
+      "approxTime": "05:00",
+      "approxSeconds": 300,
+      "bytes": 52772
+    },
+    {
+      "index": 6,
+      "file": "frame_007.jpg",
+      "approxTime": "06:00",
+      "approxSeconds": 360,
+      "bytes": 30049
+    },
+    {
+      "index": 7,
+      "file": "frame_008.jpg",
+      "approxTime": "07:00",
+      "approxSeconds": 420,
+      "bytes": 44664
+    },
+    {
+      "index": 8,
+      "file": "frame_009.jpg",
+      "approxTime": "08:00",
+      "approxSeconds": 480,
+      "bytes": 36032
+    },
+    {
+      "index": 9,
+      "file": "frame_010.jpg",
+      "approxTime": "09:00",
+      "approxSeconds": 540,
+      "bytes": 27636
+    },
+    {
+      "index": 10,
+      "file": "frame_011.jpg",
+      "approxTime": "10:00",
+      "approxSeconds": 600,
+      "bytes": 26121
+    },
+    {
+      "index": 11,
+      "file": "frame_012.jpg",
+      "approxTime": "11:00",
+      "approxSeconds": 660,
+      "bytes": 41190
+    },
+    {
+      "index": 12,
+      "file": "frame_013.jpg",
+      "approxTime": "12:00",
+      "approxSeconds": 720,
+      "bytes": 31675
+    }
+  ]
+}

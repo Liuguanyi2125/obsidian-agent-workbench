@@ -1,0 +1,4 @@
+interface:
+  display_name: "start-doing"
+  short_description: "从唯一的事务清单里挑出现在最该做的一件并立刻推进，需本人做的备好材料"
+  default_prompt: "使用 $start-doing，从事务清单里挑出现在最该做的一件并马上推进。"

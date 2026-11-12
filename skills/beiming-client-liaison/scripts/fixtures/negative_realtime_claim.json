@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "user_facing_text", "value": "通话时系统会实时监听、自动录音并在耳边提示答案。"}]}

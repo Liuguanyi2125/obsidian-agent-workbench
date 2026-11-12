@@ -1,11 +1,66 @@
 ---
 name: gpt-image
-description: General-purpose image generation and reference-image editing via OpenAI GPT Image 2 (`gpt-image-2`). Wraps the two official endpoints from the OpenAI cookbook — `/v1/images/generations` for text-to-image and `/v1/images/edits` for reference-image edits (including alpha-channel masks). Use whenever an agent or user needs to (a) generate an image from a text prompt, (b) restyle or transform an image using a reference image, (c) combine multiple reference images, (d) inpaint a region using a PNG mask, or (e) render dense typography / Chinese text. Reads `OPENAI_API_KEY` from env; writes PNG/JPEG/WebP to disk. Optional Scale references under `references/` for the full prompt-gallery atlas, cross-cutting prompt craft, and official OpenAI parameter guidance.
+description: |
+  General-purpose image generation and reference-image editing. Primary route: OpenAI GPT Image 2 (`gpt-image-2`) via API, reading `OPENAI_API_KEY` and writing PNG/JPEG/WebP to disk. Codex Desktop route: when the user asks to use built-in ImageGen or has no API key, call Codex's built-in `image_gen` tool from the assistant turn, then use the collector script to copy auto-saved generated PNGs from `~/.codex/generated_images` into the requested output folder. Use whenever an agent or user needs to generate images, restyle/transform reference images, combine references, inpaint masks, render dense typography / Chinese text, or batch collect Codex ImageGen outputs. Optional Scale references under `references/` for the full prompt-gallery atlas, cross-cutting prompt craft, and official OpenAI parameter guidance.
 ---
 
 # gpt-image
 
-General image generation/editing CLI for OpenAI's `gpt-image-2`. Designed for skill-capable agents: all API parameters are first-class flags, defaults are sane, output is a file on disk. Use it whenever a runtime or user asks for image generation, reference-image editing, inpainting, dense typography, or gallery-informed prompt drafting.
+General image generation/editing skill for two execution routes:
+
+1. **API route**: local CLI for OpenAI's `gpt-image-2`. All API parameters are first-class flags, defaults are sane, output is a file on disk.
+2. **Codex built-in ImageGen route**: for Codex Desktop sessions where the user has no `OPENAI_API_KEY` or explicitly asks for built-in ImageGen. The assistant calls the built-in `image_gen` tool; generated originals are auto-saved by Codex under `~/.codex/generated_images`; then `scripts/codex-imagegen-collector.mjs` copies the newly generated files into the requested output directory with stable names.
+
+Important boundary: local shell scripts cannot directly call Codex's built-in `image_gen` model tool. Only the assistant can call that tool during a model turn. The collector script only snapshots and copies generated files; it does not generate images by itself.
+
+Use this skill whenever a runtime or user asks for image generation, reference-image editing, inpainting, dense typography, or gallery-informed prompt drafting.
+
+## Route selection
+
+Choose the route deliberately:
+
+| Situation | Route | Why |
+|---|---|---|
+| User has `OPENAI_API_KEY`, needs true scriptable batch generation, edits, masks, or exact output parameters | API route | The CLI can loop, call the API, and write files directly |
+| User has no API key but is in Codex Desktop and asks for built-in ImageGen / Codex 生图 | Codex built-in ImageGen route | No user API key required; Codex auto-saves generated images |
+| User needs reference-image edits, multi-reference composition, or inpainting masks | API route if possible | Built-in ImageGen tool may not expose the same edit/mask controls |
+| User needs 50+ images without API key | Codex built-in ImageGen route plus collector | Generation is still one model-tool call per image; collector makes the output folder stable |
+
+### Codex built-in ImageGen route (no API key)
+
+Use this when the user asks for built-in ImageGen or has no `OPENAI_API_KEY`.
+
+Workflow:
+
+1. Build or read the prompt list.
+2. Snapshot current generated images:
+
+```bash
+node skills/gpt-image/scripts/codex-imagegen-collector.mjs snapshot \
+  --file outputs/imagegen-snapshot-before.json
+```
+
+3. Call the built-in `image_gen` tool once per prompt from the assistant turn. Do not use shell for this step; shell cannot call the model tool.
+4. Copy the newly generated images into the requested folder:
+
+```bash
+node skills/gpt-image/scripts/codex-imagegen-collector.mjs collect \
+  --snapshot outputs/imagegen-snapshot-before.json \
+  --out outputs/my-imagegen-run/png \
+  --count 68 \
+  --prefix P \
+  --digits 2 \
+  --overwrite
+```
+
+This creates stable names such as `P01.png`, `P02.png`, ... and writes `codex-imagegen-collection-manifest.json` in the output folder.
+
+Collector notes:
+
+- It copies files and leaves Codex's original generated images in place.
+- It sorts new files by modified time, oldest first, which matches normal generation order.
+- If the count does not match, it exits non-zero unless `--allow-fewer` is passed.
+- Use this route for local Codex Desktop convenience, not as a portable CLI replacement.
 
 ## One-line usage
 

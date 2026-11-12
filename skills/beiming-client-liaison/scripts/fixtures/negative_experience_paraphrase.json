@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "first_wechat_reply", "value": "这类项目我们非常熟悉，实战经验丰富，您可以放心。"}]}

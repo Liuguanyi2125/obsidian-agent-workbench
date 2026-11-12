@@ -2,6 +2,7 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/cache/
+.obsidian.disabled-*/
 .trash/
 node_modules/
 **/node_modules/
@@ -13,10 +14,33 @@ node_modules/
 .chart-render/
 .venv*/
 **/.venv/
+**/.build/
 *.log
 temp_images/
+/temp_images/
+/.data/
+/Users/
 __pycache__/
 *.py[cod]
+tools/wx-cli/
+tools/bin/wx
+
+# Accidental root-level app bundle artifacts
+/app-session-*.js
+/comment-preload.js
+/main-*.js
+/worker.js
+/workspace-root-drop-handler-*.js
+
+# Obsidian scratch files
+每日/未命名*.base
+
+# gstack local compiled runtime binaries
+skills/gstack/browse/dist/browse
+skills/gstack/browse/dist/find-browse
+skills/gstack/design/dist/design
+skills/gstack/make-pdf/dist/pdf
+skills/gstack/bin/gstack-global-discover
 
 # Large generated outputs and local-only source archives
 outputs/
@@ -25,3 +49,10 @@ outputs/
 原始资料/自由的晶体/**/*.pptx
 附件/dontbesilent杭州线下课PPT/
 课程PDF/**/*.pdf
+
+# Local Netlify folder
+.netlify
+
+# AOCI agent host integration (machine-bound; do not commit)
+.codex/config.toml
+.codex/config.toml.backup.*

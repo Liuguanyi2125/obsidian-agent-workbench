@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥客户对接"
+  short_description: "准备客户电话、动态提问、人工通话记录和会后书面确认"
+  default_prompt: "使用 $beiming-client-liaison，帮我准备这次客户电话并形成会后确认。"
+policy:
+  allow_implicit_invocation: true

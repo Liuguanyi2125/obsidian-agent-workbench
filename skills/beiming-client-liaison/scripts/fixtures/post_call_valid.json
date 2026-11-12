@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "mode": "post_call",
+  "state": "confirmed",
+  "research_status": "not_applicable",
+  "project_profile": {"purpose": "合作方案", "primary_reader": "合作双方决策人", "decision_action": "确认合作边界", "project_stage": "洽谈", "project_type": "国企民企合作", "asset_form": "场地、技术和运营服务", "transaction_mode": "合作运营", "regulatory_intensity": "medium", "source_status": "已提供合法取得的通话转写"},
+  "transcript_chunks": [{"session_id": "S-ANON-01", "sequence": 1, "time": "00:01:10", "speaker": "客户", "text": "项目公司由双方共同设立。", "confidence": 0.93, "source": "user_provided_transcript"}],
+  "post_call": {
+    "confirmed": [{"item_id": "C01", "statement": "双方拟共同设立项目公司", "owner": "合作负责人"}],
+    "pending": [{"item_id": "P01", "statement": "股权比例待双方内部决策", "owner": "双方决策人", "deadline": "待约定"}],
+    "conflicts": [{"item_id": "X01", "statement": "场地租金存在两个版本", "versions": ["版本A", "版本B"], "owner": "资产负责人"}],
+    "owner_materials": [{"owner": "资产负责人", "materials": ["场地权属材料", "租赁条件"]}],
+    "next_steps": [{"action": "客户书面确认纪要", "owner": "客户联系人", "deadline": "下一工作日"}],
+    "master_parameters": [{"parameter": "合作方式", "value": "共同设立项目公司", "status": "confirmed"}],
+    "confirmation_message": "请确认以上已确认事项、待确认事项和口径冲突；回复后按现行版本进入大纲。",
+    "handoff_recommendation": "资料闭合后回到首轮财务测算，首轮财务通过后再进入大纲分支",
+    "confirmation_status": "client_acknowledged"
+  },
+  "user_facing_text": "以下为会后书面确认草稿，未代替客户发送。",
+  "capabilities": {"realtime_audio_input": false, "system_audio_capture": false, "automatic_transcription": false, "external_actions": false},
+  "automation_actions": []
+}

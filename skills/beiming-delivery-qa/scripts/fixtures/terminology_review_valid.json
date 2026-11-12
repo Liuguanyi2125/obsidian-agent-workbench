@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "reviewer": "independent-language-reviewer",
+  "reviewed_at": "2026-08-24T12:00:00+08:00",
+  "scope": "directory_and_section_openings_only",
+  "backstage_materials_withheld": true,
+  "candidate_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "docx_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "feedback_revision": 3,
+  "reviewed_heading_instances": [
+    {
+      "paragraph_id": "P0001",
+      "heading": "项目定位",
+      "opening_excerpt": "本项目面向工业园区提供设备预测性维护服务。",
+      "detected_role": "project_positioning",
+      "expected_role": "project_positioning",
+      "status": "PASS"
+    }
+  ]
+}

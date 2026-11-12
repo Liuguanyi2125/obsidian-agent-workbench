@@ -1,0 +1,92 @@
+{
+  "profile_id": "PROJECT_PROPOSAL_REFERENCE_TEMPLATE_20261003_V1",
+  "status": "mandatory_project_proposal_template",
+  "scope": "all_project_proposals",
+  "source": {
+    "filename": "警务站总站扩建工程项目建议书（0928定稿）.docx",
+    "sha256": "710485ca9e81ef0c9215114cf89da7908ca43d0ec7028fdd4223f6b0fb3031af",
+    "observed_sections": 3,
+    "observed_lo_pages": 22,
+    "lo_pages_non_authoritative": true,
+    "migration_scope": "proposal_structure_and_format_only",
+    "bundled_asset": "beiming-writing/assets/project-proposal-template/警务站总站扩建工程项目建议书（0928定稿）.docx",
+    "bundled_asset_read_only": true
+  },
+  "document_boundary": {
+    "is_feasibility_study": false,
+    "is_pre_decision_project_proposal": true,
+    "full_profitability_forecast_required": false,
+    "preliminary_estimate_allowed": true
+  },
+  "chapter_order": [
+    "总论",
+    "项目背景与必要性",
+    "市场分析与预测",
+    "建设内容与规模",
+    "项目实施方案与技术路线",
+    "环境保护、安全与节能",
+    "投资估算与资金筹措",
+    "效益与风险分析"
+  ],
+  "text_layout": {
+    "contract": "beiming-writing/references/text-layout-contract.md",
+    "basis_list": "one_document_per_line_no_commentary",
+    "formula": "lead_sentence_then_centered_formula_then_one_symbol_per_line",
+    "markdown_residue": "zero_non_exemptible",
+    "validator": "beiming-delivery-qa/scripts/validate_docx_text_layout.py"
+  },
+  "length_control": {
+    "contract": "beiming-writing/references/length-control-contract.md",
+    "reference_pages_lo_preview": 22,
+    "reference_pages_is_fixed_target": false,
+    "length_target_required": true,
+    "validator": "beiming-delivery-qa/scripts/validate_length_target.py"
+  },
+  "page_grammar": {
+    "paper": "A4",
+    "portrait_default": true,
+    "wide_table_landscape_section": true,
+    "return_to_portrait_after_wide_table": true,
+    "toc_levels": "1-2",
+    "wps_word_is_visual_source_of_truth": true,
+    "lo_page_count_not_release_evidence": true
+  },
+  "typography": {
+    "font_family": "仿宋",
+    "ordinary_text_color": "000000",
+    "body_size_pt": 14,
+    "heading_1_size_pt": 16,
+    "heading_2_size_pt": 15,
+    "heading_3_size_pt": 14,
+    "body_first_line_indent_chars": 2,
+    "body_line_spacing_multiple": 1.5,
+    "table_caption_size_pt": 14,
+    "table_size_pt": 12
+  },
+  "content_overlays": {
+    "non_operating_public_project": "compress_market_and_profit_forecast; foreground_public_need_output_and_fiscal_operation",
+    "operating_project": "expand_market_supply_demand_and_preliminary_revenue_assumptions",
+    "existing_facility_or_renovation": "describe_existing_boundary_and_actual_intervention_only",
+    "industrial_or_equipment_project": "add_applicable_process_equipment_utilities_and_energy_depth_without_switching_to_feasibility_outline"
+  },
+  "palette": {
+    "mode": "manifest_bound",
+    "neutral_fallback": {
+      "header_fill": "NONE",
+      "alternate_row_fill": "NONE",
+      "header_font_color": "000000"
+    },
+    "header_text_policy": "colorless edition: no table fills, black bold header text, black borders (user decision 2026-10-17)",
+    "contract": "beiming-writing/references/table-palette-contract.md"
+  },
+  "migration_prohibitions": [
+    "sample_project_facts",
+    "sample_project_numbers",
+    "sample_policy_numbers",
+    "sample_images",
+    "sample_external_cases",
+    "sample_long_passages",
+    "sample_numbering_errors"
+  ],
+  "reference_unavailable_state": "PROJECT_PROPOSAL_TEMPLATE_FIT=NOT_VERIFIED; do not sign formal DOCX"
+}

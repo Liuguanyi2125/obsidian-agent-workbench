@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "manual_call_support.rescue_phrases.0", "value": "您放心，我们做过很多同类项目，对这个行业非常专业。"}]}

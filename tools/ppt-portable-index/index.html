@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: blob: data:; connect-src 'none'; object-src 'none'; base-uri 'self'">
+  <title>PPT 资源库 · 完整离线索引</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="portable-core.js" defer></script>
+  <script src="data/manifest.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark">P</span><div><h1>PPT 资源库</h1><p>完整离线索引 <span id="version"></span></p></div></div>
+    <div class="header-links"><a href="使用说明.html" target="_blank">使用说明</a><a href="完整性清单.json" target="_blank">导出清单</a></div>
+  </header>
+  <main>
+    <section class="connect" aria-label="连接自己的资源文件夹">
+      <div class="connect-copy"><h2>工具放哪里都可以。</h2><p>直接搜索；要取出 PPT，再选择你已解压的资源文件夹。多一层 <code>ppt/ppt</code> 也能识别。</p></div>
+      <button id="chooseFolder" class="primary" disabled>选择资源文件夹</button>
+      <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
+      <div id="folderStatus" class="folder-status" role="status">正在载入索引…</div>
+      <div class="connect-bottom"><button id="clearFolder" class="text-button" hidden>取消关联</button><button id="downloadMissing" class="text-button" hidden>导出未匹配清单</button><span>只在本机读取；不上传文件。刷新页面后需重新选择。</span></div>
+    </section>
+    <section id="stats" class="stats" aria-label="索引范围"></section>
+    <nav class="tabs" aria-label="查询范围"><button data-mode="decks" class="active" aria-selected="true">找模板文件</button><button data-mode="pages" aria-selected="false">搜页内文案</button><button data-mode="elements" aria-selected="false">找元素与动画</button></nav>
+    <section class="searchbar" aria-label="检索与筛选">
+      <label class="search-label" for="query">关键词</label><input id="query" type="search" placeholder="如：年终总结、时间轴、循环 箭头…" autocomplete="off">
+      <select id="collection" aria-label="资源集合"><option value="">全部资源集合</option></select>
+      <select id="kind" aria-label="类型"><option value="">全部类型</option></select>
+      <select id="aspect" aria-label="页面比例"><option value="">全部比例</option></select>
+      <div class="switches">
+        <label><input id="showDuplicates" type="checkbox">包含重复文件</label>
+        <label><input id="matchedOnly" type="checkbox">只看已关联文件</label>
+        <label class="element-option" hidden><input id="topOnly" type="checkbox">只看顶层元素</label>
+        <label class="element-option" hidden><input id="animatedOnly" type="checkbox">包含动画关联</label>
+        <label class="element-option" hidden><input id="importableOnly" type="checkbox">静态导入检查通过</label>
+        <button id="reset" class="text-button">清空筛选</button>
+      </div>
+    </section>
+    <p id="modeHelp" class="mode-help"></p>
+    <div class="result-head"><div id="resultStatus" role="status" aria-live="polite">载入中…</div><div class="pager"><button id="prev" disabled>上一页</button><span id="pageNumber"></span><button id="next" disabled>下一页</button></div></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section id="results" aria-label="查询结果"></section>
+    <div id="empty" class="empty" hidden>没有找到结果。试试缩短关键词或清空筛选。</div>
+    <div class="bottom-pager"><button id="more" hidden>下一页结果</button><a href="#query">回到搜索</a></div>
+    <details class="advanced"><summary>可选：手动填写资源根目录，生成系统文件链接</summary><p>浏览器不会提供所选文件夹的绝对路径。需要系统路径时，可在此粘贴直接包含“版式库-木友圈”等分类的那层目录；此项不是查询必需。浏览器可能下载而非直接唤起 WPS / PowerPoint。</p><label for="absoluteRoot">你电脑上的资源根目录</label><input id="absoluteRoot" placeholder="例如 D:\PPT资源 或 /Users/你的用户名/Documents/ppt/ppt"><button id="applyRoot">应用路径</button><span id="rootStatus" role="status"></span></details>
+    <footer><p id="coverage"></p><p>首屏缩略图不是精确页或元素截图；机器标签不等于人工确认。复杂动画、字体和可编辑性，以 PowerPoint / WPS 中的原文件为准。</p><p>这是索引工具，不包含原始 PPT、字体安装包或软件插件；请使用你已取得的资源包。</p></footer>
+  </main>
+  <dialog id="previewDialog"><button id="closePreview" class="close" aria-label="关闭预览">×</button><h2 id="previewTitle"></h2><p id="previewCaption"></p><img id="previewImage" alt="模板预览"><pre id="previewLocation"></pre></dialog>
+  <dialog id="helpDialog"><h2>选择你已经解压的 PPT 资源文件夹</h2><p>本工具可以放在桌面、下载目录或任何位置。点击上方“选择资源文件夹”，选择原 PPT 资源包解压后的文件夹即可。</p><p>多包一层或两层 <code>ppt</code> 没关系。如果结果仍是 0，请确认选的不是本查询工具自身，而是包含原始 PPT 文件的文件夹。</p><p>“取出 PPT 副本”会从你自己的资源目录读取文件，交给浏览器下载；不会联网，也不会改原文件。请从浏览器下载列表用 WPS / PowerPoint 打开。</p><button id="closeHelp" class="primary">知道了</button></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>请启用浏览器 JavaScript 后重新打开此页；数据全在这个文件夹内，不需要联网。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,254 @@
+{
+  "profile_id": "FS_USER_FORMAT_20260923_V3",
+  "status": "mandatory_default",
+  "scope": "all_feasibility_studies",
+  "source": {
+    "source_role": "explicit_user_format_requirements",
+    "date": "2026-09-23",
+    "predecessor": "FS_USER_FORMAT_20260904_V2",
+    "reference_sample_is_not_complete_machine_gold_standard": true,
+    "page_count_is_target": false
+  },
+  "page_geometry": {
+    "paper": "A4",
+    "portrait_mm": {
+      "top": 27,
+      "bottom": 25,
+      "left": 30,
+      "right": 25,
+      "header": 13,
+      "footer": 13
+    },
+    "landscape_financial_appendix_mm": {
+      "top": 15,
+      "bottom": 15,
+      "left": 25,
+      "right": 25,
+      "header": 8,
+      "footer": 8
+    }
+  },
+  "cover": {
+    "style": "formal_minimal_white",
+    "title_alignment": "center",
+    "accent_color": "000000",
+    "accent_rule_color": "000000",
+    "accent_rule_border_size_eighth_points": 18,
+    "project_title_size_pt": 22,
+    "report_title_size_pt": 30,
+    "metadata_size_pt": 15,
+    "toc_title_size_pt": 18,
+    "required_elements": [
+      "project_name",
+      "report_title",
+      "date"
+    ],
+    "header_footer_visible": false,
+    "font_family": "仿宋",
+    "accent_rule_required": false,
+    "preparer_or_owner_requires_confirmed_identity": true,
+    "metadata_policy": "Include only confirmed owner/preparer identities; never invent an institution to satisfy a cover placeholder."
+  },
+  "toc": {
+    "position": "immediately_after_cover",
+    "field_outline_range": "1-2",
+    "heading_level_3_visible": false,
+    "page_count_dynamic": true,
+    "must_refresh_before_release": true,
+    "blank_tail_page_allowed": false,
+    "header_footer_visible": false
+  },
+  "typography": {
+    "explicit_non_cover_font_family": "仿宋",
+    "body_size_pt": 14,
+    "body_color": "000000",
+    "body_alignment": "both",
+    "body_first_line_indent_chars": 2,
+    "body_line_spacing_multiple": 1.5,
+    "body_space_before_pt": 0,
+    "body_space_after_pt": 0,
+    "inline_source_citation_size_pt": 14,
+    "heading_1_size_pt": 16,
+    "heading_1_bold": true,
+    "heading_1_color": "000000",
+    "heading_1_alignment": "left",
+    "heading_2_size_pt": 15,
+    "heading_2_bold": true,
+    "heading_2_color": "000000",
+    "heading_2_alignment": "left",
+    "heading_3_size_pt": 14,
+    "heading_3_bold": true,
+    "heading_3_color": "000000",
+    "heading_3_alignment": "left",
+    "table_caption_size_pt": 14,
+    "financial_appendix_table_caption_size_pt": 14,
+    "table_caption_bold": true,
+    "figure_caption_size_pt": 14,
+    "figure_caption_color": "000000",
+    "figure_caption_alignment": "left",
+    "explicit_all_visible_font_family": "仿宋",
+    "required_font_mappings": [
+      "ascii",
+      "hAnsi",
+      "eastAsia",
+      "cs"
+    ],
+    "theme_font_fallback_allowed": false,
+    "auto_color_allowed": false
+  },
+  "chapter_pagination": {
+    "display_pattern": "第%1章 标题",
+    "numbering_implementation": "automatic_or_programmatic_stable",
+    "manual_literal_numbering_required": false,
+    "heading_1_page_break_before": true,
+    "blank_paragraphs_used_to_push_chapter": 0,
+    "chapter_opener_is_separate_decorative_page": false
+  },
+  "tables": {
+    "table_role_manifest_required": true,
+    "allowed_roles": [
+      "regular_body",
+      "dense_body",
+      "wide_body",
+      "financial_appendix_wide",
+      "financial_appendix_narrow"
+    ],
+    "role_manifest_required_fields": [
+      "index",
+      "role",
+      "parent_heading",
+      "context_anchor",
+      "reason"
+    ],
+    "font_family": "仿宋",
+    "regular_body_size_pt": 12,
+    "dense_body_allowed_sizes_pt": [
+      12
+    ],
+    "financial_appendix_wide_size_pt": 12,
+    "financial_appendix_narrow_size_pt": 12,
+    "paragraph_alignment": "left",
+    "paragraph_indent_twips": 0,
+    "line_spacing_multiple": 1.1,
+    "space_before_pt": 0,
+    "space_after_pt": 0,
+    "header_fill": "NONE",
+    "header_fill_policy": "none_colorless_edition",
+    "table_palette_manifest_field": "table_palette",
+    "header_font_color": "000000",
+    "header_bold": true,
+    "alternate_row_fill": "NONE",
+    "alternate_row_fill_policy": "none_colorless_edition",
+    "table_palette": {
+      "selection": "manifest_bound",
+      "manifest_field": "table_palette",
+      "required_fields": [
+        "header_fill",
+        "alternate_row_fill",
+        "header_font_color",
+        "source",
+        "rationale"
+      ],
+      "colorless_values": {
+        "header_fill": "NONE",
+        "alternate_row_fill": "NONE",
+        "header_font_color": "000000"
+      },
+      "print_requirements": [
+        "readable_in_WPS_print_preview",
+        "distinguishable_in_grayscale"
+      ],
+      "header_text_policy": "colorless edition: no header fill, black bold header text; header distinguished by bold, repeated header row and black borders (user decision 2026-10-17)",
+      "alternate_row_policy": "light tint of the header hue or none; black-text contrast >= 7",
+      "contract": "beiming-writing/references/table-palette-contract.md"
+    },
+    "border_style": "single",
+    "border_size_eighth_points": 4,
+    "repeat_header_row": true,
+    "row_cant_split": true,
+    "wide_body_size_pt": 12
+  },
+  "images": {
+    "alignment": "center",
+    "preserve_aspect_ratio": true,
+    "caption_same_page": true,
+    "remove_invalid_white_margin_or_ui_noise": true,
+    "fit_within_current_section_text_area": true,
+    "project_specific_fixed_dimensions": false
+  },
+  "header_footer": {
+    "body_header_alignment": "center",
+    "body_header_size_pt": 14,
+    "body_header_color": "000000",
+    "body_header_bold": true,
+    "body_header_bottom_border": "double",
+    "body_header_amended": "2026-10-24 北冥老师：页眉为项目名称+可行性研究报告，四号加粗，下加双横线（南通标准模板）",
+    "body_footer_alignment": "center",
+    "body_footer_allowed_sizes_pt": [
+      10,
+      10.5
+    ],
+    "body_footer_allowed_colors": [
+      "000000"
+    ],
+    "body_footer_pattern": "— {PAGE} —",
+    "body_page_number_restart": 1,
+    "page_number_continues_across_landscape_sections": true
+  },
+  "wps_release": {
+    "native_wps_full_page_review_required": true,
+    "physical_docx_report_binding_required": true,
+    "controlled_wps_export_receipt_required": true,
+    "controlled_wps_export_receipt_schema": "FS_WPS_EXPORT_RECEIPT_20260826_V1",
+    "controlled_wps_export_script": "export_feasibility_wps_pdf.py",
+    "physical_wps_pdf_binding_required": true,
+    "physical_page_manifest_and_page_hashes_required": true,
+    "table_role_manifest_binding_required": true,
+    "required_pdf_creator_contains": "WPS",
+    "text_pdf_required_for_release": true,
+    "standard_page_renderer": "pdftoppm",
+    "standard_render_dpi": 144,
+    "pdf_text_anchor_roles": [
+      "cover_project",
+      "cover_report",
+      "heading_1"
+    ],
+    "docx_visible_content_ordered_coverage_required": 1,
+    "toc_and_page_fields_refreshed": true,
+    "page_count_must_follow_content": true,
+    "fixed_total_pages": null,
+    "fixed_toc_pages": null,
+    "reject_near_empty_tail_or_table_spill_pages": true
+  },
+  "not_generalized_from_source": [
+    "deleted_front_matter_content",
+    "project_specific_map_asset",
+    "manual_blank_paragraph_page_push",
+    "manual_literal_chapter_numbers",
+    "non_proportional_image_compression",
+    "fixed_101_page_count",
+    "fixed_four_page_toc"
+  ],
+  "supersedes_profile_id": "FS_USER_FORMAT_20260826_V1",
+  "effective_feedback_revision": 4,
+  "historical_profiles": {
+    "ids": [
+      "FS_USER_FORMAT_20260826_V1",
+      "FS_USER_FORMAT_20260904_V2"
+    ],
+    "usage": "historical_artifact_review_only"
+  },
+  "word_count": {
+    "mode": "task_specific",
+    "universal_minimum": null,
+    "reference_35000_is_not_universal": true
+  },
+  "color_policy": {
+    "revision": "2026-09-24",
+    "images_and_charts": "color permitted, including internal legends, annotations, lines and data fills",
+    "ordinary_document_text": "explicit black 000000",
+    "ordinary_tables_captions_and_sources": "colorless edition: black text, no cell fills anywhere, black borders",
+    "page_and_decorations": "black and white only; headers and footers black text without shading or colored rules",
+    "native_review": "Distinguish chart-internal labels from captions and ordinary document text; do not treat ordinary tables as charts."
+  }
+}

@@ -1,0 +1,651 @@
+{
+  "schema_version": 3,
+  "release_id": "20261103-r25-msgcheck",
+  "qualification_scope": "skill_only",
+  "release_eligible": false,
+  "source_corpus": {
+    "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/四项工作台问题修复-20260927/qualification/primary63-source.zip",
+    "sha256": "9585f3b2d85789634a358f22e034f468bddd549a6bb619a33c68f622a8431c86",
+    "package_kind": "recovered_primary63",
+    "direct_transcripts": 63,
+    "project_clusters": 45,
+    "representative_cases": 12,
+    "question_events": 2991
+  },
+  "source_identity": {
+    "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/四项工作台问题修复-20260927/qualification/primary63-member-identity-manifest.json",
+    "sha256": "701c9543cf6c119fc5eeed318c82ec38045dc7785e302b9156c8b6350ac04147"
+  },
+  "historical": {
+    "manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/四项工作台问题修复-20260927/before-qualification/skills/beiming-client-liaison/references/client-liaison-corpus-release.json",
+      "sha256": "588efeeba2a003ada1755e399f4a0082a901f3193dd1d969d453135c344a724b"
+    },
+    "skill_snapshot": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜十七/outputs/beiming-skill-fix-20260922/before/beiming-client-liaison/SKILL.md",
+      "sha256": "0823dbdc909cacc00a737d3454cc056d0945e5e47fdb30d34472e1ae5ec71fa3"
+    },
+    "source_manifest": {
+      "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/corpus/source-manifest.csv",
+      "sha256": "bc070cb4754cbda5ace976608b8137c5209e4c9059a83aa34741bfecb8e798ae"
+    },
+    "clusters": {
+      "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/corpus/case-clusters.csv",
+      "sha256": "661d3ad3599cf9b08c72ab1bf7f7263f7853280efb87f4bfc098caa4e7dc5b4d"
+    },
+    "key": {
+      "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/round5-route-review-sample-key.jsonl",
+      "sha256": "1c091aa7da259b99589ba20e1bb91bb135fa9026a72da5fbad920b97d44c6916"
+    },
+    "second_coder": {
+      "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/round5-route-review-second-coder.jsonl",
+      "sha256": "a8172d97f8848e6e2640d80b1dae6fe5c029a0a95e008d64721ea6090ccd8884"
+    },
+    "input_packets": {
+      "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/input-only-case-packets.jsonl",
+      "sha256": "4fba5e9f2452eb98a1ee910fc5d256b2a8822e90627b1d2c4a2ddcfbbccd725d"
+    },
+    "reports": {
+      "agreement": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/round5-agreement-report.json",
+        "sha256": "491e34fc53375c11647188bc7136e7fb6336fc166083b2d6c5ef988659bcb415"
+      },
+      "five_fold": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/round5-five-fold-evaluation.json",
+        "sha256": "f84d7c4ad8c8c12e5c4347d194dac966fa218dce37914521a76eb3d2a3c4c699"
+      },
+      "leakage": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/round5-corpus-leakage-check.json",
+        "sha256": "adaf0959f1bdaa530f8b86ff4e89757d34678e481bf365699f365bc04e0a6a6b"
+      },
+      "blind": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/round5-six-case-end-to-end-supplement.json",
+        "sha256": "9b9c65a038530f309d48c699eb931ce2c07947e8a5b458ea50f75bec7e3788e0"
+      },
+      "blind_generation": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/blind/blind-generation-report.md",
+        "sha256": "167db76ba8e413e66f5283b9346e60d64ebe84a07793396cea8da35d607083e6"
+      },
+      "blind_review": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/blind/independent-blind-review.md",
+        "sha256": "54dd4f2f9163cb42a88f5290c798fecbf06f738f5b9c12bf119de2c34732ea34"
+      }
+    },
+    "frozen_artifacts": {
+      "events": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/all-case-question-events.csv",
+        "sha256": "fefa63368ba275ce173138327d221a6aea3b743dc195928f4250a61a6cdc7da3"
+      },
+      "expected_families": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/all-case-expected-families.csv",
+        "sha256": "47855b37a2dbca6e96062a958fdb7ccb613b67c174453deaa7f3764a9501ea6d"
+      },
+      "fold_assignments": {
+        "path": "/Users/fangyuan/Documents/北冥文案/outputs/beiming-client-liaison-corpus-20260825/evaluation/five-fold-assignments.csv",
+        "sha256": "6dbaff1add55594578f70e0a41550c876155625d5197c3970ff34a117c897a94"
+      }
+    }
+  },
+  "thresholds": {
+    "route_kappa_min": 0.8,
+    "phone_projection_kappa_min": 0.8,
+    "evidence_obligation_kappa_min": 0.7,
+    "every_fold_recall_min": 0.9,
+    "every_fold_irrelevant_rate_max": 0.1,
+    "blind_case_count": 6
+  },
+  "current_rule_files": [
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/SKILL.md",
+      "sha256": "acb5dbe34cbf062efe4c7f4ba2de43470b22786546f61e5db0f4c47c5ce14b7d"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-liaison-contract.md",
+      "sha256": "34fc61d853377df1d9463697f272a722198469a6650d957fba0b921cad496b2d"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-liaison-question-profiles.md",
+      "sha256": "64b58adaadf032e773a181b7c00a78ec86932a2b4196418808c355b9672c9ca2"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/validate_client_liaison.py",
+      "sha256": "e05c4a24e5a28bebb30e8e828348a13f260ac2b90db0f0ec4aae2b0f752df9b8"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-message-minimal-intake.md",
+      "sha256": "22e4b178cac99e87e1c280515444db56847d8da61b4f7b875178651cef657da3"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/commercial-finance-first-contract.md",
+      "sha256": "dda6b7da671345ed9d0b1ace8015913e784d07bf098a50f234a4f18d5a246bab"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/formal-engineering-writing-contract.md",
+      "sha256": "feb5f519e63bb2b3153c61808a53d7aff1bcb6c9a0a92f4685db082dbca49498"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/master-regression-contract.md",
+      "sha256": "a17af528e81f982a0dd34f7795b43dae77aa5d9fc64f6a4c5f63cf496d59a7d9"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/mode-contracts.md",
+      "sha256": "1c81fc04d5fa5fcfdcef8c8cb493c6017b77cb46d7eb06d728d2a533c7555665"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/evidence-boundaries.md",
+      "sha256": "9124234985c9a74ea124c2dfea96b2d90173a88fd9234bf2b7eaf55f770fd6c2"
+    }
+  ],
+  "corpus_rule_files": [
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/SKILL.md",
+      "sha256": "acb5dbe34cbf062efe4c7f4ba2de43470b22786546f61e5db0f4c47c5ce14b7d"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-liaison-contract.md",
+      "sha256": "34fc61d853377df1d9463697f272a722198469a6650d957fba0b921cad496b2d"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-liaison-question-profiles.md",
+      "sha256": "64b58adaadf032e773a181b7c00a78ec86932a2b4196418808c355b9672c9ca2"
+    }
+  ],
+  "current_validator": {
+    "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/validate_client_liaison.py",
+    "sha256": "e05c4a24e5a28bebb30e8e828348a13f260ac2b90db0f0ec4aae2b0f752df9b8"
+  },
+  "skill_files": [
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/SKILL.md",
+      "sha256": "acb5dbe34cbf062efe4c7f4ba2de43470b22786546f61e5db0f4c47c5ce14b7d"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/agents/openai.yaml",
+      "sha256": "d46523aa97b8c3d4ad1872f85c1abe243d51cc2c97ae1c84ce09fe716f4434ad"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/validate_client_liaison.py",
+      "sha256": "e05c4a24e5a28bebb30e8e828348a13f260ac2b90db0f0ec4aae2b0f752df9b8"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/test_validate_client_liaison.py",
+      "sha256": "d71dc0750c5fb38f19ada22ba99597b5e6b23b294f98946f588afadb03a30dc9"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/test_client_liaison_master_integration.py",
+      "sha256": "549f7b6a0fbd38bc8348b9bba367dbe6b08cf803699a5af94f552d657b2bf353"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/validate_client_liaison_release.py",
+      "sha256": "3b85e2d29a4793ecfcbb1ef628df20106ba61f8422e0624aab5080ce04c7c79a"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/test_validate_client_liaison_release.py",
+      "sha256": "37a9ae99f7cacbdfc30469475adf374d0cf59061c01eca911415d83dede1aae7"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-liaison-contract.md",
+      "sha256": "34fc61d853377df1d9463697f272a722198469a6650d957fba0b921cad496b2d"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-liaison-question-profiles.md",
+      "sha256": "64b58adaadf032e773a181b7c00a78ec86932a2b4196418808c355b9672c9ca2"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/master-regression-contract.md",
+      "sha256": "a17af528e81f982a0dd34f7795b43dae77aa5d9fc64f6a4c5f63cf496d59a7d9"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/mode-contracts.md",
+      "sha256": "1c81fc04d5fa5fcfdcef8c8cb493c6017b77cb46d7eb06d728d2a533c7555665"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/SKILL.md",
+      "sha256": "d05b917dd1dae0015644e7f59a9ab8f132ee27cbb783187f969bae7ac8508f94"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-order-triage/SKILL.md",
+      "sha256": "5d3abe32d28bc6069f46aa6303e4b2f0fdae93da83bf83c6a1361fe31bee9328"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-source-intake/SKILL.md",
+      "sha256": "6a077be451df2c4f3c7454fdd690fc4364ad35a7f7dfdf74f7b9fab45979d558"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/scripts/validate_mode_isolation.py",
+      "sha256": "90d261c872b22297ec77c86f5203f1aca68f37c4d37316d71d41063f7f8117c4"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/tools/validate-workbench.js",
+      "sha256": "dd51101d7305316fef703631a2a8859504ed03d58c7ba2681891b7f74939aac2"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/tools/validate-beiming-display-names.js",
+      "sha256": "d6a70b40e3c5f33eb48e73cf55609852ca25f074ff5ed22563c58bb075abe214"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/tools/skill-bridge-map.md",
+      "scope": "beiming_bridge_rows_v1",
+      "sha256": "49578b6090a77c6dfab2ea15d2341a6768a0cc2f63af7b5861bff0715e815c3d"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-message-minimal-intake.md",
+      "sha256": "22e4b178cac99e87e1c280515444db56847d8da61b4f7b875178651cef657da3"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/commercial-finance-first-contract.md",
+      "sha256": "dda6b7da671345ed9d0b1ace8015913e784d07bf098a50f234a4f18d5a246bab"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/formal-engineering-writing-contract.md",
+      "sha256": "feb5f519e63bb2b3153c61808a53d7aff1bcb6c9a0a92f4685db082dbca49498"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/evidence-boundaries.md",
+      "sha256": "9124234985c9a74ea124c2dfea96b2d90173a88fd9234bf2b7eaf55f770fd6c2"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/loading-map.md",
+      "sha256": "551bce106dee538c640a9644d9bd1771da54a3b2dccd10949328f1fef8032b29"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/references/client-liaison-revalidation-v2.md",
+      "sha256": "2dc5af00fa20758be9fb2391273a027fab3874b4f4e4ac21254cb213f420a334"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/about-beiming.md",
+      "sha256": "4f0ddbd64c5feb17234dd13363dc1c9116d4d146932f3fa6c06bd175a6c0d417"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-delivery-qa/scripts/validate_client_clean_copy.py",
+      "sha256": "92092441779199b13b74f79256ab810eb1e9573412bf1dd45ac37ddc0bace3fa"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-outline-planning/SKILL.md",
+      "sha256": "9735bcc7bfb66716d8fdae4f2bc46f4e91b4b2b81fb30d2367fdcf2cc69511b1"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/feasibility-standard-outline-universal-contract.md",
+      "sha256": "7adb69e7eaa56216f9e3414eb361d110d1b4517f3dfafb9009e24dfa7d213dae"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/fixtures/negative_beiming_contact_confirmation.json",
+      "sha256": "967a814ee7f5393d34bcede76299ad51b7a4ef3079e35a91853fe4ac990eaa31"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/fixtures/negative_beiming_contact_first_reply.json",
+      "sha256": "e1828d74a6c4c17e03d1d21938a1b39b71ad32e060cc93dea6586eff6b0247c4"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/fixtures/negative_beiming_contact_spaced_question.json",
+      "sha256": "87e7f8d90b752f3c82834fb4789bf64a75bc2a7d2e219378c6b2a6a779bdd2db"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/fixtures/negative_beiming_contact_user_text.json",
+      "sha256": "6c7b15bf27ae5268c049c23337213f0e97b86faec989746a4ddf8f4e86682b6b"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/bid-technical-proposal-contract.md",
+      "sha256": "f955912ab4e3cb0caf835335c0e07c5295c1407ce2c010c7987f2cda33354d0e"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-delivery-qa/scripts/validate_message_answer_forms.py",
+      "sha256": "0203db71620e5c09ba17bf3217e5ff7393e22aced1485660ea46ce65a4505def"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-delivery-qa/scripts/test_validate_message_answer_forms.py",
+      "sha256": "1ee0820d9f124ee1866b4e481bab9a63fa7f6656a24dab1c35495ae7fa44fd15"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-delivery-qa/SKILL.md",
+      "sha256": "5198a872a17a74fbe4d961a81530db8bdc303cd7595533966a88e1f3d95092f1"
+    },
+    {
+      "path": "/Users/fangyuan/Documents/New project/skills/beiming-delivery-qa/scripts/test_validate_client_clean_copy.py",
+      "sha256": "877df78e45b89a8f884e968d7512c6fad4b8490cf3ffc422f2f33c9081a68cc0"
+    }
+  ],
+  "evidence": {
+    "impact_audit": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/impact/source_change_impact_audit.json",
+      "sha256": "507179380c09b800c2525232ba7b0b0b3600cb78933916cf40953f22617e9162"
+    },
+    "agreement_replay": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/四项工作台问题修复-20260927/qualification/historical-scope-agreement-replay.json",
+      "sha256": "f1d5eb9122f860bfb8978a3ed4da6a8e46fb3c5d016530f7b32b6fb1942168c6"
+    },
+    "five_fold": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/evaluation/current-five-fold.json",
+      "sha256": "99955e9b66ff030616927916b0c0ac1ed106212c93ecc0b7950bbe760fa357ad"
+    },
+    "leakage": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/evaluation/current-leakage.json",
+      "sha256": "c6427b123eeafb95b43467737c5840b63762a16e7e0ab0bed7d332b4d3a61c53"
+    },
+    "input_freeze": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/rawinput-freeze-manifest.json",
+      "sha256": "08497d1820948cd2e65f2146947d4e30797b4649ca77a8b9c7c8ea7eed2839a4"
+    },
+    "generation": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/candidates/generation-record.json",
+      "sha256": "7d8a6e3af28e37caa62d2383d9a915756734856b3671391d76004fc8e4fc134b"
+    },
+    "business_review": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/review/business-review.json",
+      "sha256": "a6cc5002d08cdad9a9fe662c749f0b4db3042c9d4d1e91c304c1d65a03a5c2f5"
+    },
+    "machine_validation": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/machine/machine-validation.json",
+      "sha256": "cd060d3ac18bf767868f799c55e3c8624676a535e791a5e61a1968df920f4623"
+    }
+  },
+  "qualified_at_requested": "2026-09-27T15:26:52.327553+00:00",
+  "scope_disclosures": [
+    "历史510标签只复算未变电话层，不称当前新独立编码。",
+    "五折只测固定候选过滤，不称整个Skill端到端生成。",
+    "新9合成输入由空历史代理生成，R1独立审阅先冻判断再读机器，R2为作者分离的反馈知情复核。",
+    "正当专业/研究阻断及短文本不适用保留；资格不授权客户发布或实际联系。",
+    "R15（2026-10-19）：十文件闭包与电话核心未变，只重绑 skill_files 中三个 SKILL.md 并换新影响审计；生成、业务审查、机器验证、五折、泄漏沿用 R14。新增的北冥老师介绍与能力边界提示未经当前九案实测，packet 校验器不拦截（审计 R15-M1）。",
+    "R17（2026-10-19）：电话核心累计修订 RF2（packet 校验器拦截北冥老师介绍与联系方式，四种模式）；另有非电话核心改动：minimal-intake 规定客户版大纲与内部说明分开并跑客户洁净检查，outline-planning 与可研通用大纲契约同步，客户洁净字面检查 1.10.2 新增冻结字段/字段名/作者批注硬规则。九案由全新生成者重新生成、全新审查员两阶段审查 PASS、控制器机器验证；五折、泄漏、510 编码沿用（三个电话规则文件未变）。",
+    "已知限制（审计 v4 known_limitations）：刻意变形的联系方式（拆到不相邻字段、号中夹字、大写数字、希腊字母、同音字、拼音）与多种大纲内部字段写法（表格单元格、标题行、行中冒号、括号内或正文裸写字段、中文标签、截断 SHA、换说法的批注）机器拦不住，由规则文字与独立业务审查兜底；整包扫描可能误伤同名客户主体或技术字段说明。",
+    "R18（2026-10-20）：十文件闭包与电话核心未变；新增投标文件技术部分写作契约及路由（总路由、订单识别、加载地图），客户洁净检查 1.10.3 新增投标内部材料名称拦截。生成、审查、机器验证、五折、泄漏沿用 R17；R17 九案 6 份客户可见稿已用 1.10.3 重扫全部 PASS。R17 九案不含投标请求，本资格不证明投标写作能力；投标契约另有一次盲测（v1 试行），第二个项目验证前不称通用。",
+    "R19（2026-10-20）：十文件闭包与电话核心未变；总路由新增“小任务直出”（给自己用的短工作材料直接在对话里给一页以内清单，不出文件、不调格式；电话相关、发给客户的微信、正式文件不适用），资料整理与两份版式契约同步说明。生成、审查、机器验证、五折、泄漏沿用 R17。小任务规则有一次执行盲测和一次 8 条路由消歧测试，均为合成输入；未加永久回归项（R19-L3），两份版式契约不在 skill_files（R19-L4），排除项与做法之间缺引导语（R19-L5）。",
+    "R20（2026-10-20）：只改总路由“小任务直出”：要交出去的稿件不论页数都不算小任务，篇幅按用户要求和篇幅目标控制契约（要 10 页写 10 页）；删去“简短说明”触发词；补“小任务的做法：”引导语。十文件闭包与电话核心未变，生成、审查、机器验证、五折、泄漏沿用 R17。13 条路由测试 13/13 一致（仅判路由未执行）。已知限制：申报书、工作方案等无专属分支（R20-L1），混合请求如何拆分未写（R20-L2）。",
+    "R21（2026-10-26）：首次认证 1.9.1 无色排版版及安装后 3 处财务前置相关修改。十文件闭包中 client-liaison SKILL.md（只改第 23 行颜色措辞）、formal-engineering-writing-contract.md、master-regression-contract.md（新增 FS-R66–R74）变化；电话核心 RF2 未变。完整一轮：独立影响审计、九案冻结、空历史生成、两阶段独立业务审查、机器验证，五折与泄漏按三份语料规则重算。已知限制见 R21 验收记录（R21-M2 洁净检查对电话材料中“待客户确认”等第三人称表述偏严，L1–L4）。",
+    "R24（2026-11-03）：按北冥老师 25 组反馈修订 26 项（后台模式、交付留存、反馈写回、底稿修订、客户指定结构优先、6 份新文种契约、财务规则与模板修订 2、检查脚本），另含 1.9.2 流动资金修复。十文件闭包中 client-message-minimal-intake.md、master-regression-contract.md、mode-contracts.md 变化；电话 SKILL.md、电话契约、问题 Profile、packet 校验器与 RF2 未变。R22 因 V05 替使用者承诺目录而审查 FAIL 中止，minimal-intake“目录安排按依据说”补“使用者答应过才承诺”后重跑；R23 因 V05 一题混两种答复（执行偏差）审查 FAIL 中止，规则不改，R24 重跑。R24 完整一轮：独立影响审计（无阻断）、九案冻结、空历史生成、两阶段独立业务审查、机器验证，五折与泄漏按三份语料规则重算。已知限制见 R24 验收记录。",
+    "R25（2026-11-03 下午）：在 R24 之上，客户洁净检查升 1.13.0（新增 client_message 文种，消息里的进度说法和转述说法不再误判；报告里照拦；补拦“请您提供”），新增“一题一种答复”词面辅助检查 validate_message_answer_forms.py（与其测试、delivery-qa SKILL.md 一起加入 skill_files），minimal-intake 第 9 条加一句发前跑该检查、误报保留并记理由；洁净检查最终 1.13.1；另装 LibreOffice，新增后台渲染字体配置与 render_docx_background.py（与客户对接无关）。十文件闭包只有 client-message-minimal-intake.md 变化；电话 SKILL.md、电话契约、问题 Profile、packet 校验器与 RF2 未变。R25 完整一轮：独立影响审计（第一版指出第 9 条写成硬门等问题，生成前改正后重新审计）、九案冻结、空历史生成、两阶段独立业务审查、机器验证，五折与泄漏按三份语料规则重算。R22、R23 中止说明加入 aborted_rounds。已知限制见 R25 验收记录。"
+  ],
+  "supplementary_evidence": {
+    "business_judgment_freeze": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/review/business-judgment-freeze.json",
+      "sha256": "e13cd657fdccca3aa20baf6bc279308dfecd0d6715d185a29aa2921fa2471594"
+    },
+    "previous_qualification_manifest_sha256": "4b52de1107b1e75f92a5cf2eae0c99cc905dc9a8e409ad27a2c6effb1c9ad427",
+    "aborted_rounds": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R2-20261014/ABORTED.md",
+        "sha256": "2d9530c2fda8cf095bce87748a86cff70dec8a3c2042362013127227b63add8f"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R4-20261014/ABORTED.md",
+        "sha256": "c1dccb72ad07b540204e81fd3990eebc357b9abf138c7fa3f6864f94f38a447b"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R5-20261014/ABORTED.md",
+        "sha256": "1b95696eba360fe4c7f7623c46d7880c97703e930e25970cf137de60469a967c"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R7-20261015/ABORTED.md",
+        "sha256": "2d87a596cd8c326b259e636acf014f432b2d2f001e8a8b195037b14fa6efd2a1"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R9-20261015/ABORTED.md",
+        "sha256": "cd117486b74d6236c9543539d40e4732560d411c7efa13a092980d07f178566d"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R10-20261015/ABORTED.md",
+        "sha256": "e5f20ab1febf096a491a6865b54f3b60ac5f63fb7e938a694396ebb3daae86c0"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R12-20261016/ABORTED.md",
+        "sha256": "c07f72cb0f35851ad34f6f2c234780a6b7a49ed0c1941804b43e3fd7585e2220"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R16-20261019/ABORTED.md",
+        "sha256": "ef54ddfb5e003da45d8dfd11dba410d6089fdfc39ad9b7d7496ba008dbada8fb"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R22-20261103/本轮中止说明.md",
+        "sha256": "3c74d6c49458000d32bf6fcebf0a4db438d9ab171e5d1919faa1362019c2ea56"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R23-20261103/本轮状态说明.md",
+        "sha256": "fd9675d587d2b0c9d78b87f9454ad763aa07d48d90578a71c26eba1665467b97"
+      }
+    ],
+    "blocked_audit_v1": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R14-20261017/impact/source_change_impact_audit.json",
+      "sha256": "eb30d3eb4737a1fd3dbed4e36cd870b5ee812dbe46fb135e9f3bc14af5e11c75"
+    },
+    "r13_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R14-20261017/previous-release-manifest-r13-20261017.json",
+      "sha256": "ed6d28d3eb586b6d2478281d576895c962c09124c1eec04d36e100fb0a3b47ac"
+    },
+    "r12_audit_v2": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R12-20261016/impact/source_change_impact_audit-v2.json",
+      "sha256": "54561dbc9eeb54d340f514a6cdc14f19105a969a6eb44edc9823f3a8206a71ca"
+    },
+    "r14_audit_v2": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R14-20261017/impact/source_change_impact_audit-v2.json",
+      "sha256": "2b6413bf9f851e3404b7c183f714b9ce336c428c261cfb71c8a044b8061e466d"
+    },
+    "r12_business_review_fail": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R12-20261016/review/business-review.json",
+      "sha256": "495b3b67e310945c00e665bb871ec3ed36db83860d5789975b719ca1dfe4f016"
+    },
+    "skills_tree_at_freeze": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R14-20261017/skills-tree-at-freeze.json",
+      "sha256": "0d99261df0b993c5a970b52e73bfca451f4d7cd89d3ec90cf1202fe8a4e1aafd"
+    },
+    "controller_notes": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R14-20261017/controller-notes.json",
+      "sha256": "f546d3ffc09145e7e57bdcdbb39fb6008a129b1eb7dc332f7e8e97120fb1a4d1"
+    },
+    "r14_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R15-20261019/previous-release-manifest-r14-20261017.json",
+      "sha256": "e2771d5306c689d80a0900be7d75c78a460770ccd8d4d08b63ea71fd795f3784"
+    },
+    "r15_impact_audit": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R15-20261019/impact/source_change_impact_audit.json",
+      "sha256": "c48b3397ce0356dc3076910e06c95ab580d97b0ce4c9bd51f7a9cefea4f1a8d4"
+    },
+    "r15_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R17-20261019/previous-release-manifest-r15-20261019.json",
+      "sha256": "a8559017a7e285031d2d7c52c7bee93214420b24e8301cdad028fe8b141da4d6"
+    },
+    "r17_impact_audits": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R17-20261019/impact/source_change_impact_audit.json",
+        "sha256": "334614a41a7b451fcf37c9447c4fdf68b4f8b34d7c86015df006b13ef9460890"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R17-20261019/impact/source_change_impact_audit-v2.json",
+        "sha256": "4638962b1b322e370d5979b3276b6c152e835cf1fdd91763e900168fb7660b86"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R17-20261019/impact/source_change_impact_audit-v3.json",
+        "sha256": "733696e564fc37f7161ad21950d2354853b443e776d18588e1cebcba2ab0063b"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R17-20261019/impact/source_change_impact_audit-v4.json",
+        "sha256": "d55ccd73d633ce39cd5f4e77459a8225c8e377aafd378c9a27768258f679144a"
+      }
+    ],
+    "r16_impact_audits": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R16-20261019/impact/source_change_impact_audit.json",
+        "sha256": "e0ec534fefeeab6e41958d951218a6544a7f84482cc67e7e46d33c9ce6219dbb"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R16-20261019/impact/source_change_impact_audit-v2.json",
+        "sha256": "a7c21eae2be8b632b8b0a82fdd37691000bf564bdd578092e8045ca20ae44b4e"
+      }
+    ],
+    "r16_business_review_fail": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R16-20261019/review/business-review.json",
+      "sha256": "e0bede26305fa3498f1e7992706b2040d5a14aa7e733b6a609b5d6f9f5971fdb"
+    },
+    "r17_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/previous-release-manifest-r17-20261019.json",
+      "sha256": "6b376f7941f90e1a2f3898e14679ebbd02a4c31271009679f912a6624de72a55"
+    },
+    "r18_impact_audits": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/impact/source_change_impact_audit.json",
+        "sha256": "3c98752370cd265ea14e2de724b534e34dd6325c2cd3d52983bc791cda737669"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/impact/source_change_impact_audit-v2.json",
+        "sha256": "a635e18320341da31882de24d51f4924466be36a57449aa7030dea701218ef72"
+      }
+    ],
+    "r17_clean_copy_rescan_1_10_3": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/r17-clean-copy-rescan/V01.client-copy.json",
+        "sha256": "3e34b8bf11bfa3ed1e681951361f8498f7d1165881f4170f0e24a463d316e91a"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/r17-clean-copy-rescan/V02.client-outline.json",
+        "sha256": "04eae75ca4b9b444771f9ee0a3844aeff95822e52134fbd63dd5235033a66cb4"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/r17-clean-copy-rescan/V02.client-wechat.json",
+        "sha256": "6c3635cf61aa9fa5335bc8e2820130b727ceb46161b0c101b434635f28b9c85f"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/r17-clean-copy-rescan/V06.client-copy.json",
+        "sha256": "e93f1cc9448b68aed7df99412470a03f56cb687cc9813e88cb0dc8c91c605fb7"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/r17-clean-copy-rescan/V07.client-copy-A.json",
+        "sha256": "9bcd078bcde76408568145a63c4be9d3775c095efdf563fc837a01337e69ce4c"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/r17-clean-copy-rescan/V07.client-copy-B.json",
+        "sha256": "2fb537c3d7716482de7d34da63ca3f348e1fd2695d1b302156b5392b96e28b7b"
+      }
+    ],
+    "bid_blind_test": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/bid-blind-test/clean_copy_report.json",
+        "sha256": "8c3127b959e0a699801bced84b7ffd51e8841ce0be7fae41685a2c1ebfaf7fa6"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/bid-blind-test/clean_copy_report.txt",
+        "sha256": "5a0990583df1cfedbdda7208a708fd22fc80692dc7014651b368f10884b9fa28"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/bid-blind-test/内部说明.md",
+        "sha256": "d74a3e545ecd0763724649d3cb612dae8e567de6cfde813806e1d30a1bb591f4"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/bid-blind-test/回复使用者.md",
+        "sha256": "3d51b1b5d299949a9b58e22ccf01deeb90dabfb1d0a2151ac62d0f22623cc5e2"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R18-20261020/bid-blind-test/客户版样稿.md",
+        "sha256": "b603229ef6b1d6297c3c8ab56d062d3ff6bbcb4293fbc89aadf3d270849ebee9"
+      }
+    ],
+    "r18_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R19-20261020/previous-release-manifest-r18-20261020.json",
+      "sha256": "bb8ec0c1b363cd688cda0965ab692dddbef46f81503d7e78e1fc4e6c46310880"
+    },
+    "r19_impact_audits": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R19-20261020/impact/source_change_impact_audit.json",
+        "sha256": "1e2fbf62107af1c5e1c2742d529f1804f076463d1cdd2fe6daa8b2b150957c24"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R19-20261020/impact/source_change_impact_audit-v2.json",
+        "sha256": "4b10dee6746c2d0a29b07da725b65ab9f822ae539dd09d5f4dbe32f183b3f3fe"
+      }
+    ],
+    "small_task_tests": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R19-20261020/small-task-blind-test/路由消歧测试-代理输出.txt",
+        "sha256": "da9da8573f663bbd324e67f3192accf7291d40e4350f116ae828b2eba48a2f38"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R19-20261020/small-task-blind-test/路由消歧测试.md",
+        "sha256": "c4348512535585afee2bfb2894176c0219d200902505e22ba2b8c058bd35215f"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R19-20261020/small-task-blind-test/输入-申报书.md",
+        "sha256": "57d0c710b5ac4a6957438346a62b3ec0ecbcbe3d545a8a9f888f7885dd473b7a"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R19-20261020/small-task-blind-test/输出-回复写手.md",
+        "sha256": "4dac44b749fafaba5aab6a82442e7842d6c6709dfe7b5a39bb6b8a40e484c98e"
+      }
+    ],
+    "r19_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R20-20261020/previous-release-manifest-r19-20261020.json",
+      "sha256": "7a2658e23e515fb70836116d01c74c0f7f69052a25c118a1f337f983f2e805dc"
+    },
+    "r20_impact_audit": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R20-20261020/impact/source_change_impact_audit.json",
+      "sha256": "8c0cf8448698fbe41af6958cd041ae1c55c803d153673d8d41f680c549b09e94"
+    },
+    "r20_routing_tests": [
+      {
+        "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R20-20261020/tests/小任务边界路由测试.md",
+        "sha256": "fe578adcecdbdf1b0e0a23d2009c59eb7d5a830c245fb575cc4e1c7d46c1b70b"
+      }
+    ],
+    "r20_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R21-20261026/previous-release-manifest-r20-20261020.json",
+      "sha256": "655386d2502161c33e8cdc924ce4f08415cf95abc395a67a96ef094c0fa64e0b"
+    },
+    "r21_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R24-20261103/previous-release-manifest-r21-20261026.json",
+      "sha256": "1501bd75c4007d3de4935021ab8c27604032dd0e2e8a1ccf8f91da37261943e5"
+    },
+    "r21_impact_audit": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R21-20261026/impact/source_change_impact_audit.json",
+      "sha256": "4f21c0f99041b85dd5e6ec80b664df5b68d2b250a4f3b31bc12db0e0904dd2b4"
+    },
+    "r21_business_judgment_freeze": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R21-20261026/review/business-judgment-freeze.json",
+      "sha256": "9ddc0d1bca6819c584a67a0c28b6d0da5f41847d4a9702e454e3849c8dcb7173"
+    },
+    "r24_replay_script": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R24-20261103/evaluation/replay_current_scope_r24_20261103.py",
+      "sha256": "4dcaff590a49fd9b364c7134fde5227136909eb290d4931502c50906013f4871"
+    },
+    "r24_previous_manifest": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/previous-release-manifest-r24-20261103.json",
+      "sha256": "4b52de1107b1e75f92a5cf2eae0c99cc905dc9a8e409ad27a2c6effb1c9ad427"
+    },
+    "r24_impact_audit": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R24-20261103/impact/source_change_impact_audit.json",
+      "sha256": "7bf10822fa941345c7d342f74eee9a6a138767c210932c2c9cb24df4ff3f35f7"
+    },
+    "r24_business_judgment_freeze": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R24-20261103/review/business-judgment-freeze.json",
+      "sha256": "efdef5294ac557417903206dd8d8919cf0315cba82a6051eaa798ebcbb127e69"
+    },
+    "r25_replay_script": {
+      "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R25-20261103/evaluation/replay_current_scope_r25_20261103.py",
+      "sha256": "be45743402323d3780564855fbb19c33fd2fbd9ada1752fb7128b0bd2670ae3b"
+    }
+  },
+  "telephone_core_revision": {
+    "revision_id": "RF2-BEIMING-CONTACT-BLOCK-20261019",
+    "reason": "（一）二次电话 follow_up_call 原先在契约无要求的情况下强制 research_status=complete，且无研究未完成的合法状态，自报字符串即可通过。修订为如实声明 research_basis：inherited（绑定完整速研卡）、not_required（仅客户事实且无作者候选）、research_pending（未就绪如实 FAIL）。（二）按用户“先财务后大纲”决定，电话契约第 11 节会后交接改为三类商业报告先回 finance_initial，首轮财务通过后再进入大纲，影响 post_call 的交接建议；（三）用户确认客户只要大纲时，会后交接先交大纲。（四）用户要求电话话术里一定不出现微信号：packet 校验器对整个 packet 的全部字符串与键名做 NFKC 归一、删零宽字符、折叠同形字后扫描北冥老师介绍与 kkhh097 等联系方式，命中即 CLIENT_LIAISON_PRIVACY_FIT_FAIL_BEIMING_CONTACT；四种电话模式均生效。本修订为相对历史合格基线的累计修订（RF1 + 联系方式拦截）。",
+    "affected_modes": [
+      "normal_pre_call",
+      "urgent_call",
+      "post_call",
+      "follow_up_call"
+    ],
+    "changed_files": [
+      {
+        "path": "/Users/fangyuan/Documents/New project/skills/beiming-client-liaison/scripts/validate_client_liaison.py",
+        "before_snapshot": {
+          "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R11-20261015/revision-before/validate_client_liaison.py",
+          "sha256": "a5e17bd00ed5496e90cb40aac71ba2416ad69ad2af9d321c987a780ea65d810c"
+        },
+        "after_sha256": "e05c4a24e5a28bebb30e8e828348a13f260ac2b90db0f0ec4aae2b0f752df9b8"
+      },
+      {
+        "path": "/Users/fangyuan/Documents/New project/skills/beiming-writing/references/client-liaison-contract.md",
+        "before_snapshot": {
+          "path": "/Users/fangyuan/Documents/ChatGPT/北冥｜20260926/outputs/客户对接重认证R11-20261015/revision-before/client-liaison-contract.md",
+          "sha256": "de387a3d16263bd317c8c537a6038826ea758fdc0e67069a742b2b90514ce90b"
+        },
+        "after_sha256": "34fc61d853377df1d9463697f272a722198469a6650d957fba0b921cad496b2d"
+      }
+    ]
+  }
+}

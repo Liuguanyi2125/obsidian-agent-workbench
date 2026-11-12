@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "mode": "normal_pre_call",
+  "state": "call_ready",
+  "research_status": "complete",
+  "project_profile": {
+    "purpose": "编制企业新建项目可行性研究报告",
+    "primary_reader": "属地审批与园区管理部门",
+    "decision_action": "判断项目是否具备立项和供地论证基础",
+    "project_stage": "前期筹备",
+    "project_type": "工业新建",
+    "asset_form": "土地、厂房、设备和生产线",
+    "transaction_mode": "企业投资建设",
+    "regulatory_intensity": "high",
+    "source_status": "已有企业介绍、选址意向和初步产品资料"
+  },
+  "research_card": {
+    "company_public_profile": [{"source": "企业信用公开信息", "source_date": "2026-08-25", "checked_at": "2026-08-25", "insight": "主体登记与主营范围可公开核验", "therefore_not_ask_client": "不让客户重复介绍公开登记信息"}],
+    "industry_logic": [{"source": "行业协会公开资料", "source_date": "2026-08-25", "checked_at": "2026-08-25", "insight": "产品链包括原料、加工、分切和销售", "therefore_not_ask_client": "不让客户解释公开行业概念"}],
+    "location_context": [{"source": "园区官网", "source_date": "2026-08-25", "checked_at": "2026-08-25", "insight": "园区具备相关产业基础", "therefore_not_ask_client": "不让客户复述园区公开简介"}],
+    "market_competitors": [{"source": "公开市场资料", "source_date": "2026-08-25", "checked_at": "2026-08-25", "insight": "区域需求与竞品需区分", "therefore_not_ask_client": "不让客户回答公开市场规模"}],
+    "current_policy_standards": [{"source": "现行官方文件", "source_date": "2026-08-25", "checked_at": "2026-08-25", "insight": "适用性仍由专业责任人确认", "therefore_not_ask_client": "不让客户复述政策全文"}],
+    "comparable_cases": [{"source": "同类项目公开材料", "source_date": "2026-08-25", "checked_at": "2026-08-25", "insight": "仅用于理解常见建设模块", "therefore_not_ask_client": "不把案例参数交给客户确认"}]
+  },
+  "call_goals": ["冻结项目主体与建设范围", "确认产能和投资测算输入", "明确资料责任人与交付节点"],
+  "first_wechat_reply": "资料已收到。我会先核对项目公开底档、行业和园区要求，电话重点确认建设边界、测算输入和资料责任人。",
+  "questions": [
+    {"question_id": "Q01", "trigger_reason": "建设主体尚未冻结", "known_basis": "企业介绍只出现集团名称", "true_gap": "实际申报与建设主体", "client_wording": "这次立项和后续建设具体用哪家公司作为项目主体？", "route": "client_fact", "candidate_options": ["现有公司", "新设项目公司"], "answer_owner": "项目负责人", "evidence_needed": "主体证照或书面确认", "impact": ["项目概况", "投资估算"], "blocking": true, "already_answered": false},
+    {"question_id": "Q02", "trigger_reason": "用地范围未冻结", "known_basis": "材料仅写拟入园", "true_gap": "选址、用地面积和取得方式", "client_wording": "目前拟选地块、用地面积和取得方式分别是什么？", "route": "client_fact", "candidate_options": ["协议出让", "招拍挂", "租赁现有厂房"], "answer_owner": "招商主管", "evidence_needed": "选址意向或园区沟通记录", "impact": ["选址与要素保障", "工程方案"], "blocking": true, "already_answered": false},
+    {"question_id": "Q03", "trigger_reason": "产品边界有两种说法", "known_basis": "简介同时写原纸和分切产品", "true_gap": "本项目实际产出", "client_wording": "本项目最终对外销售的是原纸、分切成品，还是两者都包含？", "route": "client_fact", "candidate_options": ["仅分切成品", "原纸与分切成品"], "answer_owner": "业务负责人", "evidence_needed": "产品清单", "impact": ["产出方案", "市场分析"], "blocking": true, "already_answered": false},
+    {"question_id": "Q04", "trigger_reason": "产能缺少业务输入", "known_basis": "材料只写建设两条线", "true_gap": "单线产能、生产天数和利用率", "client_wording": "每条生产线的设计产能、计划生产天数和首年利用率准备按多少考虑？", "route": "client_fact", "candidate_options": ["由设备厂家提供", "按现有订单倒排"], "answer_owner": "技术负责人", "evidence_needed": "设备参数或产能测算", "impact": ["产能配置", "营业收入"], "blocking": true, "already_answered": false},
+    {"question_id": "Q05", "trigger_reason": "建设内容未形成范围", "known_basis": "行业公开资料显示常见模块较多", "true_gap": "当前项目实际包含的工程模块", "client_wording": "除生产车间外，本项目是否还建设仓储、办公、检验和公用工程设施？", "route": "client_fact", "candidate_options": ["完整新建", "部分利用园区既有配套"], "answer_owner": "工程负责人", "evidence_needed": "初步总平或建设清单", "impact": ["建设方案", "投资估算"], "blocking": false, "already_answered": false},
+    {"question_id": "Q06", "trigger_reason": "投资总额只有口头值", "known_basis": "聊天记录写约一亿元", "true_gap": "分项投资与资金来源", "client_wording": "现阶段总投资按多少控制，土地、建安、设备和流动资金分别由谁测算？", "route": "client_fact", "candidate_options": ["按现有预算", "先形成推荐情景再确认"], "answer_owner": "投资负责人", "evidence_needed": "预算或报价", "impact": ["投资估算", "资金筹措"], "blocking": true, "already_answered": false},
+    {"question_id": "Q07", "trigger_reason": "收入模型需要项目口径", "known_basis": "公开资料不能替代项目售价", "true_gap": "实际售价、销量和客户结构", "client_wording": "首年计划销量、平均含税售价和主要客户类型分别按什么口径？", "route": "client_fact", "candidate_options": ["已有订单口径", "目标产能利用率口径"], "answer_owner": "销售负责人", "evidence_needed": "订单、报价或目标表", "impact": ["市场分析", "营业收入"], "blocking": true, "already_answered": false},
+    {"question_id": "Q08", "trigger_reason": "多名责任人资料尚未分发", "known_basis": "联系人无法回答工程与财务数据", "true_gap": "责任人与补件时间", "client_wording": "技术、工程、投资和财务资料分别由哪位负责人提供，最晚什么时间可以回传？", "route": "client_fact", "candidate_options": ["统一收集后回传", "分负责人直接回传"], "answer_owner": "项目总协调人", "evidence_needed": "责任人资料分发表", "impact": ["全部后续章节"], "blocking": true, "already_answered": false}
+  ],
+  "manual_call_support": {"note_fields": ["客户原话", "确认口径", "待补资料", "责任人", "截止时间"], "rescue_phrases": ["这个问题我先记下来，会后查清口径再书面确认。"]},
+  "professional_interfaces": [{"topic": "规划、环评与能耗适用性", "responsible_role": "项目专业负责人", "required_evidence": "现行批复或专业意见", "status": "pending_professional_confirmation"}],
+  "user_facing_text": "我已先核对公开资料，这次电话只确认会改变报告方案的项目内部信息。",
+  "capabilities": {"realtime_audio_input": false, "system_audio_capture": false, "automatic_transcription": false, "external_actions": false},
+  "automation_actions": []
+}

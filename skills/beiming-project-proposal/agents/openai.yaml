@@ -1,0 +1,6 @@
+interface:
+  display_name: "北冥项目建议书"
+  short_description: "按标准项目建议书模板编写、修改或审核项目建议书"
+  default_prompt: "使用 $beiming-project-proposal，按项目建议书模板编写或修改这份项目建议书。"
+policy:
+  allow_implicit_invocation: true

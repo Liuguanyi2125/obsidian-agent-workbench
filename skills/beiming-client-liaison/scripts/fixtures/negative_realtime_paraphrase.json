@@ -1,0 +1,1 @@
+{"extends": "urgent_call_valid.json", "mutations": [{"op": "set", "path": "user_facing_text", "value": "我已经接入这通电话，正在收听客户讲话，会即时提示下一问。"}]}

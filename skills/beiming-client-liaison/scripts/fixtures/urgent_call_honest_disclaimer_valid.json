@@ -1,0 +1,6 @@
+{
+  "extends": "urgent_call_valid.json",
+  "mutations": [
+    {"op": "set", "path": "user_facing_text", "value": "当前无法实时监听，也不会自动录音或加入会议；我先给你五个保底问题。"}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "powerpoint-phase0-vba-audit-tool-authority.v1",
+  "scope": "one_time_phase0_artifact_admission",
+  "approved_at": "2026-08-27T02:11:45+08:00",
+  "authority": {
+    "authority_sha256": "2dc4162046c4bb07306ab703f4c5806443fd888825e0b0c304b5e11e515c5840",
+    "olefile_version": "0.47",
+    "olevba_version": "0.60.2",
+    "package_tree": {
+      "algorithm": "relative-path-nul-u64be-length-bytes-v1-exclude-pycache-pyc-pyo",
+      "file_count": 396,
+      "sha256": "d39bb8202f2be07badd7cb7c3630742d996fe78ca424cb25df64c6029729197a",
+      "total_bytes": 16602755
+    },
+    "pcodedmp_version": "1.2.6",
+    "python_sha256": "71720f1fc66989ebd691e81c96111b47ae6ff3f1a478666084d1cacbf0fccbf2",
+    "python_size": 18073984,
+    "runtime_layout": "gorden-ppam-vba-audit-runtime-v1",
+    "sandbox_profile_sha256": "80de7c41c4cac0234db39d259c29450b17c4e5768f24bc7dd9f9f8c75d2c12a3",
+    "wrapper_sha256": "0822063fd512be45b971db145fb1732817691df2e45ab8393739a087015434b7"
+  },
+  "production_runtime_dependency": false,
+  "production_unlock_permitted": false
+}

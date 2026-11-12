@@ -422,6 +422,7 @@ def write_day_outputs(
     source_audio: Path,
     duration: float,
     chunk_records: list[dict[str, Any]],
+    chunk_seconds: int,
 ) -> tuple[Path, Path, Path]:
     days_dir = output_dir / "days"
     days_dir.mkdir(parents=True, exist_ok=True)
@@ -441,7 +442,7 @@ def write_day_outputs(
     readable_lines = [
         f"# {label} 可读转写",
         "",
-        "说明：说话人标签来自 ElevenLabs diarization，长录音按 15 分钟切片处理，`speaker_0` 等标签只保证在相邻片段内有参考价值，不等于全程固定身份。",
+        f"说明：说话人标签来自 ElevenLabs diarization，长录音按约 {max(1, round(chunk_seconds / 60))} 分钟切片处理，`speaker_0` 等标签只保证在相邻片段内有参考价值，不等于全程固定身份。",
         "",
         f"- Source: `{source_audio}`",
         f"- Duration: `{hms(duration)}`",
@@ -467,12 +468,18 @@ def write_combined_outputs(output_dir: Path, course_name: str, manifest: dict[st
     readable_md = output_dir / "READABLE_TRANSCRIPT.md"
     status_md = output_dir / "STATUS.md"
 
+    chunk_seconds = 0
+    for day in manifest.get("days", []):
+        chunk_seconds = int(day.get("chunk_seconds") or 0)
+        if chunk_seconds:
+            break
+    chunk_note = f"约 {max(1, round(chunk_seconds / 60))} 分钟" if chunk_seconds else "固定长度"
     txt_lines = [course_name, ""]
     chunked_lines = [f"# {course_name} 完整分段转写", ""]
     readable_lines = [
         f"# {course_name} 可读转写",
         "",
-        "说明：三天录音按 15 分钟左右切片后调用 ElevenLabs `scribe_v2` 转写。说话人标签来自切片内 diarization，不应被当作跨全天稳定身份。",
+        f"说明：长录音按{chunk_note}切片后调用 ElevenLabs `scribe_v2` 转写。说话人标签来自切片内 diarization，不应被当作跨全程稳定身份。",
         "",
     ]
     status_lines = [
@@ -488,6 +495,11 @@ def write_combined_outputs(output_dir: Path, course_name: str, manifest: dict[st
     ]
 
     for day in manifest.get("days", []):
+        if not all(k in day for k in ("full_transcript", "chunked_transcript", "readable_transcript")):
+            continue
+        ft = Path(day["full_transcript"])
+        if not ft.exists():
+            continue
         label = day["label"]
         status_lines.append(
             f"| {label} | {hms(float(day.get('duration_seconds', 0)))} | "
@@ -495,7 +507,7 @@ def write_combined_outputs(output_dir: Path, course_name: str, manifest: dict[st
             f"{day.get('text_chars', 0)} | {day.get('status', '')} |"
         )
         txt_lines.extend(["", f"===== {label} =====", ""])
-        txt_lines.append(Path(day["full_transcript"]).read_text(encoding="utf-8").strip())
+        txt_lines.append(ft.read_text(encoding="utf-8").strip())
         chunked_lines.extend([f"## {label}", "", Path(day["chunked_transcript"]).read_text(encoding="utf-8").strip(), ""])
         readable_lines.extend([f"## {label}", "", Path(day["readable_transcript"]).read_text(encoding="utf-8").strip(), ""])
 
@@ -582,7 +594,7 @@ def process_day(
             }
         )
 
-    full_txt, chunked_md, readable_md = write_day_outputs(output_dir, label, audio, duration, chunk_records)
+    full_txt, chunked_md, readable_md = write_day_outputs(output_dir, label, audio, duration, chunk_records, args.chunk_seconds)
     day_record = {
         "index": index,
         "label": label,

@@ -1,0 +1,1 @@
+{"extends": "follow_up_call_valid.json", "mutations": [{"op": "delete", "path": "research_basis"}, {"op": "delete", "path": "prior_research_ref"}]}

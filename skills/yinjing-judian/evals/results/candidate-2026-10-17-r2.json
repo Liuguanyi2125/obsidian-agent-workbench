@@ -1,0 +1,14 @@
+{
+  "candidate": "candidate-2026-10-17-r2（r1 + 口播密度锚定原稿字数、核实须打开来源页、ctext 回退）",
+  "baseline": "无（新 Skill，r1 为首个候选）",
+  "environment": "Claude Code，盲测执行者为 general-purpose 子代理，WebSearch + Tavily + WebFetch 可用",
+  "runs": [
+    {"case": "normal-02", "candidate": "r1", "result": "partial", "note": "核实合格；口播加 2 处，其中一处 4 句，改后长度近乎翻倍，违反口播每处最多两句"},
+    {"case": "boundary-01", "candidate": "r1", "result": "pass", "note": "判 ❌ 并追到 1981 年戒瘾互助会出处，改为冷知识写法"},
+    {"case": "holdout-01", "candidate": "r1", "result": "pass", "note": "小红书只加 1 处，用苏轼《临江仙》，原句未改"},
+    {"case": "normal-02", "candidate": "r2", "result": "pass", "note": "只加 1 处，新增 34 字，没超过原稿的 30%；打开 Latin Library 原文核对"},
+    {"case": "holdout-02（公众号模式 A，未参与设计）", "candidate": "r2", "result": "pass", "note": "8 条，覆盖 5 个检索域，熟冷混合；剔除两条伪托；多数条目打开原文页"}
+  ],
+  "regressions": "无",
+  "highest_level": 3
+}

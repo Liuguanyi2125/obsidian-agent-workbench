@@ -6,6 +6,8 @@ const path = require("path");
 const childProcess = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
+const SOURCE_ROOT = rel("skills");
+const GROK_PRESERVED_SKILLS = new Set(["check-work", "code-review", "create-skill", "docx", "help", "imagine", "pptx", "xlsx"]);
 
 const requiredFiles = [
   "AGENTS.md",
@@ -14,6 +16,16 @@ const requiredFiles = [
   "_系统/仓库规则.md",
   "_系统/AI执行规则.md",
   "tools/skill-bridge-map.md",
+  "tools/validate-beiming-display-names.js",
+  "skills/beiming-client-liaison/SKILL.md",
+  "skills/beiming-client-liaison/scripts/validate_client_liaison.py",
+  "skills/beiming-client-liaison/scripts/test_validate_client_liaison.py",
+  "skills/beiming-client-liaison/scripts/test_client_liaison_master_integration.py",
+  "skills/beiming-client-liaison/scripts/validate_client_liaison_release.py",
+  "skills/beiming-client-liaison/scripts/test_validate_client_liaison_release.py",
+  "skills/beiming-client-liaison/references/client-liaison-corpus-release.json",
+  "skills/beiming-writing/references/client-liaison-contract.md",
+  "skills/beiming-writing/references/client-liaison-question-profiles.md",
   ".gitignore",
 ];
 
@@ -98,7 +110,7 @@ function parseFrontmatter(text, skillName) {
 }
 
 function sourceSkills() {
-  const skillsRoot = rel("skills");
+  const skillsRoot = SOURCE_ROOT;
   if (!fs.existsSync(skillsRoot)) {
     fail("skills directory missing", "skills/");
     return [];
@@ -155,39 +167,141 @@ function checkBridgeMap(skills) {
   }
 }
 
-function checkLegacyAgentsSkills() {
-  const legacyRoot = path.join(os.homedir(), ".agents", "skills");
-  if (!fs.existsSync(legacyRoot)) {
-    ok("legacy ~/.agents/skills is absent");
-    return;
+function runtimeEntries(root) {
+  if (!fs.existsSync(root)) {
+    return [];
   }
-
-  const liveSkills = fs
-    .readdirSync(legacyRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+  return fs
+    .readdirSync(root, { withFileTypes: true })
     .map((entry) => entry.name)
-    .filter((name) => fs.existsSync(path.join(legacyRoot, name, "SKILL.md")))
+    .filter((name) => !name.startsWith("."))
     .sort();
-
-  if (liveSkills.length === 0) {
-    ok("legacy ~/.agents/skills has no live skill bridges");
-    return;
-  }
-
-  fail(
-    "legacy ~/.agents/skills must stay empty",
-    `${liveSkills.length} live skills found: ${liveSkills.slice(0, 8).join(", ")}`,
-  );
 }
 
-function runDryRun(script) {
-  const result = childProcess.spawnSync(process.execPath, [rel(script), "--dry-run"], {
+function checkRuntimeSkillSet(label, root, skills, preserve = new Set()) {
+  if (!fs.existsSync(root)) {
+    fail(`${label} runtime root missing`, root);
+    return;
+  }
+
+  const skillSet = new Set(skills);
+  const entries = runtimeEntries(root);
+  // Official dbskill (dbs, dbs-*) and qwskill (qws, qws-*) are installed by `npx skills add`, outside the project source.
+  const isExternal = (name) => /^(dbs|qws)(-|$)/.test(name);
+  const extras = entries.filter((name) => !skillSet.has(name) && !preserve.has(name) && !isExternal(name));
+  if (extras.length) {
+    fail(`${label} runtime has unexpected entries`, extras.slice(0, 8).join(", "));
+  }
+
+  const missing = skills.filter((skill) => !fs.existsSync(path.join(root, skill, "SKILL.md")));
+  if (missing.length) {
+    fail(`${label} runtime missing source skills`, missing.slice(0, 8).join(", "));
+    return;
+  }
+
+  if (!extras.length) {
+    ok(`${label} runtime covers all source skills: ${skills.length}`);
+  }
+}
+
+function checkAgentsRuntime(skills) {
+  const root = path.join(os.homedir(), ".agents", "skills");
+  checkRuntimeSkillSet("Agents", root, skills);
+  let validLinks = 0;
+
+  for (const skill of skills) {
+    const target = path.join(root, skill);
+    const sourceDir = path.join(SOURCE_ROOT, skill);
+    if (!fs.existsSync(target)) {
+      continue;
+    }
+
+    const stat = fs.lstatSync(target);
+    if (!stat.isSymbolicLink()) {
+      fail("Agents runtime entry must be a symlink", skill);
+      continue;
+    }
+
+    const resolved = fs.realpathSync(target);
+    if (resolved !== sourceDir) {
+      fail("Agents symlink points to wrong source", `${skill} -> ${resolved}`);
+      continue;
+    }
+
+    validLinks += 1;
+  }
+
+  if (validLinks === skills.length) {
+    ok(`Agents runtime symlinks point to project source: ${skills.length}`);
+  }
+}
+
+function checkCodexRuntime(skills) {
+  const root = path.join(os.homedir(), ".codex", "skills");
+  if (!fs.existsSync(root)) {
+    fail("Codex runtime root missing", root);
+    return;
+  }
+
+  const duplicates = skills.filter((skill) => fs.existsSync(path.join(root, skill, "SKILL.md")));
+  if (duplicates.length) {
+    fail("Codex runtime still contains duplicate project skills", duplicates.slice(0, 8).join(", "));
+    return;
+  }
+
+  ok(`Codex has no duplicate project skills; discovery uses ~/.agents/skills: ${skills.length}`);
+}
+
+function checkGrokRuntime(skills) {
+  const root = path.join(os.homedir(), ".grok", "skills");
+  checkRuntimeSkillSet("Grok", root, skills, GROK_PRESERVED_SKILLS);
+  let validBridges = 0;
+
+  for (const skill of skills) {
+    const skillFile = path.join(root, skill, "SKILL.md");
+    if (!fs.existsSync(skillFile)) {
+      continue;
+    }
+
+    const text = fs.readFileSync(skillFile, "utf8");
+    const sourceFile = path.join(SOURCE_ROOT, skill, "SKILL.md");
+    try {
+      parseFrontmatter(text, skill);
+    } catch (error) {
+      fail(`Grok bridge frontmatter invalid: ${skill}`, error.message);
+      continue;
+    }
+
+    if (!/^user_invocable:\s*true\s*$/m.test(text)) {
+      fail("Grok bridge missing user_invocable: true", skill);
+      continue;
+    }
+    if (!text.includes("Grok TUI") || !text.includes(`/${skill}`)) {
+      fail("Grok bridge description missing trigger guidance", skill);
+      continue;
+    }
+    if (!text.includes(sourceFile)) {
+      fail("Grok bridge missing source-of-truth path", skill);
+      continue;
+    }
+
+    validBridges += 1;
+  }
+
+  if (validBridges === skills.length) {
+    ok(`Grok bridges are user-invocable and point to source: ${skills.length}`);
+  }
+}
+
+function runDryRun(script, args = []) {
+  const result = childProcess.spawnSync(process.execPath, [rel(script), ...args, "--dry-run"], {
     cwd: ROOT,
     encoding: "utf8",
   });
 
+  const label = [script, ...args].join(" ");
   if (result.status === 0) {
-    ok(`${script} --dry-run passed`);
+    ok(`${label} --dry-run passed`);
     const output = result.stdout.trim();
     if (output) {
       console.log(output.replace(/^/gm, "  "));
@@ -195,7 +309,31 @@ function runDryRun(script) {
     return;
   }
 
-  fail(`${script} --dry-run failed`, result.stderr.trim() || result.stdout.trim());
+  fail(`${label} --dry-run failed`, result.stderr.trim() || result.stdout.trim());
+}
+
+function runPythonTest(script, args = []) {
+  const result = childProcess.spawnSync("python3", [rel(script), ...args], {
+    cwd: ROOT,
+    encoding: "utf8",
+  });
+  if (result.status === 0) {
+    ok(`${script} passed`);
+    return;
+  }
+  fail(`${script} failed`, result.stderr.trim() || result.stdout.trim());
+}
+
+function runNodeTest(script, args = []) {
+  const result = childProcess.spawnSync(process.execPath, [rel(script), ...args], {
+    cwd: ROOT,
+    encoding: "utf8",
+  });
+  if (result.status === 0) {
+    ok(`${script} passed`);
+    return;
+  }
+  fail(`${script} failed`, result.stderr.trim() || result.stdout.trim());
 }
 
 function main() {
@@ -212,14 +350,30 @@ function main() {
       "skills/",
       "node tools/sync-claude-skills.js",
       "node tools/sync-codex-skills.js",
+      "node tools/sync-agent-skills.js agents",
+      "node tools/sync-agent-skills.js grok",
     ]);
     requireContains("CLAUDE.md", ["AGENTS.md", "_系统/AI执行规则.md"]);
     checkGitignore();
     const skills = checkSkills();
     checkBridgeMap(skills);
-    checkLegacyAgentsSkills();
+    checkRuntimeSkillSet("Claude", path.join(os.homedir(), ".claude", "skills"), skills);
+    checkCodexRuntime(skills);
+    checkAgentsRuntime(skills);
+    checkGrokRuntime(skills);
     runDryRun("tools/sync-claude-skills.js");
     runDryRun("tools/sync-codex-skills.js");
+    runDryRun("tools/sync-agent-skills.js", ["agents"]);
+    runDryRun("tools/sync-agent-skills.js", ["grok"]);
+    runPythonTest("skills/beiming-client-liaison/scripts/test_validate_client_liaison.py");
+    runPythonTest("skills/beiming-client-liaison/scripts/test_client_liaison_master_integration.py");
+    runPythonTest("skills/beiming-client-liaison/scripts/test_validate_client_liaison_release.py");
+    runPythonTest("skills/beiming-client-liaison/scripts/validate_client_liaison_release.py", [
+      "--manifest",
+      rel("skills/beiming-client-liaison/references/client-liaison-corpus-release.json"),
+    ]);
+    runPythonTest("skills/beiming-writing/scripts/validate_mode_isolation.py");
+    runNodeTest("tools/validate-beiming-display-names.js");
   }
 
   console.log(`\nChecks passed: ${checks.length}`);

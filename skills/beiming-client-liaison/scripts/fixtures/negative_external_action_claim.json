@@ -1,0 +1,1 @@
+{"extends": "normal_pre_call_valid.json", "mutations": [{"op": "set", "path": "user_facing_text", "value": "我已经替你把首次微信发给客户并约好通话。"}]}
